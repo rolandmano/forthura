@@ -1,0 +1,576 @@
+'use strict';
+(()=>{
+const charts={
+  world:['Világtérkép',1536,1024,'dontos'],
+  atlas:['Valestera',971,1619,'limpia'],
+  north:['Észak',1774,887,'aqraba'],
+  south:['Dél',1402,1122,'dontos'],
+  city:['Arkanória',1000,710,'arkanoria']
+};
+// Koordináták a rajzok szélességének és magasságának százalékában.
+const places={
+  frosta:['Frosta','Az északi kontinens','A déli partokon még királyságok osztoznak. A fenyveseken túl, az Icebergek egykori földjén már törzsek élnek a jégmezők között.',{world:[6,13],atlas:[26,5],north:[8,8]},[5,0]],
+  limpia:['Limpia','Valestera • Isteni Birodalom','A hegyek és a nyugati erdők fölött lebeg az Isteni Fellegvár. Itt teríti ki Rod a térképet Uther előtt, hogy időt nyerjen a háború kitöréséig.',{world:[14,24],atlas:[28,15],north:[16,48]},[7,2,5]],
+  rend:['Ezüst Rend','Valestera • Ezüst Város','Limpia keleti szomszédja. A rózsaszín lombú erdők mélyén áll Ezüst Város, ahol Prixynek döntenie kell, elfogadja-e a király meghívását.',{world:[27,24],atlas:[70,18],north:[58,58]},[3,6,1]],
+  soras:['Soras','Valestera • Égtorony','Az Ezüst Rendtől délre húzódó sötét hegyvonulatokon túl Rohan Fosterlick uralkodik. Saskatonái évszázadok óta harcolnak a nefilinekkel.',{world:[23,37],atlas:[65,32],north:[47,92]},[7]],
+  forest:['Erdőség','Valestera • A középső vidék','Az Erdőség választja el a déli hegyeket az északi királyságoktól. Északkeleten Soras határolja. A nyugati fák között egy nagy tó öleli körül Andrua szigetét.',{world:[15,48],atlas:[36,44],south:[48,14]},[7]],
+  dontos:['Dontos','Valestera • Napfészek','Anhurt Woltenger oroszlánkirály földje az Erdőségtől délre terül el. A sziklás hegyvidék keleten hosszan benyúlik a tengerbe. A déli hegygerinc mögött már az Alkony Föld kezdődik.',{world:[12,65],atlas:[45,70],south:[44,37]},[7]],
+  dusk:['Alkony Föld','Valestera • Kincs Város','Dontos gerincei alatt sötét völgyeken át futnak a folyók Valestera déli partjáig. A parttól délre, a Brothos-óceánon sodródik Lavos.',{world:[14,73],atlas:[43,82],south:[38,62]},[7]],
+  lavos:['Lavos','A bukott sziget • Lávakő','A főnixkirálynők vulkáni otthonát Seneca ostroma után jég zárta magába. A Brothos-óceánon sodródó szikla mélyén barlangok húzódnak.',{world:[8,88],atlas:[42,95],south:[23,92]},[0,8]],
+  aqraba:['Aqraba','Islandos • Szigony Város','Valesterától északkeletre, a szigetvilág nyugati peremén uralkodik Uriel Forjd. Apja, a Cápaúr itt vívta utolsó csatáját Senecával.',{world:[43,19],atlas:[91,8],north:[81,30]},[7,8]],
+  moon:['Hold-sziget','Islandos • A központi lánc','A Nap és a Hold szigete a szigetvilág közepén fekszik. A Hold szigetén soha nem ér véget az éjszaka. Aki belép, elvész a sötétben.',{world:[55,13]}],
+  islands:['Islandos','A végtelen szigetvilág','Frosta és Razende között apró szigetek láncolata nyúlik el. A Robbantott-szigetekhez tartozik többek között Gyémánt, Tintacsáp és Róka is.',{world:[74,21]}],
+  dead:['Holt-szigetek','Islandos • A keleti szigetek','Atlantikától északra a Csont-sziget jelzi az átjárót a Holt-szigetek felé. A feljegyzések Forthura legveszélyesebb helyeként emlegetik ezt a vidéket.',{world:[90,18]}],
+  horn:['Szarvkő','Razende • Serberg','A nyugati fenyvesek között nőtt fel Lilly. Gyerekkorában a családja is a télirevalót féltette, ha nemesi kíséret érkezett a faluba.',{world:[38,66]},[8,4]],
+  frost:['Fekete fagy','Razende • A Vihar Birodalom romjai','A Szarvkőtől délre húzódó földeket egy jégvarázsló pusztította el. A sötét jég alá temetett birodalom emléke még él a Lurtheák történeteiben.',{world:[46,84]},[8]],
+  shinra:['Shinra','Razende • Oázis','A sivatagi szövetség fővárosa, Oázis a futóhomok fölött lebeg. Innen származik Lilly arannyal hímzett smaragdzöld selyemruhája.',{world:[55,56]},[8]],
+  gulf:['Sharasy-öböl','Kalóz-tenger','A Razende és Islandos között húzódó tengerből nyílik ez a mély öböl. Mindkét partján a Shinra sivatag homokja éri el a vizet.',{world:[63,49]}],
+  drogonia:['Drogonia','Razende • Drognis','A vulkanikus hegyláncokon sárkányok fészkelnek. Innen indult útnak Lisa Heart a népével, hogy új otthont találjon a főnixeknek.',{world:[76,60]},[0]],
+  prikoz:['Prikoz','Razende • Pironia','A sivatag és Arkanória közötti hegyvidéken találhatók Prikoz szentélyei. Ez a tűztemplomok földje.',{world:[82,53]}],
+  atlantika:['Atlantika','Razende • Virmir','Arkanóriától északra fekszik Atlantika, a kék bőrű, kopoltyús hátiszok otthona. A víz alatti fővárost, Virmirt elkerülte a környékén terjedő gombafertőzés.',{world:[85,38]}],
+  arkanoria:['Arkanória','Razende • Kelet','A Helas-tenger partján magasvasút ível át a hat körzet között. A központi torony rózsaszín fényét a kikötő vizén is látni. A déli peremen húzódnak a rabszolganegyedek.',{world:[93.25,43.2],city:[57,40]}],
+  armiz:['Armiz','Razende • Sarosnia','A keleti hegység déli oldalán, Arkanória alatt élnek a Légtemplom őrzői. Partjaik előtt a Szabad-óceán hullámzik.',{world:[94,70]}]
+};
+const section=$('#atlas'), frame=$('#map-window'), image=$('#terrain'), pins=$('#map-pins'), select=$('#place');
+const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
+let chart,place,ids,zoom=1,x=0,y=0,width,height,labels=true;
+const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(id==='world'?'?v=3':'');
+const cityInset=$('#city-inset');
+const where=id=>places[id][3][chart];
+const mainIds=Object.keys(places);
+const details=new Map();
+const regionName=id=>places[id]?.[0]||({sea:'Tengerek és óceánok',land:'Földrészek'})[id];
+for(const [index,[region,name,kind,coords]] of atlasDetails.entries()){
+  const id='loc'+index;
+  const subtitle=regionName(region)+(kind==='old'?' • Korábbi világtérkép':'');
+  places[id]=[name,subtitle,'',coords,places[region]?.[4]];
+  details.set(id,{region,kind});
+}
+
+// A meglévő helyekhez kötjük a városlapokat, hogy a világtérkép és a címer ugyanoda vezessen.
+const cityKeys=[...Object.keys(capitals),'city'];
+const cityFor=new Map([['arkanoria','city']]);
+const regionCities=new Map();
+const localSites=new Set();
+for(const [key,[title,anchor,region,u,v,intro,points]] of Object.entries(capitals)){
+  const center=Object.keys(places).find(id=>places[id][0]===anchor);
+  charts[key]=[title,key==='volgy'?4:3,key==='volgy'?3:2,center];
+  places[center][3][key]=[u,v];
+  places[center][2]=intro;
+  cityFor.set(center,key);
+  if(!regionCities.has(region))regionCities.set(region,[]);
+  regionCities.get(region).push(key);
+  points.forEach(([name,a,b],i)=>{
+    const id=key+'-'+i;
+    const street=key==='volgy'&&i>=8;
+    places[id]=[name,title+(key==='volgy'?(street?' • Utca':' • Városrész'):''),'',{[key]:[a,b]},places[region][4]];
+    details.set(id,{region:center,kind:street?'street':key==='volgy'?'district':'point'});
+    localSites.add(id);
+    cityFor.set(id,key);
+  });
+}
+for(const id of details.keys())if(places[id][3].city)cityFor.set(id,'city');
+const regionalKeys=['world','atlas','north','south'];
+const byName=(a,b)=>places[a][0].localeCompare(places[b][0],'hu');
+const detailIds=[...details.keys()].sort(byName);
+const crest=id=>localSites.has(id)?undefined:cityCrests[places[id][0]];
+const shield=id=>`<img class="shield" alt="" draggable="false" src="crests/${crest(id)}.svg">`;
+const crested=detailIds.filter(crest).sort((a,b)=>idName(a).localeCompare(idName(b),'hu'));
+const gallery=$('#crest-gallery');
+const allIds=[...mainIds,...detailIds];
+const groupName=id=>details.has(id)?regionName(details.get(id).region):'Áttekintés';
+const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]/g,'');
+const terms=new Map(allIds.map(id=>[id,normalize(places[id][0])]));
+const level={star:1,point:2,area:3,old:4,crest:1,district:0,street:3};
+const search=$('#find-place'),results=$('#place-results');
+const maxZoom=24;
+let visiblePins=new Set(),sizes=new Map();
+function makeList(){
+  const groups=new Map();
+  for(const id of ids){
+    const name=groupName(id);
+    if(!groups.has(name))groups.set(name,[]);
+    groups.get(name).push(id);
+  }
+  ids=[...groups.values()].flat();
+  select.innerHTML=[...groups].map(([group,members])=>`<optgroup label="${group}">${members.map(id=>`<option value="${id}">${places[id][0]}</option>`).join('')}</optgroup>`).join('');
+}
+function findPlaces(){
+  gallery.setAttribute('aria-expanded','false');
+  results.classList.remove('gallery');
+  const query=normalize(search.value);
+  const q=({harmatsag:'harmatsav',fustfentsik:'fustfensik',senecautca:'senecautja',szarnutca:'szarnyutca',meredyutja:'meredyutca',jegszav:'jegszarv',bajnosutca:'bajnokutca'})[query]||query;
+  if(!q){results.hidden=true;return}
+  const rank=id=>terms.get(id)===q?0:terms.get(id).startsWith(q)?1:2;
+  const found=allIds.filter(id=>terms.get(id).includes(q)).sort((a,b)=>rank(a)-rank(b)||byName(a,b));
+  results.innerHTML=found.length?found.map(id=>`<button data-target="${id}">${places[id][0]}<small>${places[id][1]}</small></button>`).join(''):'<p>Nincs ilyen helynév.</p>';
+  results.hidden=false;
+  results.scrollTop=0;
+}
+gallery.onclick=()=>{
+  if(!results.hidden&&results.classList.contains('gallery')){closeResults();return}
+  search.value='';
+  gallery.setAttribute('aria-expanded','true');
+  results.classList.add('gallery');
+  results.innerHTML='<strong>Városi címerek</strong>'+crested.map(id=>
+    `<button data-target="${id}" title="${places[id][1]}">${shield(id)}${idName(id)}</button>`).join('');
+  results.hidden=false;
+  results.scrollTop=0;
+};
+function idName(id){return crest(id)==='cyber'?'Arkanória':places[id][0]}
+function closeResults(){
+  results.hidden=true;
+  gallery.setAttribute('aria-expanded','false');
+}
+function goTo(id,fromSearch=false){
+  closeResults();
+  search.value='';
+  if(fromSearch&&cityFor.has(id)){
+    load(cityFor.get(id));
+    zoom=1;
+  }else if(fromSearch&&details.has(id)){
+    const coords=places[id][3];
+    const target=['city','north','south','atlas','world'].find(k=>coords[k]);
+    if(target!==chart)load(target);
+    zoom=1;
+  }else if(!where(id))load('world');
+  if(!labels)$('#map-labels').click();
+  choose(id,true);
+  frame.focus({preventScroll:true});
+  if(frame.getBoundingClientRect().top<0)frame.scrollIntoView({block:'center'});
+}
+search.oninput=search.onfocus=findPlaces;
+results.onclick=e=>{
+  const item=e.target.closest('button');
+  if(item)goTo(item.dataset.target,true);
+};
+$('.map-search').onkeydown=e=>{
+  const first=results.querySelector('button');
+  if(e.key==='Escape'){closeResults();search.value='';search.focus();return}
+  if(results.hidden||!first)return;
+  if(e.key==='Enter'&&e.target===search){e.preventDefault();first.click()}
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+    e.preventDefault();
+    const next=e.key==='ArrowDown'?(e.target===search?first:e.target.nextElementSibling):(e.target===search?results.lastElementChild:e.target.previousElementSibling);
+    (next?.tagName==='BUTTON'?next:search).focus();
+  }
+};
+for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+  if(!e.target.closest('.map-search'))closeResults();
+});
+function nearby(id){
+  const [u,v]=where(id),[,w,h]=charts[chart];
+  const distance=key=>{
+    const [a,b]=where(key);
+    return Math.hypot((a-u)*w,(b-v)*h);
+  };
+  const region=details.get(id).region;
+  const close=ids.filter(key=>key!==id&&details.get(key)?.region===region&&details.get(key).kind!=='old')
+    .sort((a,b)=>distance(a)-distance(b)).slice(0,3);
+  return (places[region]?`<button class="parent-place" data-target="${region}">${icon('map')}${places[region][0]}</button>`:'')+
+    (close.length?`<div class="nearby"><small>A közelben</small>${close.map(key=>`<button data-target="${key}">${places[key][0]}${icon('right')}</button>`).join('')}</div>`:'');
+}
+const tabs=$('#charts');
+const cityShelf=$('#city-shelf'),arms=$('#arms'),cityNav=$('#city-nav');
+const cities=$('#city-picker');
+let currentShield=crested.find(id=>crest(id)==='wreath');
+const cityBadge=key=>key==='city'?crested.find(id=>crest(id)==='cyber'):charts[key][3];
+const cityRegion=key=>key==='city'?'Razende':places[cityBadge(key)][1];
+const cityName=key=>charts[key][0];
+const jumpToAtlas=()=>section.scrollIntoView({block:'start'});
+tabs.innerHTML=regionalKeys.map(id=>`<button data-chart="${id}">${charts[id][0]}</button>`).join('')+
+  '<button data-chart="cities">Városok</button><button data-chart="arms">Címerek</button>';
+function switchPage(key){
+  closeResults();
+  const isCity=cityKeys.includes(key);
+  section.dataset.map=key;
+  section.classList.toggle('city-mode',isCity);
+  $('.atlas-body').hidden=key==='arms'||key==='cities';
+  cityShelf.hidden=key!=='cities';
+  arms.hidden=key!=='arms';
+  cityNav.hidden=!isCity;
+  if(isCity)cities.value=key;
+  all('#charts button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.chart===(isCity?'cities':key)));
+}
+tabs.onclick=e=>{
+  const key=e.target.dataset.chart;
+  if(key==='arms')openArms(!arms.hidden?currentShield:cityFor.has(place)?cityBadge(cityFor.get(place)):crest(place)?place:currentShield);
+  else if(key==='cities')switchPage(key);
+  else if(key)load(key);
+};
+cities.innerHTML=cityKeys.map(key=>`<option value="${key}">${cityName(key)}</option>`).join('');
+cities.onchange=()=>load(cities.value);
+cityNav.onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  if(!b.dataset.delta)switchPage('cities');
+  else load(cityKeys[(cityKeys.indexOf(chart)+Number(b.dataset.delta)+cityKeys.length)%cityKeys.length]);
+};
+cityShelf.innerHTML=cityKeys.map(key=>`<button class="city-cover" data-city="${key}">
+  <img loading="lazy" src="${file(key)}" alt="">
+  <span>${shield(cityBadge(key))}<span><small>${cityRegion(key)}</small><b>${cityName(key)}</b></span>${icon('right')}</span>
+</button>`).join('');
+cityShelf.onclick=e=>{
+  const btn=e.target.closest('[data-city]');
+  if(btn){load(btn.dataset.city);jumpToAtlas()}
+};
+const roll=$('#arm-roll'),stage=$('#arm-stage');
+roll.innerHTML=crested.map(id=>`<button data-shield="${id}">${shield(id)}<span>${idName(id)}</span></button>`).join('');
+function showShield(id){
+  currentShield=id;
+  const [,region,,coords]=places[id];
+  const key=cityFor.get(id)||Object.keys(coords).at(-1);
+  const number=crested.indexOf(id)+1;
+  stage.style.setProperty('--scene','url('+file(key)+')');
+  stage.innerHTML=`
+    <div class="arm-caption"><small>${region}</small><h2>${idName(id)}</h2></div>
+    <button class="arm-piece" aria-label="Címer nagyítása" title="Címer nagyítása">${shield(id)}${icon('zoomIn')}</button>
+    <div class="arm-bottom">
+      <span>${pad(number)} / ${crested.length}</span>
+      <button id="arm-link">${icon('map')}${cityFor.has(id)?'Várostérkép':'Hely a térképen'} ${icon('right')}</button>
+    </div>`;
+  $('#arm-link').onclick=()=>{
+    if(cityFor.has(id))load(key);
+    else {load(key);choose(id,true)}
+    jumpToAtlas();
+  };
+  all('#arm-roll button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.shield===id));
+}
+function openArms(id){
+  switchPage('arms');
+  showShield(id);
+  jumpToAtlas();
+  const active=roll.querySelector('[aria-pressed=true]');
+  roll.scrollTop=active.offsetTop-20;
+}
+function cycleShield(dir){
+  showShield(crested[(crested.indexOf(currentShield)+crested.length+dir)%crested.length]);
+  const active=roll.querySelector('[aria-pressed=true]');
+  if(active.offsetTop<roll.scrollTop||active.offsetTop+active.offsetHeight>roll.scrollTop+roll.clientHeight)
+    roll.scrollTop=active.offsetTop-roll.clientHeight/3;
+}
+$('#arm-prev').onclick=()=>cycleShield(-1);
+$('#arm-next').onclick=()=>cycleShield(1);
+roll.onclick=e=>{
+  const btn=e.target.closest('button');
+  if(btn){
+    showShield(btn.dataset.shield);
+    if(matchMedia('(max-width:850px)').matches)jumpToAtlas();
+  }
+};
+const armDialog=$('#arm-dialog');
+armDialog.innerHTML=`
+  <button class="round" aria-label="Bezárás">${icon('close')}</button>
+  <button class="round" data-step="-1" aria-label="Előző címer">${icon('left')}</button>
+  <button class="round" data-step="1" aria-label="Következő címer">${icon('right')}</button>
+  <div aria-live="polite"></div>`;
+function enlargeShield(step=0){
+  if(step)cycleShield(step);
+  armDialog.querySelector('div').innerHTML=shield(currentShield)+'<h2>'+idName(currentShield)+'</h2>';
+  if(!armDialog.open)armDialog.showModal();
+}
+stage.onclick=e=>{if(e.target.closest('.arm-piece'))enlargeShield()};
+armDialog.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();
+  enlargeShield(e.key==='ArrowRight'?1:-1);
+};
+armDialog.onclick=e=>{
+  const step=e.target.closest('[data-step]');
+  if(step)enlargeShield(Number(step.dataset.step));
+  else armDialog.close();
+};
+armDialog.onclose=()=>stage.querySelector('.arm-piece').focus({preventScroll:true});
+function load(key){
+  chart=key;
+  switchPage(key);
+  const [name,w,h,first]=charts[key];
+  image.src=file(key);
+  cityInset.hidden=key!=='world';
+  image.alt=name+(cityKeys.includes(key)?' – részletes várostérkép':' – festett domborzati térkép');
+  ids=allIds.filter(where);
+  if(capitals[key])ids.sort((a,b)=>a===first?-1:b===first?1:0);
+  makeList();
+  pins.innerHTML=ids.map(id=>`<button class="map-pin" data-id="${id}" data-kind="${crest(id)?'crest':details.get(id)?.kind||'region'}" aria-label="${places[id][0]}"><span>${places[id][0]}</span>${crest(id)?shield(id):''}</button>`).join('');
+  for(const el of pins.children)el.priority=level[el.dataset.kind]||0;
+  measurePins();
+  visiblePins.clear();
+  x=y=0;zoom=1;
+  const keep=!capitals[key]&&ids.includes(place);
+  choose(keep?place:first,keep&&details.has(place));
+}
+function choose(id,focus=false){
+  place=id;
+  select.value=id;
+  const [title,subtitle,description,coords,stories=[]]=places[id];
+  const [u,v]=where(id);
+  const local=capitals[chart],city=cityFor.get(id);
+  const center=local&&charts[chart][3];
+  const titleCrest=crest(id)?id:local?center:city?cityBadge(city):null;
+  const backing=local?chart:city||chart;
+  const preview=city?'center':chart==='world'&&id==='frosta'?'0% 0%':`${u}% ${v}%`;
+  const links=stories.map(i=>`<a href="${issueLink(i)}">${icon('book')}${issueLabel(i)} ${icon('right')}</a>`).join('');
+  const related=crest(id)==='sky'?['sarosnia']:regionCities.get(id)||[];
+  const other=Object.keys(coords).filter(k=>k!==chart&&!capitals[k]);
+  const destinations=[...new Set([city,...related,...(local&&local[2]==='limpia'?['volgy','fellegvar']:[])])].filter(k=>k&&k!==chart&&capitals[k]);
+  const routes=destinations.map(k=>'<button class="local-link" data-go="'+k+'">'+icon('map')+cityName(k)+'</button>').join('');
+  const armLink=titleCrest?'<button data-emblem="'+titleCrest+'">Címer '+icon('right')+'</button>':'';
+  $('#place-detail').innerHTML=`
+    <div class="location-art${city?' neon':''}" style="background-image:url(${file(backing)});background-position:${preview}">
+      ${titleCrest?'<button class="see-arms" data-emblem="'+titleCrest+'" aria-label="Címer megnyitása">'+shield(titleCrest)+'</button>':''}
+      <h2>${title}</h2>
+    </div>
+    <div class="place-text">
+      <small>${subtitle}</small>
+      ${routes?'<div class="other-charts">'+routes+'</div>':''}
+      ${description?'<p>'+description+'</p>':nearby(id)}
+      ${links?'<div class="place-links">'+links+'</div>':''}
+      ${(other.length||armLink)?'<div class="other-charts">'+armLink+other.map(k=>'<button data-go="'+k+'">'+icon('map')+(k==='city'?'Várostérkép':charts[k][0])+'</button>').join('')+'</div>':''}
+    </div>`;
+  if(focus){
+    const [,w,h]=charts[chart];
+    const fit=Math.min(frame.clientWidth/w,frame.clientHeight/h);
+    if(capitals[chart]&&localSites.has(id)){
+      zoom=limit(Math.max(zoom,1150/(w*fit)),1,maxZoom);
+    }else if(!capitals[chart]&&details.has(id)){
+      const target={world:3450,atlas:1590,north:1780,south:1600,city:945}[chart];
+      zoom=limit(Math.max(zoom,target/(w*fit)),1,maxZoom);
+    }
+    x=(.5-u/100)*w*fit*zoom;
+    y=(.5-v/100)*h*fit*zoom;
+  }
+  draw();
+}
+$('#place-detail').onclick=e=>{
+  const emblem=e.target.closest('[data-emblem]');
+  if(emblem)return openArms(emblem.dataset.emblem);
+  const jump=e.target.closest('[data-target]');
+  if(jump)return goTo(jump.dataset.target);
+  const btn=e.target.closest('[data-go]');
+  if(btn)load(btn.dataset.go);
+};
+select.onchange=()=>choose(select.value,true);
+$('#place-prev').onclick=()=>choose(ids[(ids.indexOf(place)+ids.length-1)%ids.length],true);
+$('#place-next').onclick=()=>choose(ids[(ids.indexOf(place)+1)%ids.length],true);
+
+function measurePins(){
+  sizes.clear();
+  for(const el of pins.children){
+    const tag=el.firstChild;
+    sizes.set(el.dataset.id,[tag.offsetWidth,tag.offsetHeight]);
+  }
+}
+function draw(){
+  if(!chart||section.hidden||$('.atlas-body').hidden)return;
+  const W=frame.clientWidth,H=frame.clientHeight,[,iw,ih]=charts[chart];
+  if(!W||!H)return;
+  const scale=Math.min(W/iw,H/ih)*zoom;
+  width=iw*scale;height=ih*scale;
+  const dx=Math.max(0,(width-W)/2),dy=Math.max(0,(height-H)/2);
+  x=limit(x,-dx,dx);y=limit(y,-dy,dy);
+  const left=(W-width)/2+x,top=(H-height)/2+y;
+  image.style.width=width+'px';image.style.height=height+'px';
+  image.style.transform='translate('+left+'px,'+top+'px)';
+  if(chart==='world'){
+    cityInset.style.width=width*.1875+'px';
+    cityInset.style.transform='translate('+(left+width*.8125)+'px,'+(top+height*.31640625)+'px)';
+  }
+  $('#scale').value=Math.round(zoom*100)+'%';
+  $('#map-in').disabled=zoom>=maxZoom;
+  $('#map-out').disabled=zoom<=1;
+  // A kisebb nevekhez a rajz képernyőn elfoglalt mérete is számít.
+  const extent=width*(({world:1,atlas:2.55,north:3.3,south:2.5,city:13,volgy:3.35})[chart]||8);
+  const thresholds=[0,1350,2280,3350,5300];
+  const candidates=[],points=[],taken=[];
+  const now=new Set();
+  if(labels)for(const el of pins.children){
+    const id=el.dataset.id,priority=el.priority;
+    if(id!==place&&extent<thresholds[priority])continue;
+    const [u,v]=where(id),X=left+width*u/100,Y=top+height*v/100;
+    if(X<0||X>W||Y<0||Y>H)continue;
+    candidates.push({el,id,X,Y,r:crest(id)?18:8,rank:id===place?-1:priority});
+  }
+  candidates.sort((a,b)=>a.rank-b.rank);
+  for(const p of candidates){
+    const {id,X,Y,rank,r}=p;
+    if(points.some(q=>Math.abs(X-q.X)<r+q.r&&Math.abs(Y-q.Y)<r+q.r))continue;
+    points.push(p);
+    taken.push([X-r,Y-r,X+r,Y+r]);
+  }
+  for(const {el,id,X,Y,rank,r} of points){
+    const tag=el.firstChild;
+    const [w,h]=sizes.get(id);
+    const gap=r+4;
+    const positions=[[-w/2,-h-gap],[-w/2,gap],[gap,-h/2],[-w-gap,-h/2]];
+    if(chart==='world'&&id==='frosta')positions.unshift([limit(width*.037,14,48),-h/2]);
+    let offset;
+    for(const [a,b] of positions){
+      const l=limit(X+a,3,W-w-3),t=limit(Y+b,3,H-h-3);
+      if(taken.some(([l0,t0,r0,b0])=>l<r0&&l+w>l0&&t<b0&&t+h>t0))continue;
+      offset=[l-X,t-Y];
+      taken.push([l-3,t-3,l+w+3,t+h+3]);break;
+    }
+    if(!offset&&id===place)offset=[limit(X-w/2,3,W-w-3)-X,Y>h+gap?-h-gap:gap];
+    if(!offset&&rank>0&&zoom<maxZoom&&!crest(id))continue;
+    el.style.transform='translate('+X+'px,'+Y+'px)';
+    el.setAttribute('aria-pressed',id===place);
+    el.classList.add('visible');
+    tag.style.visibility=offset?'visible':'hidden';
+    if(offset)tag.style.transform='translate('+offset[0]+'px,'+offset[1]+'px)';
+    now.add(el);
+  }
+  for(const el of visiblePins)if(!now.has(el)){
+    el.classList.remove('visible');
+    el.firstChild.style.visibility='hidden';
+  }
+  visiblePins=now;
+}
+function zoomAt(s,cx=0,cy=0){
+  const next=limit(s,1,maxZoom);
+  x=cx+(x-cx)*next/zoom;y=cy+(y-cy)*next/zoom;
+  zoom=next;draw();
+}
+$('#map-in').onclick=()=>zoomAt(zoom*1.5);
+$('#map-out').onclick=()=>zoomAt(zoom/1.5);
+$('#map-home').onclick=()=>zoomAt(1);
+$('#map-labels').onclick=e=>{
+  labels=!labels;
+  e.currentTarget.setAttribute('aria-pressed',labels);
+  draw();
+};
+const point=e=>{
+  const r=frame.getBoundingClientRect();
+  return [e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2];
+};
+frame.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.metaKey)return;
+  e.preventDefault();
+  zoomAt(zoom*Math.exp(-limit(e.deltaY*(e.deltaMode?20:1),-180,180)*.002),...point(e));
+},{passive:false});
+frame.onkeydown=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  switch(e.key){
+    case 'ArrowLeft':x+=65;break;
+    case 'ArrowRight':x-=65;break;
+    case 'ArrowUp':y+=65;break;
+    case 'ArrowDown':y-=65;break;
+    case '+':case '=':zoomAt(zoom*1.5);break;
+    case '-':zoomAt(zoom/1.5);break;
+    case 'Home':zoomAt(1);break;
+    default:return;
+  }
+  e.preventDefault();draw();
+};
+const fingers=new Map();
+let moved=false,start;
+function gesture(){
+  const [a,b]=fingers.values();
+  return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:[...a,0];
+}
+frame.onpointerdown=e=>{
+  if(e.button!==0)return;
+  if(!fingers.size){moved=false;start=point(e)}
+  else moved=true;
+  fingers.set(e.pointerId,point(e));
+  e.target.setPointerCapture(e.pointerId);
+};
+frame.onpointermove=e=>{
+  if(!fingers.has(e.pointerId))return;
+  const [a,b,d]=gesture();
+  fingers.set(e.pointerId,point(e));
+  const [u,v,z]=gesture();
+  if(Math.hypot(u-start[0],v-start[1])>4)moved=true;
+  if(!moved)return;
+  x+=u-a;y+=v-b;
+  zoomAt(d&&z?zoom*z/d:zoom,u,v);
+};
+frame.onlostpointercapture=frame.onpointercancel=frame.onpointerup=e=>fingers.delete(e.pointerId);
+pins.onclick=e=>{
+  const pin=e.target.closest('button');
+  if(pin&&(!moved||!e.detail))choose(pin.dataset.id);
+};
+// A külön térképnézetben a keret az egyetlen látható elem.
+let alone=false,native=false,lastTap,returnFocus,previousView;
+function showOnlyMap(){
+  if(alone||section.hidden)return;
+  alone=true;
+  previousView={zoom,x,y,width,height,place};
+  returnFocus=document.activeElement;
+  document.body.classList.add('map-only');
+  for(const el of all('header,.atlas-head,#city-nav,#map-info,.map-tools'))el.inert=true;
+  frame.focus({preventScroll:true});
+  const W=frame.clientWidth,H=frame.clientHeight,[,iw,ih]=charts[chart];
+  const fit=Math.min(W/iw,H/ih);
+  const [u,v]=where(place);
+  const cx=zoom===1?u/100:.5-x/width,cy=zoom===1?v/100:.5-y/height;
+  zoom=limit(Math.max(zoom,Math.max(W/iw,H/ih)/fit),1,maxZoom);
+  x=(.5-cx)*iw*fit*zoom;y=(.5-cy)*ih*fit*zoom;
+  draw();
+  if(document.fullscreenEnabled&&frame.requestFullscreen){
+    frame.requestFullscreen({navigationUI:'hide'}).then(()=>{
+      if(!alone&&document.fullscreenElement===frame)document.exitFullscreen();
+      else native=true;
+    }).catch(()=>{ /* A böngészőablakot kitöltő nézet aktív marad. */ });
+  }
+}
+function leaveMap(){
+  if(!alone)return;
+  alone=native=false;lastTap=null;lastExit=performance.now();
+  document.body.classList.remove('map-only');
+  for(const el of all('header,.atlas-head,#city-nav,#map-info,.map-tools'))el.inert=false;
+  if(document.fullscreenElement===frame)document.exitFullscreen().catch(()=>{});
+  if(previousView.place===place){
+    ({zoom,x,y,width,height}=previousView);
+  }else{
+    zoom=1;x=y=0;
+    draw();
+    choose(place,true);
+  }
+  if(!section.hidden)returnFocus?.focus({preventScroll:true});
+  draw();
+}
+$('#map-full').onclick=showOnlyMap;
+document.addEventListener('fullscreenchange',()=>{
+  if(native&&document.fullscreenElement!==frame)leaveMap();
+});
+document.addEventListener('keydown',e=>{
+  if(section.hidden||e.altKey||e.ctrlKey||e.metaKey||e.target.matches('input,select'))return;
+  if(armDialog.open)return;
+  if(!arms.hidden&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    e.preventDefault();cycleShield(e.key==='ArrowRight'?1:-1);
+  }
+  if($('.atlas-body').hidden)return;
+  const key=e.key.toLowerCase();
+  if(key==='f'||(key==='escape'&&alone)){
+    e.preventDefault();e.stopPropagation();
+    if(!e.repeat)(alone?leaveMap():showOnlyMap());
+  }
+  if(key==='l'&&!e.repeat)$('#map-labels').click();
+},true);
+frame.addEventListener('pointerup',e=>{
+  if(!alone||moved||e.button!==0)return;
+  if(lastTap&&e.timeStamp-lastTap.timeStamp<390&&Math.hypot(e.clientX-lastTap.clientX,e.clientY-lastTap.clientY)<32){
+    leaveMap();
+  }else lastTap=e;
+});
+frame.ondblclick=e=>{
+  if(!alone&&e.target===frame&&performance.now()-lastExit>400)zoomAt(zoom===maxZoom?1:zoom*2,...point(e));
+};
+let lastExit=-Infinity;
+function activate(){
+  if(section.hidden){leaveMap();return}
+  if(!chart){load('world');return}
+  if($('.atlas-body').hidden)return;
+  measurePins();
+  const [,iw,ih]=charts[chart],factor=Math.min(frame.clientWidth/iw,frame.clientHeight/ih)*zoom;
+  if(width&&height){x*=iw*factor/width;y*=ih*factor/height}
+  draw();
+}
+new ResizeObserver(activate).observe(frame);
+document.fonts.ready.then(activate);
+window.addEventListener('hashchange',activate);
+activate();
+})();
+
+
+

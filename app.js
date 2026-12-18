@@ -1,0 +1,228 @@
+'use strict';
+const $ = s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const paths={
+  reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4v6h6',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
+  map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17',
+  pin:'M12 22S4 14 4 9a8 8 0 0 1 16 0c0 5-8 13-8 13zM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  plus:'M4 12h16M12 4v16',minus:'M4 12h16',
+  panels:'M3 3h18v18H3zM3 11h18M11 11l-2 10',
+  grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+  lettering:'M3 4h18v13H9l-5 4v-4H3zM7 8h10m-10 5h7',
+  zoomIn:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6m-3-3v6',
+  zoomOut:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6',
+  page:'M5 2h14v20H5Z',
+  book:'M12 6Q7 2 2 5v15q5-3 10 0 5-3 10 0V5q-5-3-10 1v14',
+  people:'M16 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M17 3.5a4 4 0 0 1 0 7.5m1 3a5 5 0 0 1 4 5v2',
+  scroll:'M5 3h14a3 3 0 0 1 3 3v2h-5m2-5c-1 0-2 1-2 3v12a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-2h10v2a3 3 0 0 0 3 3M5 16V3M8 8h6m-6 4h5',
+  muted:'M3 9h4l5-4v14l-5-4H3ZM17 10l5 5m0-5-5 5',
+  volume:'M2 9h4l5-4v14l-5-4H2ZM15 8q4 4 0 8m3-11q7 7 0 14',
+  full:'M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5',
+  small:'M8 4v5H3m13-5v5h5M8 20v-5H3m13 5v-5h5',
+  left:'M14.5 6l-6 6 6 6',right:'M9.5 6l6 6-6 6',close:'M5 5l14 14m0-14L5 19',
+};
+function icon(key){
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[key]}"/></svg>`;
+}
+all('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
+function label(el,key,title){
+  el.innerHTML=icon(key);
+  el.title=title;
+  el.setAttribute('aria-label',title);
+}
+const pad=n=>String(n).padStart(2,'0');
+const modal=$('#modal');
+function openDetail(html){
+  $('#detail').innerHTML=html;
+  modal.showModal();
+  modal.scrollTop=0;
+}
+$('#close').onclick=()=>modal.close();
+modal.onclick=e=>{if(e.target===modal)modal.close()};
+const issueLinks=all('.issues a');
+const issueLink=i=>issueLinks[i].hash;
+const castFilters=all('.filters button');
+const issueLabel=i=>castFilters[i+1].textContent;
+const laterIssues={
+  lightcaptain:[37],
+  skycourier:[37],
+  courierboy:[37],
+  trian:[37],
+  sirsi:[36],
+  margaret:[36],
+  frostnurses:[36],
+  lucius:[36],
+  blazemages:[35],
+  wraiths:[34,35],
+  solon:[34,35],
+  volguard:[33,36],
+  radaous:[33,36],
+  dregon:[33,36],
+  rikard:[33,36],
+  rhineris:[33,36],
+  amethystarmy:[32],
+  pier:[32],
+  daron:[32],
+  pirter:[32],
+  ashrecruits:[31],
+  zarauya:[31],
+  sailor:[30,37],
+  antleredeagle:[30],
+  skytowerguards:[30,37],
+  royaleaglet:[30,37],
+  blueeaglet:[30,37],
+  bronzeeagle:[30,37],
+  eaglewarden:[30,37],
+  flora:[30,37],
+  karty:[29],
+  vakond:[29,34],
+  jaffar:[29,34,35],
+  marco:[29,34,35],
+  zikka:[29,35],
+  redflower:[29],
+  miners:[28,35],
+  sierrastaff:[28,35],
+  mauronik:[28,29,34],
+  varnis:[27,33],
+  lumpa:[27],
+  snowmother:[27,33],
+  flameguard:[25],
+  richard:[24,27],
+  numpille:[24,25,31],
+  skycoach:[24],
+  clarisse:[24,27,33],
+  lorena:[23,28,29,34,35],julia:[23,29,35],amanda:[23,29],escape:[23],
+  patkany:[22,26],
+  edmund:[22],
+  goldvisor:[22],
+  blondboy:[22],
+  pofa:[22],
+  goldenguard:[21,22,24,25,26,27,31,32,33],
+  anhurt:[21],
+  berington:[21,25,26,31,32],
+  joko:[20],
+  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36],
+  liona:[5,9,12,15,17,18,20,24,27,33,36],martin:[5,9,12,15,17,20,24,27,33,36],ponzo:[5,7,12,20],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
+  lilly:[8,12,13,15,17,18,27],mangus:[8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18],olivia:[8,12,13,15,17,18,27],frostans:[8,15,17,18,24],walter:[8,21],
+  prixy:[6,10,14,19,30,32,37],ahel:[6,10,19,30,32,37],rohendar:[6,10],florentos:[6,10,19,30],
+  divine:[10,32,37],silverguard:[10],rohan:[10,14,19,30,32,37],noel:[10,32],eagleriders:[10,12,14,30,31],meredy:[10,13,14,16,21,24,34],dolor:[10,14,32],
+  ered:[11,15,18,32],ashlord:[26,31,32],den:[11,18,21,25,26,31,32],holden:[11,14,16,17,21,22,24,25,26,27,31,32],rod:[11,12,14,17,18,21,24,25,26,31,32],
+  julianna:[12,14,18,21,25,31],mimi:[12,13,15,17,18],peris:[12,14,19,31,32],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
+  aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
+  silverfour:[14,21],assassin:[14],mages:[14],
+  tavernguards:[15],leva:[15,21,34],
+  thoros:[16,22,26,32],daran:[16,22,32],phoenixqueens:[16,18,23,29],champions:[16,34],
+  joben:[17],nanny:[17],volumber:[17,24,27,33,36],paulina:[17,24,27,33],harparia:[17,20,24],iceking:[17],
+  witness:[18],sebastian:[18],colt:[18],rodwife:[18,21],oldking:[18],elizabeth:[18]
+};
+const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
+function portraitPath(id,filter){
+  if(filter===38&&['prixy','sailor','ahel'].includes(id))return portraitPath(id,31);
+  if(filter===37&&id==='ginerva')return 'cast/ginerva-37.webp';
+  if((filter===35||filter===36)&&id==='lorena')return portraitPath(id,30);
+  if((filter===34||filter===37)&&['ginerva','doctor','martin','danzoo','liona','clarisse'].includes(id))return portraitPath(id,28);
+  if(id==='radaous'||id==='sirsi')return `cast/${id}.webp?v=2`;
+  if(filter===32&&['rod','julianna'].includes(id))return portraitPath(id,26);
+  if(filter===28&&id==='doctor')return 'cast/doctor-28.webp';
+  if(filter===28&&['ginerva','martin','clarisse','danzoo','liona'].includes(id))return portraitPath(id,25);
+  if(filter===27&&id==='thoros')return 'cast/thoros-27.webp';
+  if(filter===27&&id==='rod')return 'cast/rod-22.webp';
+  if(filter===33&&id==='rod')return portraitPath(id,26);
+  if(filter===33&&id==='thoros')return portraitPath(id,27);
+  if(id==='ashlord')return 'cast/ered-rod4.webp';
+  if(filter===26&&['rod','julianna'].includes(id))return 'cast/'+id+'-22.webp';
+  if(filter===25&&['ginerva','martin','clarisse'].includes(id))return 'cast/'+id+'-25.webp';
+  if(filter===25&&id==='danzoo')return 'cast/danzoo-21.webp';
+  if(filter===25&&id==='liona')return 'cast/liona-16.webp';
+  if((filter===24||filter===29||filter===30)&&id==='lorena')return 'cast/lorena-24.webp';
+  if(id==='karty')return 'cast/karty.webp?v=3';
+  if(['sierrastaff','zikka','zakura'].includes(id))return `cast/${id}.webp?v=2`;
+  if(filter===23&&['thoros','pofa'].includes(id))return 'cast/'+id+'-23.webp';
+  if(filter===23&&id==='daran')return 'cast/daran-17.webp';
+  if(filter===23&&id==='danzoo')return 'cast/danzoo-21.webp';
+  if(filter===22&&['rod','julianna'].includes(id))return 'cast/'+id+'-22.webp';
+  if(filter===22&&id==='danzoo')return 'cast/danzoo-16.webp';
+  if(filter===21&&id==='danzoo')return 'cast/danzoo-21.webp';
+  if(filter===21&&id==='liona')return 'cast/liona-16.webp';
+  if(filter===31&&id==='sailor')return 'cast/sailor-31.webp';
+  if((filter===20||filter===31)&&id==='prixy')return 'cast/prixy-20.webp?v=2';
+  if(['flora','eaglewarden','bronzeeagle','blueeaglet','royaleaglet','skytowerguards'].includes(id))return 'cast/'+id+'.webp?v=2';
+  if(filter===19&&['lilly','julianna'].includes(id))return 'cast/'+id+'-19.webp';
+  if(filter===17&&(id==='thoros'||id==='daran'))return 'cast/'+id+'-17.webp';
+  if(id==='thoros'||id==='patkany')return `cast/${id}.webp?v=2`;
+  if(id==='ginerva'&&filter===18)return 'cast/ginerva-18.webp';
+  if((filter===16||filter===18||filter===19)&&['danzoo','liona','martin','olivia'].includes(id))return 'cast/'+id+'-16.webp';
+  if(id==='ginerva'&&filter===13)return 'cast/ginerva-13.webp';
+  if(id==='danzoo'&&(filter===10||filter===13||filter===14))return 'cast/danzoo-10.webp';
+  if(id==='ginerva'&&(!filter||filter===6||filter===14||filter===15||filter===16||filter===19))return 'cast/ginerva-6.webp';
+  if(id==='prixy'&&filter===15)return 'cast/prixy-7.webp';
+  if((filter===7||filter===11)&&(id==='prixy'||id==='ahel'))return `cast/${id}-${filter}.webp`;
+  return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
+}
+const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles};
+function showCast(filter){
+  castFilters.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===filter));
+  const profiles=chapterProfiles[filter] ?? {};
+  $('#portraits').dataset.filter=filter;
+  const visible=cast.map(([chapter,id,name,role],i)=>({
+    chapter,id,i,
+    role:profiles[id]?.role ?? role,
+    name:(!filter&&id==="sailor"?prixy5Profiles.sailor.name:null)??profiles[id]?.name ?? (id==='julianna'&&filter===8?'Julianna Thodor':name)
+  }))
+    .filter(({chapter,id})=>!filter||appearances(chapter,id).includes(filter-1));
+  if(filter){
+    const lead=issueLink(filter-1).split('/')[1].replace(/\d+$/,'');
+    const priority=c=>c.id===lead?2:Number(c.chapter===filter-1);
+    visible.sort((a,b)=>priority(b)-priority(a));
+  }
+  $('#portraits').innerHTML=visible.map(({id,name,role,i})=>`
+    <button class="portrait" data-index="${i}">
+      <img src="${portraitPath(id,filter)}" alt="">
+      <span><strong>${name}</strong><small>${role}</small></span>
+    </button>`).join('');
+}
+showCast(0);
+castFilters.forEach((btn,i)=>btn.onclick=()=>showCast(i));
+$('#portraits').onclick=e=>{
+  const btn=e.target.closest('button');
+  if(!btn)return;
+  const [chapter,id,,,bio]=cast[btn.dataset.index];
+  const role=btn.querySelector('small').textContent;
+  const desc=chapterProfiles[$('#portraits').dataset.filter]?.[id]?.bio ?? bio;
+  const name=btn.querySelector('strong').textContent;
+  openDetail(`<article class="profile">
+    <img src="${btn.querySelector('img').getAttribute('src')}" alt="">
+    <div><small>${role}</small><h2 id="modalName">${name}</h2><p>${desc}</p>
+    <div class="profile-links">${appearances(chapter,id).map(i=>`<a class="gold" href="${issueLink(i)}">${icon('book')}${issueLabel(i)}</a>`).join('')}</div></div>
+  </article>`);
+};
+$('#timeline').innerHTML=events.map(([era,name,text,chapter],i)=>`
+  <article>
+    <small>${era}</small>
+    <h2>${name}</h2>
+    <p>${text}</p>
+    ${chapter==null?'':`<a href="${issueLink(chapter)}">${issueLabel(chapter)} ${icon('right')}</a>`}
+  </article>`).join('');
+function route(){
+  const index=Math.max(0,all('nav a').findIndex(a=>a.hash===location.hash.split('/')[0]));
+  if(modal.open)modal.close();
+  if(!$('#comic-reader').hidden)$('#comic-back').click();
+  all('nav a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  all('main>section').forEach((s,i)=>s.hidden=i!==index);
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+route();
+function screenLabels(){
+  all('.full').forEach(el=>{
+    el.hidden=!document.fullscreenEnabled;
+    label(el,document.fullscreenElement?'small':'full',document.fullscreenElement?'Kilépés a teljes képernyőről':'Teljes képernyő');
+  });
+}
+screenLabels();
+document.addEventListener('fullscreenchange',screenLabels);
+all('.full').forEach(el=>el.onclick=()=>{
+  if(document.fullscreenElement)return document.exitFullscreen();
+  if(!$('#atlas').hidden&&!$('.atlas-body').hidden)return $('#map-full').click();
+  return document.documentElement.requestFullscreen();
+});

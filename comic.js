@@ -1,0 +1,334 @@
+'use strict';
+(()=>{
+const reader=$('#comic-reader'), view=$('#paper-view'), papers=$('#papers');
+const prev=$('#comic-prev'), next=$('#comic-next'), zoom=$('#zoom'), spread=$('#spread');
+const letteringToggle=$('#comic-lettering');
+const wide=matchMedia('(min-width: 930px) and (min-aspect-ratio: 5/4)');
+const issues=[
+  {id:'prologus', title:'A főnix öröksége', dir:'comic', text:lettering, alt:pageAlt,
+    lead:'A déli kapu elesett. Mielőtt az ostromlók elérik a tornyot, Julia királynőnek át kell adnia a főnix tüzét ötéves lányának.'},
+  {id:'thomas', title:'A hollók árnyéka', dir:'comic/thomas', text:thomasLettering, alt:thomasAlt,
+    lead:'Thomas herceg két kadéttal indul banditák nyomába. Az Ezüst Erdőben egy holt arany sas fekszik az útjukban. A lombok közt hollók várnak.'},
+  {id:'danzoo', title:'A korona ára', dir:'comic/danzoo', revision:'?v=4', text:danzooLettering, alt:danzooAlt,
+    lead:'Thomas halála után a tizenöt éves Danzoo lesz a trónörökös. A fiú attól fél, hogy mire apja királyt farag belőle, az ikernővére már rá sem ismer.'},
+  {id:'prixy', title:'Három nap a lángokig', dir:'comic/prixy', text:prixyLettering, alt:prixyAlt,
+    lead:'Prixy Florentót Thomas temetésére rendelik. Ha elmegy, az életét kockáztatja. Ha otthon marad, Ezüst Városét. Aztán a Mágus Tanács egyetlen nevet kér tőle.'},
+  {id:'lilly', title:'Alku a Holdért', dir:'comic/lilly', text:lillyLettering, alt:lillyAlt,
+    lead:'Uther király a kilencvenöt éves Mangusnak ajánlja fel a Birodalom Holdja címet. A herceg jót nevet. Felesége, Lilly már azt is tudja, mit kérjenek érte cserébe.'},
+  {id:'ginerva', title:'Eskü a felhők felett', dir:'comic/ginerva', text:ginervaLettering, alt:ginervaAlt,
+    lead:'Limpia legmagasabb bástyáján Ginerva megfogadja, hogy többé nem engedi el a gyerekei kezét. A király már eldöntötte, ki marad a palotában Thomas temetése után.'},
+  {id:'prixy2', title:'A mosoly éle', dir:'comic/prixy2', text:prixy2Lettering, alt:prixy2Alt,
+    lead:'Ezüst Város a szabadságát ünnepli. Prixy a bátyja karjába kapaszkodva mosolyog, amíg a tömegben meg nem villan egy ezüsttőr. Ahel akkor is mosolyog.'},
+  {id:'rod', title:'Két tűz között', dir:'comic/rod', revision:'?v=3', text:rodLettering, alt:rodAlt,
+    lead:'Uther lángba borítaná Ezüst Várost. Rod Thodor három nevet mutat a térképen, hogy időt nyerjen. Mire visszaér az asztalhoz, a király már az ő családjáról kérdezősködik.'},
+  {id:'lilly2', title:'Vér a selymen', dir:'comic/lilly2', text:lilly2Lettering, alt:lilly2Alt,
+    lead:'Mimi csak azt szeretné tudni, felveheti-e a kék ruháját. Lilly megígéri, hogy amint odaérnek, átöltözhet. Csakhogy Mangus egy nappal a temetés előtt megállíttatja a hintót.'},
+  {id:'danzoo2', title:'A márvány mosolya', dir:'comic/danzoo2', text:danzoo2Lettering, alt:danzoo2Alt,
+    lead:'Thomas temetésén az udvar az új trónörököst figyeli. Danzoo megígéri Martinnak, hogy foghatja a kezét. Aztán a lépcső alján találkozik a tekintete az apjáéval.'},
+  {id:'prixy3', title:'Égi kalitka', dir:'comic/prixy3', text:prixy3Lettering, alt:prixy3Alt,
+    lead:'Ahel szerint Soras királya megszerezte a tőrt, amellyel megölték Thomast. Prixynek egyetlen napja maradt, hogy tisztázza a népét. A bizonyítékért a sasok fészkébe kell repülnie.'},
+  {id:'thoros', title:'Két tallér híján', dir:'comic/thoros', revision:'?v=3', text:thorosLettering, alt:thorosAlt,
+    lead:'Ered Dandarion a csillagokat ígéri Thorosnak, ha vele szökik a sivatagba. A második vendég a hallgatását követeli. Reggel Thoros megszámolja, mire futja a két úr után.'},
+  {id:'ginerva2', title:'A gyász színe', dir:'comic/ginerva2', text:ginerva2Lettering, alt:ginerva2Alt,
+    lead:'Uther vörös bársonyt parancsol a gyászoló királynéra. A lakomán Ginerva egyetlen pillanatra viszontlátja a férfit, akibe beleszeretett. Aztán Rod Thodor bemutatja a lányát.'},
+  {id:'lilly3', title:'Viasz és levendula', dir:'comic/lilly3', text:lilly3Lettering, alt:lilly3Alt,
+    lead:'Lilly egyetlen könnyet sem ejt Mangus ravatalánál. Amikor Ginerva megérkezik, mégis szüksége lesz a csipkés kendőre. Szóba kerül az első férje, Szarvkő hercege.'},
+  {id:'rod2', title:'A kardnak nincs hűsége', dir:'comic/rod2', text:rod2Lettering, alt:rod2Alt,
+    lead:'Peris Kékszárny egy ezüsttőrt pörget az ujjai között. Azt állítja, hogy Thomas vére volt rajta. Rodnak egy régi háború jut eszébe. Az is egy ilyen tőrrel kezdődött.'},
+  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', text:danzoo3Lettering, alt:danzoo3Alt,
+    lead:'Kilencen ülnek az asztalnál a palota legmagasabb tornyában. Danzoo még a levesénél tart, amikor az apja bejelenti, ki örökli a Völgyet. Aztán Lilly előáll a férje másik kívánságával.'},
+  {id:'thoros2', title:'A főnix illata', dir:'comic/thoros2', text:thoros2Lettering, alt:thoros2Alt,
+    lead:'Thorosnak egyetlen estére elég Tűztölcsére maradt. Olyan vendéget keres, aki felismeri a főnixkirálynők parfümjét. Daran Gialsik egyetlen szippantás után feláll a párnáiról.'},
+  {id:'ginerva3', title:'Az első hóig', dir:'comic/ginerva3', text:ginerva3Lettering, alt:ginerva3Alt,
+    lead:'A hintó készen áll, de Ginerva még a kaput figyeli. Mit mondjon az ikreknek, ha most látja őket utoljára? A nyakában ott az üvegcse, amit huszonkét éve az édesanyja adott neki búcsúzóul.'},
+  {id:'lilly4', title:'Egyetlen tollvonás', dir:'comic/lilly4', text:lilly4Lettering, alt:lilly4Alt,
+    lead:'Ered hűséget esküszik a Völgy új úrnőjének. A palota lépcsőjén Lilly szembetalálkozik Johanna Thodorral. Odafent pedig Olivia várja, ölében egy darabokra vágott ruhával.'},
+  {id:'prixy4', title:'Minden egyes hajszálért', dir:'comic/prixy4-v2', revision:'?v=3', text:prixy4Lettering, alt:prixy4Alt,
+    lead:'Prixy egy csizmával készül megvédeni magát az óriássastól. Aztán meglátja, mit rejteget a madár a szárnya alatt. A folyosóról ekkor nehéz csizmák dobbanása hallatszik.'},
+  {id:'danzoo4', title:'Két körrel tartozol', dir:'comic/danzoo4', revision:'?v=4', text:danzoo4Lettering, alt:danzoo4Alt,
+    lead:'Danzoo végre beléphet a Kolosszusba. Azt várja, hogy megtanul parancsolni az égnek. Gunther Mund egyetlen villámot mutat neki, aztán futni küldi.'},
+  {id:'rod3', title:'A korona festéke', dir:'comic/rod3', revision:'?v=3', text:rod3Lettering, alt:rod3Alt,
+    lead:'Uther feje fölött évszázadok óta mozdulatlanul lebeg egy kard. Rod ma először kíváncsi rá, mire vár. Két nap múlva indulnia kell, és még hátravan a legnehezebb beszélgetés.'},
+  {id:'thoros3', title:'Csak három utca', dir:'comic/thoros3', revision:'?v=4', text:thoros3Lettering, alt:thoros3Alt,
+    lead:'Gialsik házától három utcányira van az otthonom. Máskor csukott szemmel is hazatalálnék. Ma éjjel az Aranygárda minden ajtón bekopog.'},
+  {id:'lorena', title:'Hamu a bársonyon', dir:'comic/lorena', revision:'?v=5', text:lorenaLettering, alt:lorenaAlt,
+    lead:'Ötvenöt éve minden nap elmondom a nővéremnek, mi történt odakint. Ma két repedést találtam a Tűzszíven. Bárcsak most az egyszer válaszolna.'},
+  {id:'ginerva4', title:'A vas nem melegít', dir:'comic/ginerva4', revision:'?v=3', text:ginerva4Lettering, alt:ginerva4Alt,
+    lead:'Huszonkét éve, a koronázásom napján megfogadtam, hogy többé Frosta felé sem nézek. Most a fiamat szorítom magamhoz, és a hóban szüleim várát keresem.'},
+  {id:'rod4', title:'Kéretlen vendégek', dir:'comic/rod4', revision:'?v=4', text:rod4Lettering, alt:rod4Alt,
+    lead:'Száz gárdistát hoztunk Ashay védelmére. A faluban egy öregember rozsdás kaszát szorongat. A várfalon íjászok várnak. Mind felénk néznek.'},
+  {id:'thoros4', title:'Egyetlen névért', dir:'comic/thoros4', revision:'?v=2', text:thoros4Lettering, alt:thoros4Alt,
+    lead:'A táskámban elfér egy hajó ára. Reggelre úton lehetnék Shinrába. Ehelyett lopott mellvértben masírozok ezer katona között, hátha valamelyik sisak alatt meglátom Holdent.'},
+  {id:'ginerva5', title:'Huszonkét tél', dir:'comic/ginerva5', revision:'?v=2', text:ginerva5Lettering, alt:ginerva5Alt,
+    lead:'A húgom nevetését ezer közül is megismerném. Aztán megkérdezem tőle, hol van apa. Rhineris elfordul, és a trónterem felé indul.'},
+  {id:'marco', title:'A hegy éhsége', dir:'comic/marco', revision:'?v=2', text:marcoLettering, alt:marcoAlt,
+    lead:'Azt mondtam Sierrának, hogy inkább megyek a mauronikok közé, mint még egyszer Jaffarral. Most indulok a mauronikok közé. Jaffarral.'},
+  {id:'lorena2', title:'Lakoma a parázson', dir:'comic/lorena2', revision:'?v=1', text:lorena2Lettering, alt:lorena2Alt,
+    lead:'Odafent egyetlen gombát osztanak négyfelé. A Vasháromszögben már az ajtó előtt érzem a sült hús és a fűszeres bor illatát. Ma ezektől az emberektől kell sereget kérnem.'},
+  {id:'prixy5', title:'Egy toll súlya', dir:'comic/prixy5', revision:'?v=1', text:prixy5Lettering, alt:prixy5Alt,
+    lead:'Flora ma is hozott kenyeret. Már éreztem az ujjam hegyén a héját, amikor visszarántotta a tálcát. Azt mondja, ma a szerelemről meséljek.'},
+  {id:'rod5', title:'A pajzson kívül', dir:'comic/rod5', revision:'?v=1', text:rod5Lettering, alt:rod5Alt,
+    lead:'Száz aranyvértes. Ezer gyalogos. Az asztalon könnyű volt ide-oda tologatni őket. Most az egyikük elejtette a lándzsáját, és csak áll fölötte a sárban.'},
+  {id:'thoros5', title:'A csend túloldalán', dir:'comic/thoros5', revision:'?v=1', text:thoros5Lettering, alt:thoros5Alt,
+    lead:'Ha megmozdulok, meghallják. Ha behunyom a szemem, még mindig hallom őket. Egyetlen deszka választ el Ashay új uraitól.'},
+  {id:'ginerva6', title:'A hóba írt eskü', dir:'comic/ginerva6', revision:'?v=1', text:ginerva6Lettering, alt:ginerva6Alt,
+    lead:'A fiam az ujjam köré kulcsolja a kezét. Megígérem neki, hogy mindentől megóvom. Akkor még nem tudom, hányan táboroznak a Jégfolyónál.'},
+  {id:'marco2', title:'Két penge a hamuban', dir:'comic/marco2', revision:'?v=1', text:marco2Lettering, alt:marco2Alt,
+    lead:'Vakond azt mondta, még ő sem lát fel a Labirintusba. Most értem, miért. Ahányszor megállunk, a sötétben valami még lép egyet.'},
+  {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=1', text:lorena3Lettering, alt:lorena3Alt,
+    lead:'Hetven pajzs maradt köztünk. A túloldalon egy asszony a két fiát szorítja. Ha most a pajzsok mögé bújok, többé senki sem hisz nekem.'},
+  {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=1', text:ginerva7Lettering, alt:ginerva7Alt,
+    lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
+  {id:'prixy6', title:'A hetedik kő', dir:'comic/prixy6', revision:'?v=1', text:prixy6Lettering, alt:prixy6Alt,
+    lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'}
+];
+let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
+let issue,storageKey,lastPage,nums;
+const pageName=n=>n?n+'. oldal':'Borító';
+function imagePath(n){
+  // Az új hídi jelenet a korábbi 4. és 5. lap közé került.
+  const file=issue.id==='thomas'&&n>=5?(n===5?'bridge':n-1):n;
+  return `${issue.dir}/${file}.webp${issue.revision||''}`;
+}
+all('.issues a').forEach((a,i)=>{
+  const book=issues[i];
+  a.setAttribute('aria-label',`${issueLabel(i)} – ${book.title}, ${book.text.length-1} oldal`);
+  a.innerHTML=`<span class="book">
+      <span class="book-cover"><img src="${book.dir}/cover.webp${book.revision||''}" alt="${book.title}" draggable="false"></span>
+      <span class="spine"></span><span class="pages"></span><span class="foot"></span>
+    </span>
+    <span class="book-label"><b>${pad(i+1)}</b><strong>${issueLabel(i)}</strong>${icon('right')}</span>`;
+  a.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||reduced.matches)return;
+    const rect=a.getBoundingClientRect();
+    const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+    a.style.setProperty('--tilt',((x-.5)*16)+'deg');
+    a.style.setProperty('--pitch',((.5-y)*10)+'deg');
+    a.style.setProperty('--shine',x*115+'%');
+  });
+});
+const shelf=$('.shelf'), track=$('#issues');
+const books=all('.issues a');
+const steps=issues.map((book,i)=>{
+  const step=document.createElement('button');
+  step.type='button';
+  step.title=pad(i+1)+' · '+book.title;
+  step.setAttribute('aria-label',step.title);
+  step.addEventListener('click',()=>centerBook(i));
+  $('.shelf-steps').append(step);
+  return step;
+});
+const wrap=n=>(n+books.length)%books.length;
+let centered=books.length-1;
+function centerBook(n){
+  centered=wrap(n);
+  books.forEach((book,i)=>{
+    // A legrövidebb úton kerüljön a kiválasztott füzet mellé.
+    let offset=wrap(i-centered);
+    if(offset>books.length/2)offset-=books.length;
+    const old=Number(book.dataset.offset);
+    book.classList.toggle('wrap',Math.abs(old-offset)>books.length/2);
+    book.dataset.offset=offset;
+    book.hidden=Math.abs(offset)>2;
+    book.tabIndex=offset===0?0:-1;
+    steps[i].setAttribute('aria-pressed',String(offset===0));
+  });
+  $('.shelf-status').textContent=steps[centered].title;
+  if(track.contains(document.activeElement))books[centered].focus({preventScroll:true});
+}
+centerBook(centered);
+$('#shelf-prev').onclick=()=>centerBook(centered-1);
+$('#shelf-next').onclick=()=>centerBook(centered+1);
+let gesture,dragged=false;
+track.addEventListener('dragstart',e=>e.preventDefault());
+track.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary||e.button!==0)return;
+  dragged=false;
+  gesture={id:e.pointerId,x:e.clientX,y:e.clientY};
+});
+track.addEventListener('pointermove',e=>{
+  if(gesture?.id!==e.pointerId)return;
+  const dx=e.clientX-gesture.x;
+  if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(e.clientY-gesture.y)){
+    dragged=true;
+    track.setPointerCapture(e.pointerId);
+  }
+});
+track.addEventListener('pointerup',e=>{
+  if(gesture?.id!==e.pointerId)return;
+  const dx=e.clientX-gesture.x;
+  if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(e.clientY-gesture.y)){
+    dragged=true;
+    centerBook(centered+(dx<0?1:-1));
+  }
+  gesture=null;
+});
+track.addEventListener('pointercancel',()=>{gesture=null});
+track.addEventListener('click',e=>{if(dragged&&e.detail)e.preventDefault()});
+function paper(n){
+  const coverTitle=`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
+  const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
+    `<span class="letter ${type}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
+  return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;
+}
+const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${n}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
+function loadIssue(){
+  const index=all('.issues a').findIndex(a=>a.hash===location.hash);
+  $('.shelf').hidden=index>=0;
+  $('.hero').hidden=index<0;
+  if(index<0){
+    if(issue&&location.hash==='#kepregeny')$('.issues a[aria-current]')?.focus({preventScroll:true});
+    issue=null;
+    $('#comics').dataset.issue='shelf';
+    return;
+  }
+  centerBook(index);
+  issue=issues[index];
+  lastPage=issue.text.length-1;
+  nums=issue.text.map((_,n)=>n);
+  storageKey='forthura.comic.'+issue.id+(issue.id==='prixy4'?'.v2':'');
+  saved=0;
+  try{
+    if(index===1&&!localStorage.getItem(storageKey+'.bridge')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>=5)localStorage.setItem(storageKey,old+1);
+      localStorage.setItem(storageKey+'.bridge','1');
+    }
+    saved=Number(localStorage.getItem(storageKey));
+  }catch{}
+  for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
+  letteringToggle.hidden=issue.id!=='lorena';
+  all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#issue-number').textContent=pad(index+1)+'. szám';
+  $('#issue-label').textContent=issueLabel(index);
+  $('#issue-length').textContent=lastPage+' oldal';
+  $('.comic-bar h2').textContent=issue.title;
+  $('#title-art').src=issue.dir+'/title.webp'+(issue.revision||'');
+  $('#title-art').alt=issue.title;
+  $('#key-art').src=issue.dir+'/hero.webp'+(issue.id==='danzoo'?'?v=5':issue.revision||'');
+  $('.issue-info p').textContent=issue.lead;
+  reader.setAttribute('aria-label',issue.title+' – képregényolvasó');
+  if(!reduced.matches&&!$('#comics').hidden){
+    $('#key-art').animate([{opacity:.5,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:480,easing:'ease-out'});
+  }
+  $('#page-steps').innerHTML=nums.map(n=>`<button title="${pageName(n)}" aria-label="${pageName(n)}" data-step="${n}"></button>`).join('');
+  resume();
+  if(document.activeElement.closest('.issues'))$('.to-shelf').focus({preventScroll:true});
+}
+function resume(){
+  $('#resume').hidden=!(saved>1&&saved<=lastPage);
+  $('#resume').textContent='Folytatás · '+saved+'. oldal';
+  $('#read').className=$('#resume').hidden?'gold':'outline';
+}
+window.addEventListener('hashchange',loadIssue);
+loadIssue();
+function two(){return pair&&wide.matches&&!big}
+function startAt(n){return two()&&n&&n%2===0?n-1:n}
+function render(n,animate=false){
+  if(n<0||n>lastPage)return;
+  const old=startAt(cursor);
+  cursor=n;
+  const a=startAt(n),b=two()&&a?Math.min(lastPage,a+1):a;
+  const indices=b===a?[a]:[a,b];
+  if(a){
+    saved=cursor;
+    try{localStorage.setItem(storageKey,saved)}catch{}
+  }
+  reader.classList.toggle('zoomed',big);
+  papers.classList.toggle('duo',indices.length===2);
+  papers.innerHTML=indices.map(paper).join('');
+  view.scrollTo(0,0);
+  if(animate&&a!==old&&!reduced.matches){
+    const forward=a>old;
+    const node=forward?papers.lastElementChild:papers.firstElementChild;
+    node.animate([
+      {transform:`perspective(1300px) rotateY(${forward?-65:65}deg)`,filter:'brightness(.52)'},
+      {transform:'perspective(1300px) rotateY(0deg)',filter:'brightness(1)'}
+    ],{duration:380,easing:'cubic-bezier(.15,.75,.3,1)'});
+    node.style.transformOrigin=forward?'left':'right';
+  }
+  $('#folio').textContent=a?indices.join('–')+' / '+lastPage:'Borító';
+  all('#page-steps [data-step]').forEach(btn=>btn.setAttribute('aria-current',indices.includes(+btn.dataset.step)?'page':'false'));
+  prev.disabled=a===0;
+  next.disabled=b===lastPage;
+  spread.hidden=!wide.matches;
+  label(spread,two()?'page':'book',two()?'Egyoldalas nézet':'Kétoldalas nézet');
+  label(zoom,big?'zoomOut':'zoomIn',big?'Teljes oldal':'Nagyítás');
+  if(b<lastPage){const img=new Image();img.src=`${imagePath(b+1)}`}
+}
+function open(n){
+  if(reader.hidden){
+    returnFocus=document.activeElement;
+    reader.hidden=false;
+    $('header').hidden=$('main').hidden=true;
+    document.body.classList.add('cinema');
+    big=false;
+  }
+  render(n);
+  view.focus({preventScroll:true});
+}
+$('#comic-back').onclick=()=>{
+  reader.hidden=true;
+  $('header').hidden=$('main').hidden=false;
+  document.body.classList.remove('cinema');
+  papers.replaceChildren();
+  resume();
+  returnFocus?.focus({preventScroll:true});
+};
+$('#read').onclick=()=>open(1);
+$('#issue').onclick=()=>open(0);
+$('#resume').onclick=()=>open(saved);
+$('#browse').onclick=$('#comic-grid').onclick=()=>{
+  openDetail(`<div class="page-menu"><h2 id="modalName">Oldalak</h2><div class="comic-thumbs">${nums.map(thumb).join('')}</div></div>`);
+  all('.comic-thumbs button').forEach(btn=>btn.onclick=()=>{modal.close();open(+btn.dataset.sheetLink)});
+};
+$('#page-steps').onclick=e=>{
+  const btn=e.target.closest('button');
+  if(btn)render(+btn.dataset.step,true);
+};
+prev.onclick=()=>render(Math.max(0,startAt(cursor)-(two()?2:1)),true);
+next.onclick=()=>render(cursor===0?1:startAt(cursor)+(two()?2:1),true);
+spread.onclick=()=>{pair=!two();big=false;render(cursor)};
+zoom.onclick=()=>{big=!big;render(cursor)};
+letteringToggle.onclick=()=>{
+  const hidden=reader.classList.toggle('lettering-hidden');
+  letteringToggle.setAttribute('aria-pressed',String(!hidden));
+  letteringToggle.title=hidden?'Szövegkockák megjelenítése':'Szövegkockák elrejtése';
+};
+wide.addEventListener('change',()=>{if(!reader.hidden)render(cursor)});
+let touch;
+view.addEventListener('touchstart',e=>{
+  touch=!big&&e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+view.addEventListener('touchend',e=>{
+  if(!touch)return;
+  const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
+  touch=null;
+  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.3))(dx>0?prev:next).click();
+},{passive:true});
+papers.onclick=e=>{
+  const sheet=e.target.closest('.paper');
+  if(!sheet||big)return;
+  const rect=sheet.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;
+  big=true;render(+sheet.dataset.sheet);
+  const target=papers.firstElementChild;
+  view.scrollTo(x*target.clientWidth-view.clientWidth/2,y*target.clientHeight-view.clientHeight/2);
+};
+document.addEventListener('keydown',e=>{
+  if(modal.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(reader.hidden){
+    if(!shelf.hidden&&!$('#comics').hidden&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+      const target={ArrowLeft:centered-1,ArrowRight:centered+1,Home:0,End:books.length-1}[e.key];
+      if(typeof target==='number'){
+        e.preventDefault();
+        centerBook(target);
+      }
+    }
+    if(e.key==='Escape'&&issue)location.hash='#kepregeny';
+    return;
+  }
+  const action={Escape:big?zoom:$('#comic-back'),ArrowLeft:prev,ArrowRight:next,Home:$('#page-steps [data-step="0"]'),End:$(`#page-steps [data-step="${lastPage}"]`)}[e.key];
+  if(action){e.preventDefault();action.click()}
+});
+})();

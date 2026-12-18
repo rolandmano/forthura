@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090a10">
+  <title>Forthura – Az Ezüst Tőr · Madarász Roland</title>
+  <link rel="icon" href="crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=41">
+  <link rel="stylesheet" href="comic.css?v=41">
+  <link rel="stylesheet" href="atlas.css?v=5">
+  <link rel="stylesheet" href="capitals.css">
+  <link rel="preload" href="comic/panorama.webp" as="image">
+  <script defer src="story.js?v=56"></script>
+  <script defer src="app.js?v=56"></script>
+  <script defer src="effects.js"></script>
+  <script defer src="comic/dialogue.js"></script>
+  <script defer src="comic/thomas/dialogue.js"></script>
+  <script defer src="comic/danzoo/dialogue.js?v=4"></script>
+  <script defer src="comic/prixy/dialogue.js"></script>
+  <script defer src="comic/lilly/dialogue.js"></script>
+  <script defer src="comic/ginerva/dialogue.js"></script>
+  <script defer src="comic/prixy2/dialogue.js"></script>
+  <script defer src="comic/rod/dialogue.js"></script>
+  <script defer src="comic/lilly2/dialogue.js"></script>
+  <script defer src="comic/danzoo2/dialogue.js"></script>
+  <script defer src="comic/prixy3/dialogue.js"></script>
+  <script defer src="comic/thoros/dialogue.js?v=2"></script>
+  <script defer src="comic/ginerva2/dialogue.js"></script>
+  <script defer src="comic/lilly3/dialogue.js"></script>
+  <script defer src="comic/rod2/dialogue.js"></script>
+  <script defer src="comic/danzoo3/dialogue.js"></script>
+  <script defer src="comic/thoros2/dialogue.js"></script>
+  <script defer src="comic/ginerva3/dialogue.js"></script>
+  <script defer src="comic/lilly4/dialogue.js"></script>
+  <script defer src="comic/prixy4-v2/dialogue.js?v=1"></script>
+  <script defer src="comic/danzoo4/dialogue.js?v=3"></script>
+  <script defer src="comic/rod3/dialogue.js?v=3"></script>
+  <script defer src="comic/thoros3/dialogue.js?v=2"></script>
+  <script defer src="comic/lorena/dialogue.js?v=4"></script>
+  <script defer src="comic/ginerva4/dialogue.js?v=2"></script>
+  <script defer src="comic/rod4/dialogue.js?v=2"></script>
+  <script defer src="comic/thoros4/dialogue.js?v=1"></script>
+  <script defer src="comic/ginerva5/dialogue.js?v=2"></script>
+  <script defer src="comic/marco/dialogue.js?v=1"></script>
+  <script defer src="comic/lorena2/dialogue.js?v=1"></script>
+  <script defer src="comic/prixy5/dialogue.js?v=1"></script>
+  <script defer src="comic/rod5/dialogue.js?v=1"></script>
+  <script defer src="comic/thoros5/dialogue.js?v=1"></script>
+  <script defer src="comic/ginerva6/dialogue.js?v=1"></script>
+  <script defer src="comic/marco2/dialogue.js?v=1"></script>
+  <script defer src="comic/lorena3/dialogue.js?v=1"></script>
+  <script defer src="comic/ginerva7/dialogue.js?v=1"></script>
+  <script defer src="comic/prixy6/dialogue.js?v=1"></script>
+  <script defer src="comic.js?v=56"></script>
+  <script defer src="atlas-data.js?v=2"></script>
+  <script defer src="crests.js"></script>
+  <script defer src="capitals.js?v=2"></script>
+  <script defer src="atlas.js?v=6"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="#kepregeny"><img src="crest.svg" alt="">Forthura</a>
+    <nav aria-label="Főmenü">
+      <a href="#kepregeny"><i data-icon="panels"></i>Képregény</a>
+      <a href="#szereplok"><i data-icon="people"></i>Szereplők</a>
+      <a href="#kronika"><i data-icon="scroll"></i>Krónika</a>
+      <a href="#terkep"><i data-icon="map"></i>Térkép</a>
+    </nav>
+    <div class="tools">
+      <button class="sound round"></button>
+      <button class="full round"></button>
+    </div>
+  </header>
+  <main>
+    <section id="comics" aria-label="Képregény">
+      <div class="hero" hidden>
+        <img id="key-art" alt="">
+        <div class="issue-info">
+          <a class="to-shelf" href="#kepregeny"><i data-icon="left"></i>Összes képregény</a>
+          <div class="byline"><span id="issue-number"></span> <b id="issue-label"></b> <span id="issue-length"></span></div>
+          <h1><img id="title-art" alt=""></h1>
+          <p></p>
+          <div class="actions">
+            <button class="gold" id="resume" hidden></button>
+            <button class="gold" id="read"><i data-icon="book"></i>Olvasás</button>
+            <button class="outline" id="issue"><i data-icon="page"></i>Borító</button>
+            <button class="outline" id="browse"><i data-icon="grid"></i>Oldalak</button>
+          </div>
+        </div>
+      </div>
+      <div class="shelf" role="region" aria-label="Képregényszámok" aria-roledescription="Lapozható könyvespolc">
+        <div class="shelf-head"><small>Madarász Roland</small><h1>Az Ezüst Tőr</h1></div>
+        <div class="issues" id="issues">
+          <a href="#kepregeny/prologus"></a>
+          <a href="#kepregeny/thomas"></a>
+          <a href="#kepregeny/danzoo"></a>
+          <a href="#kepregeny/prixy"></a>
+          <a href="#kepregeny/lilly"></a>
+          <a href="#kepregeny/ginerva"></a>
+          <a href="#kepregeny/prixy2"></a>
+          <a href="#kepregeny/rod"></a>
+          <a href="#kepregeny/lilly2"></a>
+          <a href="#kepregeny/danzoo2"></a>
+          <a href="#kepregeny/prixy3"></a>
+          <a href="#kepregeny/thoros"></a>
+          <a href="#kepregeny/ginerva2"></a>
+          <a href="#kepregeny/lilly3"></a>
+          <a href="#kepregeny/rod2"></a>
+          <a href="#kepregeny/danzoo3"></a>
+          <a href="#kepregeny/thoros2"></a>
+          <a href="#kepregeny/ginerva3"></a>
+          <a href="#kepregeny/lilly4"></a>
+          <a href="#kepregeny/prixy4"></a>
+          <a href="#kepregeny/danzoo4"></a>
+          <a href="#kepregeny/rod3"></a>
+          <a href="#kepregeny/thoros3"></a>
+          <a href="#kepregeny/lorena"></a>
+          <a href="#kepregeny/ginerva4"></a>
+          <a href="#kepregeny/rod4"></a>
+          <a href="#kepregeny/thoros4"></a>
+          <a href="#kepregeny/ginerva5"></a>
+          <a href="#kepregeny/marco"></a>
+          <a href="#kepregeny/lorena2"></a>
+          <a href="#kepregeny/prixy5"></a>
+          <a href="#kepregeny/rod5"></a>
+          <a href="#kepregeny/thoros5"></a>
+          <a href="#kepregeny/ginerva6"></a>
+          <a href="#kepregeny/marco2"></a>
+          <a href="#kepregeny/lorena3"></a>
+          <a href="#kepregeny/ginerva7"></a>
+          <a href="#kepregeny/prixy6"></a>
+        </div>
+        <div class="shelf-controls">
+          <button class="round" id="shelf-prev" aria-controls="issues" aria-label="Előző képregény"><i data-icon="left"></i></button>
+          <div class="shelf-steps"></div>
+          <button class="round" id="shelf-next" aria-controls="issues" aria-label="Következő képregény"><i data-icon="right"></i></button>
+          <span class="shelf-status" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </div>
+    </section>
+    <section class="library" id="cast" hidden>
+      <div class="eyebrow">Az Ezüst Tőr</div>
+      <h1>Szereplők</h1>
+      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button></div>
+      <div id="portraits"></div>
+    </section>
+    <section class="library" id="history" hidden>
+      <div class="eyebrow">Forthura történelme</div>
+      <h1>Krónika</h1>
+      <div id="timeline"></div>
+      <footer>Madarász Roland <em>Forthura – Az Ezüst Tőr</em> című regénye és történelmi feljegyzései alapján. Rövidített képregényes feldolgozás.</footer>
+    </section>
+    <section id="atlas" hidden aria-label="Forthura interaktív térképe">
+      <div class="atlas-head">
+        <h1>Forthura térképe</h1>
+        <div id="charts" role="group" aria-label="Térképlapok"></div>
+      </div>
+      <div id="city-shelf" hidden aria-label="Várostérképek"></div>
+      <div id="arms" hidden>
+        <div class="arm-show">
+          <div id="arm-stage" aria-live="polite"></div>
+          <button type="button" class="round" id="arm-prev" aria-label="Előző címer"><i data-icon="left"></i></button>
+          <button type="button" class="round" id="arm-next" aria-label="Következő címer"><i data-icon="right"></i></button>
+        </div>
+        <div id="arm-roll" aria-label="Városi címerek"></div>
+        <dialog id="arm-dialog" aria-label="Nagyított címer"></dialog>
+      </div>
+      <div id="city-nav" hidden>
+        <button aria-label="Összes város"><i data-icon="grid"></i> <span>Összes város</span></button>
+        <button data-delta="-1" aria-label="Előző város"><i data-icon="left"></i></button>
+        <select id="city-picker" aria-label="Várostérkép kiválasztása"></select>
+        <button data-delta="1" aria-label="Következő város"><i data-icon="right"></i></button>
+      </div>
+      <div class="atlas-body">
+        <div class="atlas-view">
+          <div id="map-window" tabindex="0" role="region" aria-label="Mozgatás a nyilakkal, nagyítás és kicsinyítés a plusz és mínusz gombbal" aria-describedby="map-hint">
+            <img id="terrain" draggable="false" alt="">
+            <img id="city-inset" draggable="false" alt="" src="atlas/arkanoria.webp" hidden>
+            <div id="map-pins"></div>
+          </div>
+          <div class="map-tools">
+            <button type="button" id="map-labels" aria-pressed="true" aria-label="Helynevek és jelölők" title="Helynevek és jelölők (L)"><i data-icon="pin"></i></button>
+            <span id="map-hint">Nagyíts a kisebb helynevekhez</span>
+            <button type="button" id="map-out" aria-label="Kicsinyítés" title="Kicsinyítés"><i data-icon="minus"></i></button>
+            <output id="scale"></output>
+            <button type="button" id="map-in" aria-label="Nagyítás" title="Nagyítás"><i data-icon="plus"></i></button>
+            <button type="button" id="map-home" aria-label="Alaphelyzet" title="Alaphelyzet (Home)"><i data-icon="reset"></i></button>
+            <button type="button" id="map-full" aria-label="Térkép teljes képernyőn" title="Csak a térkép (F) · Kilépés Esc vagy dupla koppintás"><i data-icon="full"></i></button>
+          </div>
+          <div class="map-help">F · Teljes képernyő &nbsp; L · Helynevek &nbsp; Esc vagy dupla koppintás · Kilépés</div>
+        </div>
+        <aside id="map-info">
+          <div class="map-search">
+            <label for="find-place"><i data-icon="search"></i></label>
+            <input id="find-place" type="search" autocomplete="off" placeholder="Helynév keresése" aria-label="Hely keresése az összes térképen" aria-controls="place-results">
+            <button type="button" id="crest-gallery" title="Városi címerek" aria-label="Városi címerek" aria-expanded="false" aria-controls="place-results"><img src="crests/wreath.svg" alt=""></button>
+            <div id="place-results" hidden></div>
+          </div>
+          <div class="map-browse">
+            <button id="place-prev" aria-label="Előző helyszín"><i data-icon="left"></i></button>
+            <select id="place" aria-label="Helyszín kiválasztása"></select>
+            <button id="place-next" aria-label="Következő helyszín"><i data-icon="right"></i></button>
+          </div>
+          <div id="place-detail" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <section id="comic-reader" hidden aria-label="Prológus – képregényolvasó">
+    <div class="comic-bar">
+      <button id="comic-back" class="round" aria-label="Vissza a képregényekhez"><i data-icon="left"></i></button>
+      <h2>Prológus</h2>
+      <div class="tools">
+        <button class="sound round"></button>
+        <button id="comic-grid" class="round" title="Oldalak" aria-label="Oldalak"><i data-icon="grid"></i></button>
+        <button id="comic-lettering" type="button" class="round" aria-label="Szövegkockák" aria-pressed="true" aria-controls="papers" title="Szövegkockák elrejtése" hidden><i data-icon="lettering"></i><span>Szövegkockák</span></button>
+        <button id="spread" class="round"></button>
+        <button id="zoom" class="round"></button>
+        <button class="full round"></button>
+      </div>
+    </div>
+    <div id="paper-view" tabindex="0" aria-label="Képregénylapok"><div id="papers"></div></div>
+    <div class="comic-strip">
+      <button class="round" id="comic-prev" aria-label="Előző oldal" title="Előző oldal"><i data-icon="left"></i></button>
+      <div id="page-steps"></div>
+      <span id="folio" aria-live="polite"></span>
+      <button class="round" id="comic-next" aria-label="Következő oldal" title="Következő oldal"><i data-icon="right"></i></button>
+    </div>
+  </section>
+  <dialog id="modal" aria-labelledby="modalName">
+    <button id="close" class="round" aria-label="Bezárás"><i data-icon="close"></i></button>
+    <div id="detail"></div>
+  </dialog>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+</body>
+</html>
