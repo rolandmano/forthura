@@ -210,3 +210,44 @@
 [data-issue=prixy6] .letter.box.dark{background:#10182afa;color:#fffbef;border-color:#ffc57c}
 [data-issue=prixy6] .masthead{top:0;padding:2% 0 7%;background:linear-gradient(#060e21ed,transparent)}
 [data-issue=prixy6] .cover-title{padding:9% 3% 3%;background:linear-gradient(transparent,#070f22fa)}
+
+[data-issue=rod6] #key-art{object-position:100% 45%}
+[data-issue=rod6] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=rod6] .letter.box.dark{background:#10182afa;color:#fff9eb;border-color:#efc480}
+[data-issue=rod6] .letter.note{font:400 3.25cqw/1.12 Patrick,serif;background:#fff0ce;color:#321b19;border-color:#b68649}
+[data-issue=rod6] .masthead{top:0;padding:1% 0 5%;background:linear-gradient(#050c21f5,#080f22a6 54%,transparent)}
+[data-issue=rod6] .masthead strong{font-size:12cqw}
+[data-issue=rod6] .cover-title{padding:7% 6% 2%;background:linear-gradient(transparent,#090c20ed)}
+[data-issue=rod6] .letter.long{border-radius:24% / 30%;font-size:3.05cqw;line-height:1.07;padding:2.6cqw 3cqw}
+[data-issue=rod6] .letter.ink{background:none;border:0;box-shadow:none;padding:0}
+[data-issue=rod6] .letter.ink{font-size:3.8cqw;line-height:1.24}
+[data-issue=rod6] .letter.quiet{font-size:5.5cqw}
+.issues a:nth-child(39){--glow:#ffbd66;--edge:#300d20}
+[data-issue=rod6] .letter.off{border-radius:29%}
+@media(min-width:961px){
+  [data-issue=rod6] #title-art{max-width:79%}
+  [data-issue=rod6] #key-art{left:auto;width:85%;max-height:34vw;mask-image:linear-gradient(transparent,#000 6% 85%,transparent),linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect}
+}
+@media(min-width:741px) and (max-width:960px){
+  [data-issue=rod6] #key-art{left:auto;width:80%;max-height:32vw;mask-image:linear-gradient(transparent,#000 6% 85%,transparent),linear-gradient(90deg,transparent,#000 22%);mask-composite:intersect}
+  [data-issue=rod6] #title-art{max-width:80%}
+}
+@media(max-width:740px){
+  [data-issue=rod6] #key-art{height:56vw}
+  [data-issue=rod6] .hero:before{background:linear-gradient(transparent 35vw,#0b0c1b 56vw)}
+  [data-issue=rod6] .issue-info{margin-top:-7vw}
+}
+
+.issues a:nth-child(40){--glow:#8de6ff;--edge:#071931}
+[data-issue=danzoo5] .masthead{top:0;padding:2.5% 0 7%;background:linear-gradient(#030e1ef2,transparent)}
+[data-issue=danzoo5] .masthead strong{font-size:13cqw}
+[data-issue=danzoo5] .cover-title{padding:9% 6% 3%;background:linear-gradient(transparent,#030a1afa)}
+[data-issue=danzoo5] .letter.box.dark{background:#071c32f7;color:#fff9e8;border-color:#ffc978}
+[data-issue=danzoo5] .letter.long{border-radius:26% / 32%;font-size:3.1cqw;line-height:1.085;padding:2.5cqw 3cqw}
+[data-issue=danzoo5] .letter.mid{border-radius:36% / 42%;padding:2.25cqw 3cqw}
+[data-issue=danzoo5] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=danzoo5] #key-art{object-position:85% 44%}
+@media(min-width:961px){
+ [data-issue=danzoo5] #title-art{max-width:83%}
+ [data-issue=danzoo5] #key-art{left:auto;width:73%;mask-image:linear-gradient(transparent,#000 6% 85%,transparent),linear-gradient(90deg,transparent,#000 26%);mask-composite:intersect}
+}

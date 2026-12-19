@@ -35,6 +35,7 @@ const section=$('#atlas'), frame=$('#map-window'), image=$('#terrain'), pins=$('
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
 let chart,place,ids,zoom=1,x=0,y=0,width,height,labels=true;
 const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(id==='world'?'?v=3':'');
+const relief=worldRelief(image);
 const cityInset=$('#city-inset');
 const where=id=>places[id][3][chart];
 const mainIds=Object.keys(places);
@@ -369,6 +370,7 @@ function draw(){
   const dx=Math.max(0,(width-W)/2),dy=Math.max(0,(height-H)/2);
   x=limit(x,-dx,dx);y=limit(y,-dy,dy);
   const left=(W-width)/2+x,top=(H-height)/2+y;
+  relief(chart==='world'?{left,top,w:W,h:H,scale}:null);
   image.style.width=width+'px';image.style.height=height+'px';
   image.style.transform='translate('+left+'px,'+top+'px)';
   if(chart==='world'){

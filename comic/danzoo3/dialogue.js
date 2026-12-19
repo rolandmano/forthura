@@ -19,6 +19,7 @@ const danzoo3Alt = [
   "Lilly könnyed kézmozdulattal magyarázza Szarvkő törvényeit. Ginerva a zafírjához nyúl. Uther félbeszakítja őket.",
   "Uther a kisfiú felé mutat. Ginerva és Lilly egyszerre fordulnak felé. Martin kanállal a kezében ül a hatalmas székben.",
   "Lilly Heraldára mutat, de Uther felemelt tenyérrel leinti. Ginerva védelmezően Martin hajába túr.",
+  "Ginerva Olivia szőke haját dicséri. Olivia megérinti a fonatát. Mimi felnéz a tányérja fölül. Danzoo kanala megáll a levegőben. Olivia a herceg felé fordul, Lilly pedig leteszi a poharát.",
   "Lilly ujjai megfeszülnek a pohár szárán. Bejelenti másik kérését. Olivia aranyszínű fényben ül. Danzoo döbbenten nézi.",
   "Ginerva felpattan és lesöpri maga elől a terítéket. A márványon széttörik egy borospohár. A királyné Lillyre mutat.",
   "Uther feláll. Ginerva visszarogy a székébe, kezét a hasán pihenteti. Lilly higgadtan várja a király válaszát.",
@@ -166,32 +167,39 @@ const danzoo3Lettering = [
     ["",54,22,44,"Mangus rá hagyta a birtokot."],
     ["tr",4,46,45,"A törvény szerint a fiúörökösé az elsőbbség."],
     ["",51,55,47,"A Völgy a házunk ősi fészke. A kisebbik fiamé lesz."],
+    ["west",5,59,39,"Legyen meg az akaratod."],
     ["box dark",3,69,34,"Martin rám nézett."],
     ["box dark",56,87,41,"Rámosolyogtam. Most ez is kevés volt."]
   ],
   [ // 19. oldal
-    ["",3,3,37,"Legyen meg az akaratod."],
-    ["tl",3,32,55,"De volt a férjemnek egy másik kívánsága is. A királyné már hallotta."],
+    ["east",5,5,50,"Jól áll neked a szőke haj, Olivia. Tegnap még fekete volt, ha jól emlékszem."],
+    ["west",47,27,48,"Anyám szőkítette ki, felség. A Lurthea család tiszteletére."],
+    ["east",10,52,47,"Azt mondtad, Danzoo miatt."],
+    ["west",68,67,30,"Danzoo herceg is a családhoz tartozik."],
+    ["east",5,86,42,"Éppen erről szerettem volna beszélni, királyom."]
+  ],
+  [ // 20. oldal
+    ["tl",3,32,55,"Volt a férjemnek egy másik kívánsága is. A királyné már hallotta."],
     ["tr",61,36,36,"Halljuk hát!"],
     ["",52,49,45,"Olivia ereiben tiszta Lurthea-vér folyik."],
     ["",36,63,61,"Miért adnánk idegennek, ami a miénk?"],
     ["",26,91,70,"Danzoo vegye feleségül Oliviát."]
   ],
-  [ // 20. oldal
+  [ // 21. oldal
     ["loud tr",4,29,60,"Szó sem lehet róla!"],
     ["fx white",54,53,43,"Csörr!",-9],
     ["",2,57,51,"A mi házunkban nem divat a vérfertőzés!"],
     ["tl",3,83,56,"Elkésel a fiam temetéséről, és máris az öröklést akarod megmérgezni?"],
     ["",60,87,38,"Kinek képzeled magad?!"]
   ],
-  [ // 21. oldal
+  [ // 22. oldal
     ["box dark",3,4,33,"Apa felállt."],
     ["box dark",54,32,43,"Egy szót sem szólt."],
     ["box dark",3,49,41,"Anyának ennyi is elég volt."],
     ["tl",3,85,49,"Értem a szándékod, Lilly."],
     ["",54,87,44,"Én is örülnék, ha a fiam egy Lurtheát venne el."]
   ],
-  [ // 22. oldal
+  [ // 23. oldal
     ["",3,2,47,"De ne feledd az alkut, ami megmentette Limpiát."],
     ["",53,14,44,"Foribius Lurthea vérszerződést kötött Richard Iceberggel."],
     ["",4,46,47,"Frosta támogatásának ára örök időkre a trónörökös ágya."],
@@ -199,14 +207,14 @@ const danzoo3Lettering = [
     ["",4,90,42,"Nem szeghetem meg. Még nem."],
     ["",48,89,50,"De megfontolom az ajánlatodat."]
   ],
-  [ // 23. oldal
+  [ // 24. oldal
     ["east",3,4,50,"Addig is élvezzétek a vendégszeretetünket!"],
     ["west",51,27,46,"Királyom, holnap indultunk volna haza, hogy eltemessük a férjemet."],
     ["loud tr",2,51,43,"Szó sem lehet róla!"],
     ["fx white",52,65,41,"Bamm!",-8],
     ["",6,92,85,"Háború közeleg. Hosszú, kegyetlen háború."]
   ],
-  [ // 24. oldal
+  [ // 25. oldal
     ["east",3,3,44,"A családod itt marad a palotában."],
     ["",3,15,51,"Ősi mágia, lévák és a gárdám vigyáz rátok."],
     ["",51,34,46,"A Völgybe küldd vissza azt a becsületes Dandariont."],
@@ -214,7 +222,7 @@ const danzoo3Lettering = [
     ["west",46,79,51,"Köszönjük a védelmet és a bölcsességedet, királyom!"],
     ["box dark",39,92,58,"Lilly mosolygott, amikor meghajolt."]
   ],
-  [ // 25. oldal
+  [ // 26. oldal
     ["tl",3,21,51,"Anyám… akkor tényleg jön a háború?"],
     ["box dark",58,22,39,"Ezek már igazi könnyek voltak."],
     ["east",3,37,43,"Igen, lányom."],
@@ -222,13 +230,13 @@ const danzoo3Lettering = [
     ["box dark",55,72,42,"Anya a hasára tette a kezét."],
     ["box dark",48,87,49,"Aztán végignézett rajtunk."]
   ],
-  [ // 26. oldal
+  [ // 27. oldal
     ["loud",44,2,53,"Mégis mit jelentsen ez?!"],
     ["box dark",3,23,32,"A saját hangomra sem ismertem rá."],
     ["tl",43,46,54,"Anya a testvéreimet várja! Bármelyik nap szülhet!"],
     ["loud tl",21,87,63,"Te meg elküldenéd?!"]
   ],
-  [ // 27. oldal
+  [ // 28. oldal
     ["tl",3,13,57,"Egyedül anyád érti az északiak nyelvét és észjárását."],
     ["",49,27,48,"Richard Iceberg óta csak a vérszövetségben hisznek."],
     ["",53,40,44,"Ha mellénk állnak, eltörlöm az Ezüst Rendet."],
@@ -236,14 +244,14 @@ const danzoo3Lettering = [
     ["",47,62,50,"Se aggastyánt, se bölcsőben fekvő gyereket."],
     ["tl",6,85,54,"Ezért kell anyádnak hazatérnie."]
   ],
-  [ // 28. oldal
+  [ // 29. oldal
     ["west",62,12,35,"Elhagysz minket?"],
     ["tr",3,42,52,"Uther, könyörgöm… hadd jöjjön velem a fiú!"],
     ["",61,45,37,"Még csak ötéves. Szüksége van rám!"],
     ["east",4,61,44,"Hagyd abba a hisztériát! Nem örökre mész."],
     ["",50,84,47,"Ott van neki a dajka."]
   ],
-  [ // 29. oldal
+  [ // 30. oldal
     ["west",48,4,49,"Királyom, kérlek, fontold meg."],
     ["tr",3,25,60,"Ha Martin is vele megy, az északiak szíve könnyebben megenyhül."],
     ["",3,39,52,"Ígérd meg, hogy ha felnő, ő is frostai nemeslányt vesz el."],
@@ -251,7 +259,7 @@ const danzoo3Lettering = [
     ["box dark",3,71,39,"Lilly anyára nézett."],
     ["box dark",3,89,55,"Egy pillanatra úgy láttam, hogy sajnálja."]
   ],
-  [ // 30. oldal
+  [ // 31. oldal
     ["west",50,3,46,"Legyen. Martin veled megy."],
     ["",4,16,56,"De egy szót se arról, hogy ő örökli a Völgyet."],
     ["",3,30,34,"Ő Limpia hercege."],
@@ -259,7 +267,7 @@ const danzoo3Lettering = [
     ["tr",3,61,37,"Köszönöm… köszönöm…"],
     ["box dark",17,90,66,"Anya már nem is hallotta az utolsó mondatot. Mi igen."]
   ],
-  [ // 31. oldal
+  [ // 32. oldal
     ["west",51,3,46,"És ha útközben születnek meg a testvéreink?"],
     ["tr",44,39,53,"Anyátokkal tart a doktor is."],
     ["box dark",3,42,38,"Az a fajankó."],
@@ -268,7 +276,7 @@ const danzoo3Lettering = [
     ["",48,78,50,"Hamarosan itt a mestered. A háború után indulsz."],
     ["box dark",3,91,57,"Bólintottam. Az asztal alatt ökölbe szorult a kezem."]
   ],
-  [ // 32. oldal
+  [ // 33. oldal
     ["tl",2,16,52,"Liona, te visszamész az iskolába."],
     ["east",3,31,34,"Egyedül?"],
     ["",2,42,49,"Miért, kíséret kell a betűvetéshez?"],
@@ -277,7 +285,7 @@ const danzoo3Lettering = [
     ["west",56,77,39,"Nem megyek."],
     ["loud",44,89,54,"Itthon maradok!"]
   ],
-  [ // 33. oldal
+  [ // 34. oldal
     ["west",56,8,42,"Akkor megint meg kell büntesselek."],
     ["box dark",2,28,35,"Ez a tekintet…"],
     ["box dark",58,47,39,"A kés felé nyúlt."],
@@ -285,20 +293,20 @@ const danzoo3Lettering = [
     ["tl",3,85,44,"Aludnod kellene."],
     ["loud tr",52,88,45,"Nem vagyok álmos!"]
   ],
-  [ // 34. oldal
+  [ // 35. oldal
     ["loud east",2,8,36,"Vigyétek!"],
     ["box dark",3,46,36,"Hallottam, ahogy a sarka végigszántja a márványt."],
     ["box dark",54,58,43,"Aztán már csak a páncél csörgött."],
     ["tl",2,85,50,"Elnézést. A Lurthea nők vagy túl puhányak, vagy megőrülnek."],
     ["",56,88,40,"Nincs más út."]
   ],
-  [ // 35. oldal
+  [ // 36. oldal
     ["box dark",3,4,36,"Apa visszatért a kacsájához."],
     ["box dark",3,28,34,"Martin már szabadult volna az ölelésből."],
     ["box dark",3,54,43,"Lilly mosolyát alig takarta el a pohár."],
     ["box dark",3,76,31,"Csak Olivia nem evett."]
   ],
-  [ // 36. oldal
+  [ // 37. oldal
     ["box dark",3,15,41,"Még csak nem is pislogott."],
     ["box dark",62,25,35,"Úgy nézett rám, mintha már az övé volnék."],
     ["box dark",3,45,56,"Elfordultam. Még mindig éreztem a tekintetét."],

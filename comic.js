@@ -35,7 +35,7 @@ const issues=[
     lead:'Lilly egyetlen könnyet sem ejt Mangus ravatalánál. Amikor Ginerva megérkezik, mégis szüksége lesz a csipkés kendőre. Szóba kerül az első férje, Szarvkő hercege.'},
   {id:'rod2', title:'A kardnak nincs hűsége', dir:'comic/rod2', text:rod2Lettering, alt:rod2Alt,
     lead:'Peris Kékszárny egy ezüsttőrt pörget az ujjai között. Azt állítja, hogy Thomas vére volt rajta. Rodnak egy régi háború jut eszébe. Az is egy ilyen tőrrel kezdődött.'},
-  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', text:danzoo3Lettering, alt:danzoo3Alt,
+  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', insertedPage:19, revision:'?v=3', text:danzoo3Lettering, alt:danzoo3Alt,
     lead:'Kilencen ülnek az asztalnál a palota legmagasabb tornyában. Danzoo még a levesénél tart, amikor az apja bejelenti, ki örökli a Völgyet. Aztán Lilly előáll a férje másik kívánságával.'},
   {id:'thoros2', title:'A főnix illata', dir:'comic/thoros2', text:thoros2Lettering, alt:thoros2Alt,
     lead:'Thorosnak egyetlen estére elég Tűztölcsére maradt. Olyan vendéget keres, aki felismeri a főnixkirálynők parfümjét. Daran Gialsik egyetlen szippantás után feláll a párnáiról.'},
@@ -80,16 +80,24 @@ const issues=[
   {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=2', text:ginerva7Lettering, alt:ginerva7Alt,
     lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
   {id:'prixy6', title:'A hetedik kő', dir:'comic/prixy6', revision:'?v=1', text:prixy6Lettering, alt:prixy6Alt,
-    lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'}
+    lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'},
+  {id:'rod6', title:'A király kegyelme', dir:'comic/rod6', revision:'?v=2', text:rod6Lettering, alt:rod6Alt,
+    lead:'Az első este közelebb húztam a széket az ágyamhoz, hogy Juliannának legyen hová ülnie. Három napja üres. Ma végre kopogtak.'},
+  {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=4', text:danzoo5Lettering, alt:danzoo5Alt,
+    lead:'Gunther ott állt a szakadék túloldalán. Amikor leestem, visszatett a párkányra. Apám csak annyit mondott, hogy szelídítsem meg a farkast. Aztán hátat fordított és kisétált a kapun.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
 const pageName=n=>n?n+'. oldal':'Borító';
 const coverPath=book=>`${book.dir}/cover.webp${book.revision||''}`;
+function insertedPageFile(n){
+  if(!issue.insertedPage||n<issue.insertedPage)return n;
+  return n===issue.insertedPage?'olivia':n-1;
+}
 function imagePath(n){
   if(n===0&&issue.fullCover)return coverPath(issue);
   // Az új hídi jelenet a korábbi 4. és 5. lap közé került.
-  const file=issue.id==='thomas'&&n>=5?(n===5?'bridge':n-1):n;
+  const file=issue.id==='thomas'&&n>=5?(n===5?'bridge':n-1):insertedPageFile(n);
   return `${issue.dir}/${file}.webp${issue.revision||''}`;
 }
 all('.issues a').forEach((a,i)=>{
@@ -173,7 +181,7 @@ function paper(n){
     `<span class="letter ${type}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
   return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;
 }
-const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${n}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
+const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
 function loadIssue(){
   const index=all('.issues a').findIndex(a=>a.hash===location.hash);
   $('.shelf').hidden=index>=0;
@@ -195,6 +203,11 @@ function loadIssue(){
       const old=Number(localStorage.getItem(storageKey));
       if(old>=5)localStorage.setItem(storageKey,old+1);
       localStorage.setItem(storageKey+'.bridge','1');
+    }
+    if(issue.insertedPage&&!localStorage.getItem(storageKey+'.olivia')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>=issue.insertedPage)localStorage.setItem(storageKey,old+1);
+      localStorage.setItem(storageKey+'.olivia','1');
     }
     saved=Number(localStorage.getItem(storageKey));
   }catch{}

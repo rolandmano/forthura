@@ -284,8 +284,31 @@ const cast = [
   [36,"darkhost","A sötét sereg","Radaous katonái","Fekete vértjükön megtörik a fáklyák fénye. Egyetlen hang nélkül várják a parancsot, és a király két ujjának intésére megindulnak."],
   [37,"freckledguard","A szeplős őr","Trian helyettese","Remegett a keze, amikor a tálat áttolta a rács alatt. Távozáskor a válla fölött visszanézett a folyosó végébe."],
   [37,"nestshadows","A sorasi árnyharcosok","A felvigyázó animorfjai","Flora észrevette, hogy a tollasok levonultak az alsó szintekre. A falak mentén mozdulatlanul várnak a sötétben."],
-  [37,"silverseekers","Divine katonái","Az Ezüst Rend eltűnt harcosai","Nem hitték el, hogy a Főházasszony halott. Az otthon hagyott társaik sem tudják, meddig jutottak a keresésében."]
+  [37,"silverseekers","Divine katonái","Az Ezüst Rend eltűnt harcosai","Nem hitték el, hogy a Főházasszony halott. Az otthon hagyott társaik sem tudják, meddig jutottak a keresésében."],
+  [38,"councilpage","A palotai szolgáló","Uther küldötte","Megáll a küszöbön. Megvárja, amíg Rod kiegyenesedik, és csak akkor adja át a király üzenetét."],
+  [38,"councilguards","A tanácsterem őrei","Az Aranygárda két katonája","Egyikük a kilincsért nyúl. Rodnak épp annyi ideje marad, hogy levegye a kezét a kötésről."],
+  [39, "pitwolf", "A fehér farkas", "Seneca egykori hátasa", "Aqrabába Senecát vitte, később Utherrel indult csatába. Ha elfordítja a fejét, a nyakán szétnyílik a szőr egy régi heg fölött."],
+  [39, "lampkeeper", "A lámpás idomár", "A verem első idomárja", "Mielőtt félrehúzza a kaput, még szól a királynak, hogy a farkas az ételhez sem nyúlt. A kezén látszik, mennyire fél. A hangján alig."],
+  [39, "ropekeeper", "A köteles idomár", "A verem második idomárja", "A kapunál csak a társára néz. Amikor a lámpás fénye megindul a ketrec belseje felé, utánamegy a kötéllel."]
 ];
+const danzoo5Profiles={
+  "danzoo": {
+    "role": "Limpia trónörököse",
+    "bio": "A tükör előtt már fel tudja emelni a karját. Azt még nem tudja, miért jön érte személyesen az apja."
+  },
+  "uther": {
+    "role": "Limpia királya",
+    "bio": "A fia egy lépéssel mögötte halad a lépcsőn. Uther jól ismeri az utat. Valaha ő is annak a farkasnak a hátán ült, amelyik most a rácsok mögött vár."
+  },
+  "joben": {
+    "role": "A herceg szabója",
+    "bio": "Amikor a kapocs alatt kitapintja a kötést, egy ujjnyit enged a ruhán. Megvárja, amíg Danzoo egészen teleszívja a tüdejét."
+  },
+  "gunther": {
+    "role": "A viharok és a jókedv mestere",
+    "bio": "A hasadék túloldalán áll, fehér zakóban. Azt akarja, hogy a kölyök rá nézzen. A szakadékot már látta."
+  }
+};
 
 const thoros3Profiles = {
   thoros: {
@@ -532,6 +555,19 @@ const ginerva7Profiles={
   }
 };
 
+const rod6Profiles={
+  rod:{role:'A Háború Mestere',bio:'Az egyik levélben a fiától vár hírt. A másikban tanúskodna a hadvezér ellen. Egyiket sem sikerül befejeznie.'},
+  julianna:{name:'Julianna Thodor',role:'Rod lánya',bio:'Három napja nem látogatta meg a sebesült apját. Amikor végre egy teremben állnak, szó nélkül elsétál mellette.'},
+  uther:{role:'Limpia királya',bio:'Beringtont már meghallgatta. Most Rodra kerül a sor. A trónjáról néz le rá, kezében Ashay apró tornyával.'},
+  berington:{role:'Az Erdőség felé tartó sereg vezére',bio:'Rod emlékszik rá, milyen nyugodtan igazított a köpenyén. Arra is, ki ugrott a sorasi számszeríj elé.'},
+  holden:{role:'Rod fia',bio:'Az apja egyetlen sort kér tőle Frostából. Három napja várja, hogy megtudja, épségben odaértek-e.'},
+  rodwife:{role:'Julianna és Holden édesanyja',bio:'Uther pontosan emlékszik, mit mondott neki Rod a feleségéről. Most már Juliannát is meghallgatta.'},
+  den:{role:'Ashay ura',bio:'Amikor Rod utoljára látta a kapuban, a nyugati ösvény még járható volt.'},
+  ashlord:{role:'Lord Dén kisebbik fia',bio:'Az apja mögött állt a kapuban. Rod még arra is emlékszik, hogyan szorította a kancsót.'},
+  spearyouth:{role:'Az ashayi gyalogosok egyike',bio:'Amikor Rod vallomást próbál írni, újra látja a fiú sáros ujjait lecsúszni a lándzsa nyeléről.'},
+  sorasarcher:{role:'A Vogul lovasa',bio:'A vessző hegye már Rod torkára mutatott, amikor zöld fény villant közöttük.'}
+};
+
 const prixy6Profiles={
   "prixy": {
     "role": "Égtorony foglya",
@@ -639,5 +675,7 @@ const events = [
   ['2210 · A harmadik nyár','Két penge a hamuban','Marco, Jaffar és Vakond feljutnak a Sötétség Labirintusába. A bazaltba vésett háború nyomait követik, amikor az egyik oszlop mögül karmok karcolása hallatszik.',34],
   ['2210 · A harmadik nyár','A hegy szívverése','A vájatokból százak indulnak a Vasháromszög felé. Lorena megnyittatja a pajzsfalat, de a Titkos alagútból Solon is megérkezik a Setét Tanok Könyvével.',35],
   ['2210 · A harmadik nyár','A fagy csókja','Fagyalja falai megremegnek. Ginerva Rhinerisre bízza a fiait, és egyedül lép a trónterembe. Huszonkét év után először látja viszont Radaoust.',36],
-  ['2210 · A harmadik nyár','A hetedik kő','Az őrjárat késik, Flora két napja nem jött, a felvigyázó pedig levelet kapott a Főháztól. Éjjel újra lámpás fénye tűnik fel Égtorony mélyén.',37]
+  ['2210 · A harmadik nyár','A hetedik kő','Az őrjárat késik, Flora két napja nem jött, a felvigyázó pedig levelet kapott a Főháztól. Éjjel újra lámpás fénye tűnik fel Égtorony mélyén.',37],
+  ['2210 · A harmadik nyár','A király kegyelme','Három nappal az ashayi visszavonulás után Uther magához hívatja Rodot. Rod a trón lépcsője előtt áll meg. Uther ujjai közt ott van Ashay tornya.',38],
+  ['2210 · A harmadik nyár','A verem','Gunther két követ tesz a herceg elé a Kolosszus fölötti ösvényen. A palotában Uther is próbát szán a fiának. Lemennek a verembe, ahol a legszélesebb ketrecnél két idomár vár rájuk.',39]
 ];
