@@ -1,40 +1,40 @@
 const lorena3Alt = [
   "Lorena egy kék lángban széthulló könyv után nyúl. Főnix és sárkány csap össze fölötte.",
-  "A lávafolyó fölött az obszidiánpalota áll. Lorena Zikka vállán dobol az ujjaival.",
-  "Odafent háború dúl. Lorena a Setét Tanok Könyvét látja maga előtt, majd felidézi Julia utolsó ajándékát.",
-  "Sierra beront a hálóba. Lorena felrántja a takarót. Az intéző szemüvege bepárásodik.",
-  "Lorena számonkéri Sierrát. Zikka felül az ágyban. Az intéző a szemüvegét törölgeti.",
-  "A bányászok fáklyákkal vonulnak a Vasháromszög felé. A fekete páncélosok pajzsfalat tartanak.",
-  "Selyem hull a kőre. Zikka csendre inti Sierrát. Lorena végigfut a folyosón.",
-  "A kapunál pajzsok feszülnek a tömegnek. A trón mögül előlépő királynő láttán megállnak a csákányok.",
-  "Egy asszony előrehozza két kisfiát. A tömegből egy bányász magasba lendíti rozsdás csákányát.",
-  "Pajzsok koccannak. Zikka vörös selymet terít Lorena vállára. Eloy eléjük lép.",
-  "Lorena megállítja Eloyt. A kapitány int, és a fekete páncélosok utat nyitnak.",
-  "Lorena a két kisfiú elé lép. Kitárja a karját. Felrémlik az eljegesedett út.",
-  "Lorena a felszínről beszél. A két fiú a képzeletében napfényben fut. Az asszony már csak sír.",
-  "Csizmák dobbannak a Titkos alagútban. A sárkánymaszkosok áttörnek az őrök között. Solon könyvet emel a magasba.",
-  "A fekete kötésen vörös főnix lüktet. Solon a jégre mutat, majd a raktárakról beszél.",
-  "A tömeg Solont élteti. A hadvezér Lorenára mutat. Ujjai fehéren izzanak a könyv körül.",
-  "Fehér tűz emészti el a könyvet. Lorena a kék lángú pergamenért nyúl, majd térdre rogy.",
-  "Solon kapunyitást ígér. A hamu kipereg Lorena ujjai közül. Szeme lángra lobban.",
-  "Főnixtűz robban ki Lorenából. A tömeg szétszalad, és a királynő egyedül marad a megperzselt kövön.",
-  "Solon parancsot ad. Görbe pengék csapnak a pajzsokba. Lorena lángba burkolva töri meg a rohamot.",
-  "Zikka kihúzza Eloy tőrét. Solon háta mögé kerül, de a pikkelyes kéz elkapja a csuklóját.",
-  "Solon tüzet lehel. Zikka szeme vörösen felizzik. A körülötte támadó villámok visszaverik a lángot.",
-  "Eloy a földre került Zikkához hajol. Lorena lecsap Solonra. Az obszidián beszakad alattuk.",
-  "A küzdők a lávafolyamba zuhannak. Lorena Solon mellkasára lép. Maszkok tűnnek elő az oszlopok közül.",
-  "Solon alulról üt. Lorena a falnak csapódik. A Tűzszív fénye betölti a palotát.",
-  "Lorena a falnak támaszkodva kegyelmet ajánl. A sárkánymaszkos katonák kinevetik. Könnycsepp hull a kőre.",
-  "A főnixtűz szétveti a gyűrűt. Solon sárkányalakot ölt, és fekete lángot zúdít a királynőre.",
-  "Pikkelyes ököl sújt le. Lorena a kőre rogy. Az újabb csapás előtt kék fény hasít a füstbe.",
-  "Egy fénytőr széttörik Solon karján. Lila árnyékkezek rántják félre Lorenát. Két ismerős alak lép ki a füstből.",
+  "Lávakő tornyai alatt láva kanyarog. Az álmatlan Lorena Zikka vállán dobol az ujjaival.",
+  "A befagyott úton túl háború dúl. Lorena a leláncolt könyvre gondol, majd felidézi anyja kezében a lángot.",
+  "Sierra beront a hálószobába. Lorena magához szorítja a takarót. Az intéző szemüvege bepárásodik.",
+  "Lorena felelősségre vonja Sierrát. Zikka felül az ágyban, az intéző remegő kézzel törli a szemüvegét.",
+  "Fáklyás tömeg vonul a Vasháromszög kapujához. Csákányok feszülnek a fekete páncélosok pajzsainak.",
+  "Lorena végigfut a kövön. Zikka vörös köpenyt kap fel és csendre inti Sierrát.",
+  "Eloy emberei feltartóztatják a tömeget. Lorena előlép a Főnix Trón mögül. A bányász kezében megáll a csákány.",
+  "Egy kendős asszony két kisfiát öleli a sorfal előtt. Egy kormos arcú férfi magasba emeli a csákányát.",
+  "Két pajzs összecsapódik. Zikka selyemköpenyt terít Lorena vállára. Eloy eléjük tartja a pajzsát.",
+  "Lorena feltartja a kezét. A parancsára a fekete páncélosok szétnyitják a sorfalat.",
+  "Lorena a két kisfiú szemébe néz, aztán kitárja a karját. Az egykori kereskedelmi utat jégfal zárja el.",
+  "Lorena a felszínről beszél. Képzeletében a két fiú már a napon fut. A csarnokban anyjuk sírva öleli őket.",
+  "Csizmák dobbannak a Titkos alagútban. A vörös maszkosok áttörik a sorfalat. Solon felmutatja a könyvet.",
+  "Solon a fagyra és a teli raktárakra emlékeztet. A vájatlakó anya felnéz a tömegben.",
+  "Solon a Tűzszív alatt beszél. A királynőre mutat. Ujjai fehéren izzanak a könyv fedelén.",
+  "A könyv elég Solon kezében. Lorena egy kéken égő lap után kap, és a hamuba térdel.",
+  "Solon kitárja a karját a kapu előtt. Hamu pereg ki Lorena markából. A szemében felizzik a láng.",
+  "A Főnix ereje lángszárnyakat bont Lorena hátán. A bányász egy kislányt menekít. Lorena egyedül lebeg a megperzselt kövek felett.",
+  "Solon rohamot vezényel. Görbe pengék csapnak a pajzsokba. Lorena lángszárnyaival töri meg a támadást.",
+  "Zikka kirántja Eloy tőrét. Solon háta mögé kerül, de a hadvezér elkapja a csuklóját.",
+  "Solon tüzet lehel Zikkára. A herceg szeme vörösen felvillan. A villámok visszaverik a lángot.",
+  "Eloy a földre került Zikkához hajol. Lorena lángszárnyakkal csap le Solonra. Beszakad alattuk a padló.",
+  "A küzdők a lávafolyamba zuhannak. Lorena izzó lábával leszorítja Solont. Az oszlopok közül maszkos katonák lépnek elő.",
+  "Solon alulról üt. Lorena lángszárnyai a falnak csapódnak. Fölöttük felizzik a repedt Tűzszív.",
+  "A lángszárnyú Lorena kegyelmet ajánl. A katonák kinevetik. A királynő arcán elpárolog egy könnycsepp.",
+  "Lorena szétveti a katonák gyűrűjét. Solon sárkánnyá változik, és fekete lángot lehel a Főnixre.",
+  "A sárkány ökle lesújt. Lorena lángjai a kövön terülnek szét. A következő ütés előtt kék fény hasít a füstbe.",
+  "Egy kék fénytőr széttörik Solon karján. Lila árnyékkezek rántják félre a lángoló Lorenát. Marco és Jaffar érkezik.",
   "Marco pengéket idéz, átpördül a sárkánytűz fölött, és késeket zúdít Solonra.",
-  "Jaffar a földre szorítja a tenyerét. Lidérckezek fonódnak Solon lábára. Marco kék lándzsája irányt vált.",
-  "A lándzsa szétrobbantja a falat. Jaffar füstté válik az oszlop alatt, majd Solon hátánál bukkan fel.",
-  "Marco jobb kezébe gyűlik a töltés. Egyetlen hatalmas kardot idéz, és lecsap a sárkányra.",
-  "A sárkánypikkelyek eltűnnek. A katonák eldobják fegyvereiket. Marco és Jaffar térdre rogy.",
-  "Lorena átvág a törmeléken. Megáll Solon fölött, majd zokogva ráborul.",
-  "Lorena ököllel üti Solont. Az ujjai elernyednek. A romok fölött tovább lüktet a Tűzszív."
+  "Jaffar tenyerét a kőre szorítja. Lidérckezek fonódnak a sárkány lábára. Solon eltéríti Marco lándzsáját.",
+  "A lándzsa szétrobbantja a falat. Jaffar füstté válik, majd a sárkány mögött bukkan fel. Árnykezek szorítják össze Solon állkapcsát.",
+  "Marco minden erejét egyetlen óriási kék kardba gyűjti. Az Ítélet Pengéjével lesújt Solonra.",
+  "Solon újra emberként fekszik a láva partján. Katonái eldobják fegyvereiket. Marco és Jaffar térdre rogy.",
+  "Lorena átvág a törmeléken. Lángszárnyait Solon fölé hajtja és térdre esik mellette.",
+  "Lorena ökle Solon mellkasára hull, majd szétnyílik a tenyere. Lángszárnyai kettejük fölé borulnak. A romok fölött tovább lüktet a Tűzszív."
 ];
 
 const lorena3Lettering = [
@@ -42,187 +42,186 @@ const lorena3Lettering = [
 
   ],
   [ // 1
-    ["box dark",3,4,51,"Lávakő Barlang Menedék, Lavos. 2210, a harmadik nyár."],
-    ["box dark",3,54,46,"Régen el tudtam aludni Zikka szívverésére."],
-    ["box dark",3,88,55,"Ma éjjel minden dobbanásával egyre dühösebb lettem."],
-    ["fx white",66,79,31,"DUMM"]
+    ["box dark",3,3,44,"Lávakő Barlang Menedék, Lavos. 2210, a harmadik nyár."],
+    ["box dark",3,54,43,"Régen elaludtam Zikka szívverésére."],
+    ["fx white",4,70,23,"DUMM",-6],
+    ["box dark",3,88,45,"Ma éjjel a két dobbanás közti csendet vártam."]
   ],
   [ // 2
-    ["box dark",3,20,60,"A jégen túl már háborúznak. Én meg még mindig itt várok."],
-    ["box dark",3,54,55,"Egyetlen kulcs nyitja a börtönömet. A Setét Tanok Könyve."],
-    ["box dark",3,86,55,"Amikor anyám átadta a lángot, egyetlen szót égetett a vérembe."],
-    ["box dark",66,91,31,"Bosszú."]
+    ["box dark",3,21,44,"A jégen túl már háborúznak. Én még mindig itt várok."],
+    ["box dark",3,52,36,"A Setét Tanok Könyve. Azzal felolvaszthatnám a jeget."],
+    ["box dark",3,89,31,"Ötévesen kaptam anyámtól a Főnixet."],
+    ["box dark",61,91,36,"„Égesd fel őket, Lorena!”"]
   ],
   [ // 3
-    ["fx white",3,19,29,"DÖRR!"],
-    ["tl",52,22,45,"Királyném!"],
-    ["tr far",3,54,45,"Mégis mit képzelsz, Sierra?!"]
+    ["fx white",4,5,27,"DÖRR!",-6],
+    ["west",67,19,29,"Királyném!"],
+    ["west",52,54,42,"Sierra! Mégis mit képzelsz?!"]
   ],
   [ // 4
-    ["",3,21,59,"Elfelejtetted, ki előtt állsz? A nyelveddel akarsz fizetni ezért?"],
-    ["",3,54,40,"Mi történik itt?"],
-    ["",3,88,54,"A bányászok, felség! A vájatlakók is… Megindultak!"]
+    ["west",56,6,40,"Elfelejtetted, ki előtt állsz? A nyelvedbe kerülhet!"],
+    ["east",3,48,30,"Mi történt?"],
+    ["east",3,73,40,"A bányászok! A vájatlakók is velük vannak!"]
   ],
   [ // 5
-    ["",3,20,60,"Több százan vannak a Nagy Csarnokban. Csákányt hoztak. Meg tüzet!"],
-    ["",3,50,48,"A Vasháromszög felé tartanak!"],
-    ["",54,55,43,"És a fekete páncélosok?"],
-    ["",3,87,65,"Még tartják a válaszfalat. De ha a kapu enged, odalent minden leég!"]
+    ["",3,3,46,"Már több százan vannak a Nagy Csarnokban!"],
+    ["",3,38,43,"A Vasháromszög felé tartanak!"],
+    ["",32,69,31,"És az őrség?"],
+    ["",40,88,56,"Még tartják a falat. Ha áttörnek, minden leég!"]
   ],
   [ // 6
-    ["",3,17,50,"Királyném, várjon! Legalább egy köpenyt…"],
-    ["box dark",3,54,48,"Zikka egyetlen szó nélkül indult utánam."],
-    ["box dark",3,89,47,"Már a lépcső alatt hallottam őket."]
+    ["",54,5,42,"Királyném, várjon! Legalább egy köpenyt…"],
+    ["box dark",27,57,46,"Zikka szó nélkül indult utánam."],
+    ["box dark",55,87,42,"A lépcső alján már hallottam őket."]
   ],
   [ // 7
-    ["box dark",3,21,56,"Hetven ember. Ennyien maradtak hűek a családomhoz."],
-    ["box dark",3,54,43,"Kiléptem a Főnix Trón mögül."],
-    ["box dark",3,86,65,"Most láttak először korona és ruha nélkül. Még a csákányok is megálltak a levegőben."]
+    ["box dark",55,3,42,"Hetven pajzs maradt köztünk."],
+    ["box dark",3,53,35,"Kiléptem a Főnix Trón mögül. Korona nélkül, ahogy voltam."],
+    ["box dark",60,71,37,"A csákányok megálltak a levegőben."]
   ],
   [ // 8
-    ["",3,19,57,"Elegünk van, királynő! Nincs ételünk, nincs tiszta vizünk!"],
-    ["",3,56,55,"Egy arasznyi szövetet sem kapok, hogy ruhát varrjak a fiaimnak!"],
-    ["",3,90,65,"Bezzeg odalent selyemben járnak! Mi meg itt fulladunk a saját verejtékünkbe!"]
+    ["east",3,3,40,"Elegünk van! Se kenyerünk, se tiszta vizünk!"],
+    ["",3,36,39,"Csak egy arasznyi szövetet az ingükhöz!"],
+    ["east",3,70,42,"Bezzeg odalent selyemben járnak! Mi meg itt megfulladunk!"]
   ],
   [ // 9
-    ["fx white",3,18,42,"KLANG"],
-    ["box dark",3,54,49,"Zikka keze még remegett a futástól."],
-    ["tr",3,86,64,"Felség, könyörgöm, húzódjon fedezékbe! Ha áttörnek, nem tudom megvédeni."]
+    ["fx white",3,20,32,"KLANG!",-6],
+    ["box dark",3,54,41,"A selyem még meleg volt Zikka kezétől."],
+    ["tr",25,86,52,"Felség, hátra! Ha áttörnek, nem tudom megvédeni!"]
   ],
   [ // 10
-    ["",3,20,53,"Utat! Eloy, engedjétek le a pajzsokat!"],
-    ["",3,54,56,"Nem bújok el a saját vérem elől."],
-    ["fx white",3,88,38,"CSÖRR"]
+    ["",3,6,40,"Eloy! Engedjétek le a pajzsokat!"],
+    ["east",3,41,38,"A saját népem elől nem bújok el."],
+    ["fx white",3,86,32,"CSÖRR",-9]
   ],
   [ // 11
-    ["",3,21,57,"Lavos gyermekei! Látom, hogy éheznek a fiaitok."],
-    ["",3,61,61,"Ötvenöt éve élünk ebben a kőbörtönben. A Lurtheák taszítottak ide!"],
-    ["",3,87,58,"A jég elzárta a kereskedelmi utakat. A hegy már tiszta vizet sem ad."]
+    ["",3,3,36,"Lavos gyermekei! Látom, hogy éheztek."],
+    ["east",3,38,45,"Ötvenöt éve zártak minket ebbe a hegybe a Lurtheák!"],
+    ["",3,70,46,"A jég elvágta a kereskedelmi utakat. Már vizet is alig ad a hegy."]
   ],
   [ // 12
-    ["",3,20,59,"A felszín felé fordítsátok a fegyvereiteket!"],
-    ["",3,54,60,"Megígérem, hogy egyszer minden gyerek selyemben jár majd a nap alatt."],
-    ["box dark",3,87,62,"Az asszony már nem kiabált. A háta mögött sorra ereszkedtek le a csákányok."]
+    ["west",54,3,43,"Segítsetek kijutni! Odafent van a hazánk."],
+    ["",3,36,49,"A fiaid selyemben futnak majd a nap alatt. Ígérem."],
+    ["box dark",3,87,43,"Az asszony sírt. Mögötte sorra ereszkedtek le a csákányok."]
   ],
   [ // 13
-    ["fx white",3,21,31,"KOPP"],
-    ["box dark",44,18,53,"A Titkos alagút felől jöttek."],
-    ["box dark",3,53,52,"Eloy embereit úgy lökték félre, mintha ott sem lettek volna."],
-    ["box dark",3,88,51,"Solon Blaze. És nála volt a könyvem."]
+    ["fx white",3,6,24,"KOPP",-6],
+    ["box dark",3,22,44,"A Titkos alagút felől jöttek."],
+    ["box dark",3,55,44,"Félresöpörték Eloy embereit."],
+    ["box dark",3,87,42,"Solon Blaze. A kezében a könyvemmel."]
   ],
   [ // 14
-    ["",3,20,65,"Lavos népe! Selymet ígért nektek a királynő. Azt is elmondta, hogy odafent halálra fagytok?"],
-    ["",3,52,66,"A Vasháromszög raktáraiban most is van étel. Tiszta víz. Szövet a gyerekeiteknek."],
-    ["",3,88,53,"Amit a nemesek elvettek, én mind visszaadom!"]
+    ["east",3,4,43,"Selymet ígért nektek. Azt is mondta, hogy odafent halálra fagytok?"],
+    ["",3,37,46,"A Vasháromszög raktáraiban most is van liszt, víz, szövet."],
+    ["",3,72,40,"Amit a nemesek elvettek, én ma visszaadom!"]
   ],
   [ // 15
-    ["",34,24,48,"Itt az otthonunk! Itt a Tűzszív megvéd minket!"],
-    ["",3,53,71,"Lorena ezzel a könyvvel felperzselné a felszínt. Aztán ki véd meg benneteket Limpia bosszújától?"],
-    ["box dark",3,88,48,"Akkor vettem észre az ujjait."]
+    ["east",3,4,43,"Az én fiam itt tanul mágiát. Itt a Tűzszív megvédi!"],
+    ["",3,38,45,"Lorena felégetné a felszínt. Ki véd meg akkor Limpia bosszújától?"],
+    ["box dark",3,88,39,"Akkor vettem észre az ujjait."]
   ],
   [ // 16
-    ["box dark",3,21,55,"A sárkánybőr egyetlen lélegzetvétel alatt zsugorodott össze."],
-    ["",3,56,26,"Ne!"],
-    ["box dark",3,88,44,"Ötvenöt év. Ennyi maradt belőle."]
+    ["box dark",3,4,42,"A sárkánybőr egyetlen lélegzetvétel alatt összezsugorodott."],
+    ["loud west",70,53,20,"Ne!"],
+    ["box dark",3,87,38,"Ötvenöt éve vártam erre a könyvre."]
   ],
   [ // 17
-    ["",3,19,63,"Őseink elmenekültek Drogoniából. Most újra a sárkány véd meg titeket!"],
-    ["",37,36,58,"Megnyitom előttetek a Vasháromszög kapuit!"],
-    ["box dark",3,69,49,"A markomban semmi sem maradt."]
+    ["east",3,3,39,"A Sárkány megvéd! Megnyitom a Vasháromszög kapuit!"],
+    ["box dark",3,37,35,"Még egy lapot sem tudtam megmenteni."],
+    ["box dark",3,60,48,"Azt akartam, hogy Solon hallja a sikolyomat."]
   ],
   [ // 18
-    ["box dark",3,21,56,"Azt akartam, hogy Solon hallja, ahogy üvöltök."],
-    ["box dark",3,56,55,"Aztán egy kislány sikoltását hallottam. Megégettem a kezét."],
-    ["box dark",3,89,41,"Előlem menekültek."]
+    ["box dark",64,6,33,"Kitört belőlem a Főnix."],
+    ["box dark",3,38,34,"Egy kislány sikoltott. Megégettem a kezét."],
+    ["box dark",3,88,34,"Előlem menekültek."]
   ],
   [ // 19
-    ["",3,20,51,"Sárkányok! Tisztítsátok meg a csarnokot!"],
-    ["box dark",3,54,46,"Eloy emberei nem vártak parancsra."],
-    ["box dark",3,88,55,"Az első sort még sikerült visszavernünk."]
+    ["east",3,5,39,"Sárkányok! Tisztítsátok meg a csarnokot!"],
+    ["box dark",3,53,43,"Eloy emberei nem vártak a parancsomra."],
+    ["box dark",3,87,41,"Az első sort együtt vertük vissza."]
   ],
   [ // 20
-    ["box dark",3,20,44,"Zikka Eloy övéhez nyúlt."],
-    ["box dark",3,54,39,"Még egy arasz."],
-    ["fx white",3,88,30,"KATT"]
+    ["box dark",3,4,36,"Zikka Eloy övéhez nyúlt."],
+    ["box dark",3,54,30,"Még egy arasz."],
+    ["fx white",3,86,24,"KATT",-6]
   ],
   [ // 21
-    ["box dark",3,24,48,"Akkor azt hittem, Zikkát is elveszítem."],
-    ["box dark",53,28,44,"A szemében megvillant valami."],
-    ["box dark",3,88,42,"Solont a saját tüze csapta arcon."]
+    ["box dark",57,22,40,"Azt hittem, Zikkát is elveszítem."],
+    ["box dark",57,53,40,"Ilyennek még sosem láttam a szemét."],
+    ["box dark",3,88,44,"Solont a saját tüze csapta arcon."]
   ],
   [ // 22
-    ["",3,24,57,"Menjen, uram! Itt már csak pusztítás lesz."],
-    ["box dark",3,54,56,"Teljes erőmből a kőbe döngöltem Solont."],
-    ["fx white",3,88,42,"RRROPP"]
+    ["east",3,4,39,"Menjen, uram! Itt már csak pusztítás lesz."],
+    ["box dark",3,54,45,"Minden erőmmel a kőbe döngöltem Solont."],
+    ["fx white",3,86,36,"RRROPP",-9]
   ],
   [ // 23
-    ["box dark",3,20,63,"Egészen a palotámig zuhantunk. A láva egyetlen pikkelyét sem perzselte meg."],
-    ["",3,54,56,"Vesztettél, Lorena. Élve már nem jutsz ki innen."],
-    ["box dark",3,88,47,"Aztán megláttam, min mosolyog."]
+    ["box dark",57,3,40,"A palotámig zuhantunk. Még a láva sem ártott neki."],
+    ["bl",3,36,43,"Vesztettél, Lorena. Élve már nem jutsz ki innen."],
+    ["box dark",3,88,38,"Akkor láttam meg, min mosolyog."]
   ],
   [ // 24
-    ["fx white",3,20,33,"CSATT"],
-    ["box dark",3,56,30,"Vasízt éreztem."],
-    ["fx white",3,73,37,"DUMM"],
-    ["box dark",47,89,50,"A Tűzszív egyre gyorsabban vert."]
+    ["fx white",3,6,26,"CSATT",-6],
+    ["box dark",3,54,30,"Vasízt éreztem."],
+    ["fx white",3,74,25,"DUMM",-6],
+    ["box dark",56,88,41,"A Tűzszív egyre gyorsabban vert."]
   ],
   [ // 25
-    ["",3,20,72,"Lavos katonái! Tegyétek le a fegyvert! Aki mellém áll, annak megbocsátok. A családját is megvédem!"],
-    ["fx white",3,53,36,"HAHAHA"],
-    ["box dark",3,92,44,"A könnyem elpárolgott."]
+    ["west",36,3,46,"Tegyétek le a fegyvert! Megkegyelmezek. A családotokat is megvédem!"],
+    ["fx white",16,39,37,"HAHAHA",-8]
   ],
   [ // 26
-    ["box dark",3,20,56,"A páncéljuk úgy olvadt meg, mint a viasz."],
-    ["box dark",3,54,45,"Egyedül Solon állt még előttem."],
-    ["box dark",3,88,62,"A fekete lángja átjutott az enyémen. Éreztem, ahogy a méreg szétárad bennem."]
+    ["box dark",3,4,36,"A páncéljuk úgy olvadt, mint a viasz."],
+    ["box dark",3,53,38,"Solon ekkor öltött sárkányalakot."],
+    ["box dark",3,87,46,"A fekete láng átjutott az enyémen. Éreztem az ereimben a mérgét."]
   ],
   [ // 27
-    ["box dark",45,34,52,"Minden ütésnél egy kicsit nehezebb lett a hegy."],
-    ["box dark",58,59,39,"Fent még éljeneznek?"],
-    ["fx white",3,87,31,"FÍÍÍ"]
+    ["box dark",3,4,42,"Minden ütéssel nehezebb lett fölöttem a hegy."],
+    ["box dark",3,54,36,"Odafent még éljeneznek?"],
+    ["fx white",3,88,22,"FÍÍÍ",-9]
   ],
   [ // 28
-    ["box dark",3,21,51,"Ezt a kéket ezer közül is megismerem."],
-    ["box dark",3,55,47,"Hideg ujjak ragadtak meg."],
-    ["box dark",3,89,51,"A kísérteteim. Marco és Jaffar."]
+    ["box dark",55,23,42,"Ezt a kéket ezer közül is megismerem."],
+    ["box dark",3,54,39,"Jéghideg ujjak rántottak félre."],
+    ["box dark",3,88,40,"A kísérteteim. Marco és Jaffar."]
   ],
   [ // 29
-    ["",3,21,67,"Mégis az árnymágusnak maradt több esze, Solon. Pedig én a te fejedre fogadtam."],
-    ["box dark",3,54,43,"A köpenye széle megperzselődött."],
-    ["box dark",3,89,51,"A kések egytől egyig szilánkokra törtek."]
+    ["east",3,4,43,"Mégis az árnymágusnak volt több esze, Solon. Pedig rád fogadtam."],
+    ["box dark",3,54,36,"A köpenye széle megperzselődött."],
+    ["box dark",3,87,40,"A kések egytől egyig szilánkokra törtek."]
   ],
   [ // 30
-    ["",3,20,48,"Elfogyaszt a sötétségem, gyíkarcú…"],
-    ["box dark",3,54,52,"Minél jobban égette őket, annál erősebben szorították."],
-    ["box dark",3,88,65,"Marco lándzsája a szívének tartott. Solon az utolsó pillanatban félreütötte."]
+    ["west",54,21,43,"Na, gyíkarcú! Próbálj most megmozdulni!"],
+    ["box dark",3,54,45,"Minél jobban égette őket, annál erősebben szorították."],
+    ["box dark",43,89,52,"A lándzsa a szívének tartott. Solon félreütötte."]
   ],
   [ // 31
-    ["box dark",42,20,55,"A fal mögöttem darabokra robbant."],
-    ["",3,57,51,"Elég a trükkökből, patkányok!"],
-    ["",3,74,47,"Most, Marco! Nem tartom sokáig!"],
-    ["box dark",49,89,48,"A szurok a sárkány állkapcsára dermedt."]
+    ["box dark",3,4,41,"Mögöttem darabokra robbant a fal."],
+    ["east",3,49,32,"Elég a trükkökből, patkányok!"],
+    ["east",3,84,38,"Most, Marco! Nem tartom sokáig!"],
+    ["box dark",53,88,44,"Szurok dermedt a sárkány állkapcsára."]
   ],
   [ // 32
-    ["box dark",3,20,53,"Minden erejét egyetlen pengébe sűrítette."],
-    ["",55,43,41,"Száz fegyver…"],
-    ["",49,56,48,"Az Ítélet Pengéje!"],
-    ["fx white",3,88,36,"KRAKK"]
+    ["box dark",64,22,33,"Minden erejét egy pengébe sűrítette."],
+    ["",3,38,31,"Száz fegyver…"],
+    ["loud",61,54,36,"Az Ítélet Pengéje!"],
+    ["fx white",3,86,30,"KRAKK",-10]
   ],
   [ // 33
-    ["box dark",3,20,63,"Kialudt a tűz a szemében. A láva partján megint csak Solon feküdt."],
-    ["box dark",3,54,44,"A katonái most letették a fegyvert."],
-    ["box dark",3,88,58,"A győztesek közül egyik sem bírt talpon maradni."]
+    ["box dark",3,20,40,"Lehulltak a pikkelyei. Megint csak Solon feküdt előttem."],
+    ["box dark",3,54,40,"A katonái most letették a fegyvert."],
+    ["box dark",3,87,42,"A győztesek közül egyik sem bírt talpon maradni."]
   ],
   [ // 34
-    ["box dark",3,21,43,"Egészen odáig eljutottam."],
-    ["box dark",3,54,52,"Megálltam fölötte, ahogy egy királynőnek illik."],
-    ["box dark",3,88,49,"Aztán megrogyott a térdem. Még meleg volt."]
+    ["box dark",3,4,36,"Eljutottam hozzá."],
+    ["box dark",3,43,32,"Még álltam fölötte, ahogy egy királynőnek illik."],
+    ["box dark",3,88,36,"Aztán megrogyott a térdem."]
   ],
   [ // 35
-    ["",3,21,48,"Miért?! Miért tetted ezt?!"],
-    ["",3,54,42,"Miért hagytál itt?!"],
-    ["box dark",3,70,39,"A vállára hajtottam a fejem."],
-    ["fx white",63,74,34,"DUMM"],
-    ["box dark",47,90,50,"Már csak a hegy szívét hallottam."]
+    ["west",59,5,38,"Miért?! Miért tetted ezt?!"],
+    ["",65,39,32,"Miért hagytál itt?!"],
+    ["box dark",3,56,31,"Vártam a következő dobbanást."],
+    ["fx white",3,73,25,"DUMM",0],
+    ["box dark",61,87,36,"Már csak a hegy szívét hallottam."]
   ]
 ];

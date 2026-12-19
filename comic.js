@@ -75,7 +75,7 @@ const issues=[
     lead:'A fiam az ujjam köré kulcsolja a kezét. Megígérem neki, hogy mindentől megóvom. Akkor még nem tudom, hányan táboroznak a Jégfolyónál.'},
   {id:'marco2', title:'Két penge a hamuban', dir:'comic/marco2', revision:'?v=1', text:marco2Lettering, alt:marco2Alt,
     lead:'Vakond azt mondta, még ő sem lát fel a Labirintusba. Most értem, miért. Ahányszor megállunk, a sötétben valami még lép egyet.'},
-  {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=1', text:lorena3Lettering, alt:lorena3Alt,
+  {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=2', text:lorena3Lettering, alt:lorena3Alt,
     lead:'Hetven pajzs maradt köztünk. A túloldalon egy asszony a két fiát szorítja. Ha most a pajzsok mögé bújok, többé senki sem hisz nekem.'},
   {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=2', text:ginerva7Lettering, alt:ginerva7Alt,
     lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
