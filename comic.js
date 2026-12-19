@@ -19,9 +19,9 @@ const issues=[
     lead:'Limpia legmagasabb bástyáján Ginerva megfogadja, hogy többé nem engedi el a gyerekei kezét. A király már eldöntötte, ki marad a palotában Thomas temetése után.'},
   {id:'prixy2', title:'A mosoly éle', dir:'comic/prixy2', text:prixy2Lettering, alt:prixy2Alt,
     lead:'Ezüst Város a szabadságát ünnepli. Prixy a bátyja karjába kapaszkodva mosolyog, amíg a tömegben meg nem villan egy ezüsttőr. Ahel akkor is mosolyog.'},
-  {id:'rod', title:'Két tűz között', dir:'comic/rod', revision:'?v=3', text:rodLettering, alt:rodAlt,
+  {id:'rod', title:'Két tűz között', dir:'comic/rod', revision:'?v=4', fullCover:true, text:rodLettering, alt:rodAlt,
     lead:'Uther lángba borítaná Ezüst Várost. Rod Thodor három nevet mutat a térképen, hogy időt nyerjen. Mire visszaér az asztalhoz, a király már az ő családjáról kérdezősködik.'},
-  {id:'lilly2', title:'Vér a selymen', dir:'comic/lilly2', text:lilly2Lettering, alt:lilly2Alt,
+  {id:'lilly2', title:'Vér a selymen', dir:'comic/lilly2', revision:'?v=3', fullCover:true, text:lilly2Lettering, alt:lilly2Alt,
     lead:'Mimi csak azt szeretné tudni, felveheti-e a kék ruháját. Lilly megígéri, hogy amint odaérnek, átöltözhet. Csakhogy Mangus egy nappal a temetés előtt megállíttatja a hintót.'},
   {id:'danzoo2', title:'A márvány mosolya', dir:'comic/danzoo2', text:danzoo2Lettering, alt:danzoo2Alt,
     lead:'Thomas temetésén az udvar az új trónörököst figyeli. Danzoo megígéri Martinnak, hogy foghatja a kezét. Aztán a lépcső alján találkozik a tekintete az apjáéval.'},
@@ -85,7 +85,9 @@ const issues=[
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
 const pageName=n=>n?n+'. oldal':'Borító';
+const coverPath=book=>`${book.dir}/cover.webp${book.revision||''}`;
 function imagePath(n){
+  if(n===0&&issue.fullCover)return coverPath(issue);
   // Az új hídi jelenet a korábbi 4. és 5. lap közé került.
   const file=issue.id==='thomas'&&n>=5?(n===5?'bridge':n-1):n;
   return `${issue.dir}/${file}.webp${issue.revision||''}`;
@@ -94,7 +96,7 @@ all('.issues a').forEach((a,i)=>{
   const book=issues[i];
   a.setAttribute('aria-label',`${issueLabel(i)} – ${book.title}, ${book.text.length-1} oldal`);
   a.innerHTML=`<span class="book">
-      <span class="book-cover"><img src="${book.dir}/cover.webp${book.revision||''}" alt="${book.title}" draggable="false"></span>
+      <span class="book-cover"><img src="${coverPath(book)}" alt="${book.title}" draggable="false"></span>
       <span class="spine"></span><span class="pages"></span><span class="foot"></span>
     </span>
     <span class="book-label"><b>${pad(i+1)}</b><strong>${issueLabel(i)}</strong>${icon('right')}</span>`;
@@ -166,7 +168,7 @@ track.addEventListener('pointerup',e=>{
 track.addEventListener('pointercancel',()=>{gesture=null});
 track.addEventListener('click',e=>{if(dragged&&e.detail)e.preventDefault()});
 function paper(n){
-  const coverTitle=`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
+  const coverTitle=issue.fullCover?'':`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
   const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
     `<span class="letter ${type}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
   return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;

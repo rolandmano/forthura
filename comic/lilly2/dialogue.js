@@ -1,6 +1,6 @@
 // A buborékok helye és szélessége az oldal százalékában.
 const lilly2Alt = [
-  "Lilly smaragdzöld selyemben, mögötte Mangus és az alkonyi falu.",
+  "Vér a selymen. Lilly a válla fölött néz hátra, mögötte Mangus áll a gyertyafényben. A zöld selymen kés és három vércsepp látszik.",
   "Aranyhintó halad a hegyek és az óceán között. Mimi az anyja ruhájába bújik.",
   "Mangus átkarolja a fekete hajú udvarhölgyet. Lilly mosolyt erőltet az arcára Mimi kedvéért.",
   "Egy cipő ütemesen rázkódik. Mangus ráförmed Heraldára, Olivia gúnyolódik.",

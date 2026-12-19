@@ -1,6 +1,6 @@
 // A buborékok helye és szélessége az oldal százalékában.
 const rodAlt = [
-  "Rod Thodor a haditérképnél. Mögötte Uther király, kétoldalt kék és vörös lángok.",
+  "Két tűz között. Rod Thodor és Uther király farkasszemet néznek. A haditérképen egy fekete sakkirály két árnyékot vet.",
   "Rod a fiával lép a dolgozószobába. Uther markában összegyűrődik a levél, a jelentéseken szétfolyik a tinta.",
   "A király tanácsot kér a Háború Mesterétől. A válaszra éktelen haragra gerjed.",
   "Uther az asztalra csap. Lángoló várost lát maga előtt, majd fáradtan helyet mutat a vendégeknek.",
