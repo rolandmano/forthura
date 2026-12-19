@@ -67,8 +67,8 @@ const issues=[
     lead:'Odafent egyetlen gombát osztanak négyfelé. A Vasháromszögben már az ajtó előtt érzem a sült hús és a fűszeres bor illatát. Ma ezektől az emberektől kell sereget kérnem.'},
   {id:'prixy5', title:'Egy toll súlya', dir:'comic/prixy5', revision:'?v=1', text:prixy5Lettering, alt:prixy5Alt,
     lead:'Flora ma is hozott kenyeret. Már éreztem az ujjam hegyén a héját, amikor visszarántotta a tálcát. Azt mondja, ma a szerelemről meséljek.'},
-  {id:'rod5', title:'A pajzson kívül', dir:'comic/rod5', revision:'?v=1', text:rod5Lettering, alt:rod5Alt,
-    lead:'Száz aranyvértes. Ezer gyalogos. Az asztalon könnyű volt ide-oda tologatni őket. Most az egyikük elejtette a lándzsáját, és csak áll fölötte a sárban.'},
+  {id:'rod5', title:'A pajzson kívül', dir:'comic/rod5', revision:'?v=2', text:rod5Lettering, alt:rod5Alt,
+    lead:'Ezer emberből egyet figyeltem. Elejtette a lándzsáját, és vártam, hogy lehajoljon érte. Aztán száz Numpille vont fölénk pajzsot. A fiú odaát maradt.'},
   {id:'thoros5', title:'A csend túloldalán', dir:'comic/thoros5', revision:'?v=1', text:thoros5Lettering, alt:thoros5Alt,
     lead:'Ha megmozdulok, meghallják. Ha behunyom a szemem, még mindig hallom őket. Egyetlen deszka választ el Ashay új uraitól.'},
   {id:'ginerva6', title:'A hóba írt eskü', dir:'comic/ginerva6', revision:'?v=1', text:ginerva6Lettering, alt:ginerva6Alt,
@@ -188,7 +188,7 @@ function loadIssue(){
   issue=issues[index];
   lastPage=issue.text.length-1;
   nums=issue.text.map((_,n)=>n);
-  storageKey='forthura.comic.'+issue.id+(issue.id==='prixy4'?'.v2':'');
+  storageKey='forthura.comic.'+issue.id+(['prixy4','rod5'].includes(issue.id)?'.v2':'');
   saved=0;
   try{
     if(index===1&&!localStorage.getItem(storageKey+'.bridge')){
