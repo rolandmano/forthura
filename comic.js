@@ -77,7 +77,7 @@ const issues=[
     lead:'Vakond azt mondta, még ő sem lát fel a Labirintusba. Most értem, miért. Ahányszor megállunk, a sötétben valami még lép egyet.'},
   {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=1', text:lorena3Lettering, alt:lorena3Alt,
     lead:'Hetven pajzs maradt köztünk. A túloldalon egy asszony a két fiát szorítja. Ha most a pajzsok mögé bújok, többé senki sem hisz nekem.'},
-  {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=1', text:ginerva7Lettering, alt:ginerva7Alt,
+  {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=2', text:ginerva7Lettering, alt:ginerva7Alt,
     lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
   {id:'prixy6', title:'A hetedik kő', dir:'comic/prixy6', revision:'?v=1', text:prixy6Lettering, alt:prixy6Alt,
     lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'}

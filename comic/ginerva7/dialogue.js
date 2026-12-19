@@ -1,224 +1,222 @@
 const ginerva7Alt = [
   "Ginerva VII. – A fagy csókja. Ginerva mögött Fagyalja lángol, az ablakpárkányon egy festett fakatona hever.",
-  "Fagyalja ostroma. A mosdótálban körök futnak szét. Ginerva az ablaknál tartja Luciust.",
-  "Lucius alszik. A játék katonák feldőlnek, Martin a rémült dajkára figyel.",
-  "Ginerva mosollyal fordul meg. Két katona között megjelenik Rhineris.",
-  "Rhineris térdre esik. Egy őr felsegíti, Ginerva Luciusszal a karján indul felé.",
-  "Ginerva átadja Luciust. Rhineris ujja megakad a pólya csomóján.",
-  "Martin a katonái között áll. Ginerva letérdel elé, és sírva fakad.",
-  "Martin festékpöttyös kezét Ginerva megcsókolja, majd a fiú szívére teszi.",
-  "Rhineris arcon csókolja a nővérét. A távozó Martin hátrafordul.",
-  "A gyerekek után bezárul az ajtó. A dajka a falnál marad, Ginerva az ablakhoz lép.",
-  "Ginerva egyedül lép a trónterembe. Elmegy Margaret portréja alatt, és megáll a trón mellett.",
-  "A kapun beözönlik a fekete sereg. A sorok szétnyílnak Radaous előtt.",
-  "Radaous kezében lánc feszül. A végén a foglyul ejtett, szőke Rikard botladozik.",
-  "Radaous leeresztett ököllel közelít. Ginerva előtt feldereng Dregon arca. Cseppek a kövön.",
-  "Radaous parancsot ad, szembenéz Ginervával, majd elhalad mellette.",
-  "Radaous elfoglalja apja trónját, és ítéletet mond Dregon katonái felett.",
-  "Ginerva ökölbe szorítja a kezét. Felidézi a védők nevetését. Három szolgát kísérnek a trón elé.",
+  "Az ostromlók elérik Fagyalja havas falait. A mosdótál vizébe vakolat hullik. Ginerva az ablaknál öleli alvó kisfiát.",
+  "Lucius az anyja ujját fogja álmában. A füstben feldőlnek Martin katonái. A dajka éneke elakad.",
+  "Ginerva könnyes szemmel mosolyog. Kivágódik az ajtó. Rhineris két őr között, táskával a kezében érkezik.",
+  "Rhineris elejti a táskáját, egy őr segíti fel. Ginerva Luciusszal indul felé.",
+  "Rhineris átveszi az alvó Luciust, és a köpenyébe köti. Ginerva keze megáll a levegőben.",
+  "Martin az eldőlt fakatonák között áll. Anyja letérdel elé, és mosolya közben kicsordul a könnye.",
+  "Martin odanyújtja festékes kezét. Ginerva megcsókolja, majd a kisfiú szívére szorítja.",
+  "Ginerva a húgához hajol. Rhineris a halántékán csókolja meg nővérét. A távozó Martin hátrafordul.",
+  "A záródó ajtó résén át Ginerva még mosolyog. A dajka a falnál kucorog. Az ablakon túl kigyullad egy torony.",
+  "Ginerva a hókristályos lobogók alatt halad. Felnéz Margaret felhasított portréjára, majd megáll az üres trón jobbján.",
+  "A kapun át fekete páncélosok menetelnek a terembe. A katonák között megjelenik a heges arcú Radaous.",
+  "Radaous kezéből vastag lánc vezet a szőke Rikard nyakvasáig. Ginerva döbbenten ismeri fel az öccsét.",
+  "Radaous fekete szövetbe burkolt terhet hoz. Ginerva előtt feldereng az élő Dregon arca. Egy csepp hull a kőre.",
+  "Radaous parancsot ad, szembenéz Ginervával, és elhalad mellette.",
+  "Radaous elfoglalja apja trónját a két kőfarkas között, és halálra ítéli Dregon katonáit.",
+  "Ginerva ökölbe szorítja kezét. A három férfit, akiket pár napja még a konyhában látott nevetni, most a trón elé kísérik.",
   "Willem, Peter és Dansen sorban hűséget esküsznek az új királynak.",
-  "Radaous int. Egy penge árnyéka suhan át a kövön. Dansen keze mozdulatlan.",
-  "A király az esküről beszél. Ginerva feléje néz, a lánc kihullik Radaous markából.",
-  "Rikard összeesik. Ginerva megindul felé, de bátyja felemelt tenyere megállítja.",
-  "A trónról Radaous Dregon utolsó csatáját idézi fel. A koronája árnyékot vet a foglyokra.",
+  "Radaous int. Penge árnyéka siklik át a kövön. Dansen keze mozdulatlan marad.",
+  "Radaous az esküről beszél. Ginerva dühösen hallgatja. A lánc kicsúszik a király kezéből.",
+  "Rikard a földre zuhan. Ginerva utánakap, de bátyja felemelt tenyere megállítja.",
+  "A király Dregon utolsó csatájáról beszél. A koronás árnyék rávetül a térdelő Rikardra.",
   "Radaous Ginervára pillant, majd választást kínál Rikardnak. Patkányok a várbörtönben.",
   "Rikard a nővérére néz, aztán a kőre hajtja a fejét.",
-  "Ginerva hangja megtöri a csendet. Radaous hátradől a trónon.",
-  "A fiatal Ginerva Utherrel a hóban. A jelenben Radaous vádlón felé mutat.",
-  "A horpadt aranykorona. Radaous felnevet, és kézcsókra nyújtja a kezét.",
+  "Ginerva kiáltása megtöri a csendet. Radaous a kezére támasztja a fejét.",
+  "A fiatal Ginerva felé az aranyvértes Uther nyújtja a kezét. A jelenben Radaous vádlón Ginervára mutat.",
+  "Apjuk aranykoronája Radaous homlokán. Rikard összerezzen a nevetéstől. A király kézcsókra nyújtja a kezét.",
   "A gyermek Ginerva az apját, a felnőtt Ginerva Dregont búcsúztatja kézcsókkal.",
   "Ginerva meghajol. Martinra gondol, miközben ajka Radaous kezéhez ér.",
-  "Ginerva Luciusra, a toronyban tett esküre és a Limpiában maradt ikrekre gondol.",
-  "Ginerva felegyenesedik. A király intésére két őr fogja le.",
-  "Radaous az állánál fogva vizsgálja Ginerva arcát, majd elfordul, és parancsot ad.",
+  "Ginerva Luciusra, a Dregonnal tett esküre és a Limpiában maradt ikrekre gondol.",
+  "Ginerva felegyenesedik. Radaous összehúzza a szemét. Két fekete páncélos fogja le a királynét.",
+  "Radaous az állánál fogva vizsgálja Ginerva arcát, majd a kapura mutat, és parancsot ad.",
   "Egy rongyos öregember áll a trón árnyékában. Radaous először mosolyodik el igazán.",
   "Ginerva hátranéz. Őrei a lépcsőn visszakísérik a szobájába, és rázárják az ajtót.",
-  "Ginerva egyedül zokog az ágy szélén. A játék katonák még a szőnyegen hevernek.",
-  "A kíséret eltűnik az erdőben. Ginerva a jeges ablakhoz érinti a homlokát. Leszáll az éj Fagyaljára."
+  "Ginerva egyedül zokog az ágy szélén. Könnye a szőnyegre hull két eldőlt fakatona közé.",
+  "A kíséret eltűnik a havas fenyvesben. Ginerva a jeges ablakhoz érinti a kezét. Leszáll az éj Fagyaljára."
 ];
 
 const ginerva7Lettering = [
-  [ // Borító
-
-  ],
+  [],
   [ // 1
-    ["box dark",3,4,54,"Fagyalja, Frosta. 2210, a harmadik nyár."],
-    ["box dark",3,54,57,"A vár remegett. Mintha odalent valaki számolna visszafelé."],
-    ["box dark",3,91,47,"Én Lucius lélegzetét számoltam."]
+    ["box dark",3,3,46,"Fagyalja, Frosta. 2210, a harmadik nyár."],
+    ["box dark",3,56,52,"Két becsapódás közt épp csak kisimult a víz."],
+    ["box dark",3,89,41,"Én Lucius lélegzetét számoltam."]
   ],
   [ // 2
-    ["box dark",3,23,43,"Még egy. Aztán még egy."],
-    ["box dark",3,56,48,"A füst már az ajtó alatt kúszott be."],
-    ["box dark",3,90,53,"A dajka a hószarvasról dúdolt. Minden robajnál elakadt."],
-    ["tl",58,84,23,"Anya."]
+    ["box dark",3,24,32,"Még egy. Még egy."],
+    ["box dark",3,36,39,"A füst már az ajtó alatt kúszott be."],
+    ["tr",19,83,27,"Anya?"],
+    ["box dark",42,90,55,"A dajka harmadszor kezdett bele a hószarvas dalába."]
   ],
   [ // 3
-    ["box dark",3,22,63,"A számat rá tudtam venni, hogy mosolyogjon. A szememet sehogy."],
-    ["fx white",4,52,33,"BAMM"],
-    ["box dark",3,90,49,"Egy pillanatig a saját húgomat sem ismertem meg."]
+    ["box dark",3,21,48,"A számat rá tudtam venni, hogy mosolyogjon. A szememet sehogy."],
+    ["fx white",4,52,29,"BAMM!",-7],
+    ["box dark",3,89,51,"Egy pillanatig a saját húgomat sem ismertem meg."]
   ],
   [ // 4
-    ["box dark",55,23,42,"A táska nagyot puffant."],
-    ["box dark",3,56,42,"A dajka elhallgatott."],
-    ["box dark",3,88,61,"A kristályok úgy csengtek, mint egy pohárköszöntőnél."]
+    ["box dark",56,23,41,"Előbb a táska koppant. Aztán a térde."],
+    ["box dark",3,57,38,"A dajka elhallgatott."],
+    ["box dark",3,89,54,"Fölöttünk összekoccantak a csillár kristályai."]
   ],
   [ // 5
-    ["box dark",3,24,48,"Rhineris szó nélkül átvette tőlem."],
-    ["box dark",3,57,58,"Csak harmadszorra sikerült megkötnie a csomót."],
-    ["box dark",3,88,63,"Nem segítettem. Ha még egyszer hozzáérek a fiamhoz, nem engedem el."]
+    ["box dark",3,22,44,"Egy darabig mindketten tartottuk."],
+    ["box dark",3,55,49,"Harmadszorra sikerült megkötnie a csomót."],
+    ["box dark",3,89,57,"Ha még egyszer hozzáérek a fiamhoz, nem engedem el."]
   ],
   [ // 6
-    ["box dark",3,22,53,"Egy egész sereg hevert a lábánál."],
-    ["box dark",3,55,52,"Letérdeltem, hogy elbúcsúzzam."],
-    ["box dark",3,89,48,"Bárcsak ne ezt a hangot vinné magával."]
+    ["box dark",3,3,37,"Egy egész sereg hevert a lábánál."],
+    ["box dark",3,56,42,"Letérdeltem hozzá."],
+    ["box dark",3,89,46,"Tudtam, mit akarok mondani."]
   ],
   [ // 7
-    ["",3,21,29,"Anya…?"],
-    ["box dark",3,55,42,"Még rajta volt a katonák festéke."],
-    ["box dark",3,71,42,"Itt vagyok. Itt maradok."],
-    ["box dark",46,92,51,"Egy szót sem tudtam kimondani."]
+    ["east",4,7,26,"Anya…?"],
+    ["box dark",3,55,44,"Még az ujján volt a piros festék."],
+    ["box dark",3,70,34,"Itt leszek, Martin."],
+    ["box dark",50,91,47,"Reméltem, hogy így is érti."]
   ],
   [ // 8
-    ["tr",57,22,40,"Tudod a dolgod."],
-    ["box dark",3,55,58,"Kislányként is lábujjhegyre állt, ha meg akart puszilni."],
-    ["box dark",45,88,52,"Martin addig nézett vissza, amíg az ajtó engedte."]
+    ["tr",3,22,42,"Tudod a dolgod, húgom."],
+    ["box dark",3,56.5,44,"Kicsinek lábujjhegyre állt, hogy elérje az arcomat."],
+    ["box dark",3,89,49,"Martin addig nézett vissza, amíg az ajtó engedte."]
   ],
   [ // 9
-    ["box dark",3,22,51,"Azt akartam, hogy a mosolyomra emlékezzen."],
+    ["box dark",3,21,43,"Azt akartam, hogy a mosolyomra emlékezzen."],
     ["box dark",3,55,48,"A karomban még éreztem Lucius súlyát."],
-    ["box dark",3,88,57,"A következő robaj már egészen közelről jött."]
+    ["box dark",3,89,51,"Ez már a belső falat érte."]
   ],
   [ // 10
-    ["box dark",3,22,59,"Radaous úgy kívánta, egyedül menjek be."],
-    ["box dark",54,54,43,"Margaret nagyanyó. Ki köszöntött így, kardheggyel?"],
-    ["box dark",3,89,65,"A lábam magától vitt a trón mellé. Egy lépéssel oldalt."]
+    ["box dark",3,22,50,"Radaous azt üzente, egyedül menjek be."],
+    ["box dark",54,55,43,"Margaret nagyanyó. Ki bánt így veled?"],
+    ["box dark",3,89,49,"A helyemre álltam. Egy lépéssel apám trónja mellé."]
   ],
   [ // 11
-    ["fx white",3,21,35,"DÖRRR"],
-    ["box dark",3,55,61,"A csizmák dübörgésétől felsikoltottak a kristályok."],
-    ["box dark",3,89,56,"Huszonkét éve nem láttam a bátyámat."]
+    ["fx white",3,22,32,"DÖRR!",-6],
+    ["box dark",3,55,51,"A csizmák alatt ropogott a kristály."],
+    ["box dark",3,89,49,"Huszonkét éve nem láttam a bátyámat."]
   ],
   [ // 12
-    ["box dark",3,21,61,"A jobb kezében olyan láncot tartott, amilyennel hajókat kötnek ki."],
-    ["box dark",3,56,28,"Rikard."],
-    ["box dark",3,91,40,"Az én hiú, szőke kisöcsém."]
+    ["box dark",3,24,51,"A jobbjában lánc. Ilyennel hajókat kötnek ki."],
+    ["box dark",3,57,23,"Rikard."],
+    ["box dark",3,89,42,"Az én hiú, szőke kisöcsém."]
   ],
   [ // 13
-    ["box dark",3,23,35,"A baljában…"],
-    ["box dark",53,58,44,"Az öcsém fejét hozta. Dregonét."],
-    ["box dark",3,89,61,"A sok száz csizma közül csak a cseppeket hallottam."]
+    ["box dark",3,23,31,"A baljában…"],
+    ["box dark",53,55,44,"Dregon fejét hozta."],
+    ["box dark",3,88,40,"Több százan álltak ott. Csak a cseppeket hallottam."]
   ],
   [ // 14
-    ["",3,20,72,"A vár elé. Karóra. Hadd lássa a birodalom, mi lett a kis királyából."],
-    ["box dark",3,56,49,"Apánk szemével nézett rám. Vártam a kardot."],
-    ["box dark",3,89,56,"Még a válla sem súrolta az enyémet."]
+    ["tr",12,21,61,"A vár elé! Tűzzétek karóra! Hadd lássák, mi lett a kis királyukból."],
+    ["box dark",3,55,52,"Apánk szemével nézett rám. Vártam a kardot."],
+    ["box dark",3,89,49,"Még a válla sem súrolta az enyémet."]
   ],
   [ // 15
-    ["box dark",3,21,63,"Apánk hüvelykujja negyven év alatt koptatta így ki a karfát."],
-    ["",3,52,81,"Aki kardot fogott az öcsémért, azt nyúzzátok meg. Még éljen, amikor keresztre kerül."],
-    ["",3,86,79,"Minden útra, minden hágóra jusson egy. Frosta tanulja meg olvasni az új törvényt."]
+    ["box dark",55,22,42,"Negyven éven át itt pihent apám hüvelykujja."],
+    ["tr",3,53,79,"Akik Dregonért kardot fogtak, azokat nyúzzátok meg! Még éljenek, amikor keresztre kerülnek."],
+    ["tr",3,86,68,"Minden útra, minden hágóra jusson egy. Hadd tanulja meg Frosta az új törvényt!"]
   ],
   [ // 16
-    ["box dark",3,23,55,"Ismertem ezeket a fiúkat."],
-    ["box dark",3,55,58,"Három napja még felhallatszott a nevetésük a konyhából."],
-    ["box dark",3,89,65,"Aztán elővezettek három embert. Mindhármat ismertem."]
+    ["box dark",3,22,44,"A védők után a háznép következett."],
+    ["box dark",3,55,59,"A konyhából három napja még felhallatszott a nevetésük."],
+    ["box dark",3,89,55,"Most hármukat vezették a bátyám elé."]
   ],
   [ // 17
-    ["box dark",3,22,61,"Willem, a kulcsár. Hány almát csent nekünk a kamrából!"],
-    ["box dark",3,55,61,"Peter, a főszakácsnő fia. Már ő is őszült."],
-    ["box dark",3,87,69,"Dansen, az istállómester. Hibátlanul mondta az esküt. De az az undor az arcán…"]
+    ["box dark",3,22,49,"Willem, a kulcsár. Hány almát csent nekünk a kamrából!"],
+    ["box dark",3,55,50,"Peter, a főszakácsnő fia. Már ő is őszült."],
+    ["box dark",3,88,58,"Dansen, az istállómester. Hibátlanul mondta az esküt. De az az undor az arcán…"]
   ],
   [ // 18
-    ["box dark",3,22,48,"A bátyám csak az ujját mozdította."],
-    ["box dark",3,55,42,"Egyetlen suhintás."],
-    ["box dark",40,90,57,"Dansen körme még egy darabig kaparta a követ."]
+    ["box dark",54,23,43,"A bátyám csak az ujját mozdította."],
+    ["box dark",3,56,31,"Egy suhintás."],
+    ["box dark",3,88,36,"Dansen körme még egy darabig kaparta a követ."]
   ],
   [ // 19
-    ["",3,19,75,"Az eskü a szájban születik, de az arcon hal meg. Én mindkettőt figyelem."],
-    ["",3,56,83,"Apánk is mondta, hogy a fagy egyedül a hazugságot nem bocsátja meg."],
-    ["box dark",3,88,52,"Apánk. Hogy mered a szádra venni?"],
-    ["fx white",66,88,30,"CSÖRR"]
+    ["tr",3,22,65,"Az eskü a szájban születik, de az arcon hal meg. Én mindkettőt figyelem."],
+    ["tl",3,54,64,"Apánk mindig mondta, hogy a fagy egyedül a hazugságot nem bocsátja meg."],
+    ["box dark",56,70,41,"Apánk. Hogy mered a szádra venni?"],
+    ["fx white",62,89,34,"CSÖRR",-6]
   ],
   [ // 20
-    ["box dark",3,22,56,"A lánc súlya lerántotta az öcsémet."],
-    ["box dark",3,57,52,"Egyetlen lépés. Már nyúltam is érte."],
-    ["box dark",3,88,60,"Gyűlöltem a lábamat, amiért engedelmeskedett."]
+    ["box dark",3,22,47,"A lánc súlya lerántotta az öcsémet."],
+    ["box dark",54,55,43,"Egy lépést tettem. Már nyúltam is érte."],
+    ["box dark",3,89,51,"Gyűlöltem a lábamat, amiért engedelmeskedett."]
   ],
   [ // 21
-    ["",3,20,69,"Dregon jól halt meg, Rikard. Ezt tudnod kell, mielőtt döntesz."],
-    ["",3,52,78,"Az utolsó pillanatig állt a lábán. A Volumber-vér a hóban fagy meg. Így mondta apánk."],
-    ["",3,86,74,"Fagyalja, Krios és Ridegvég az enyém. Én leszek a Fagy Királya. Egyetlen korona a jég alatt."]
+    ["tr",3,20,62,"Dregon jól halt meg, Rikard. Ezt tudnod kell, mielőtt döntesz."],
+    ["",3,53,71,"Az utolsó pillanatig állt. A Volumber-vér a hóban fagy meg. Így mondta apánk."],
+    ["",3,88.5,77,"Fagyalja, Krios és Ridegvég az enyém. Én leszek a Fagy Királya. Egy korona a jég alatt."]
   ],
   [ // 22
-    ["",3,19,78,"Kimosom a vérünkből a déli fertőzést. Uthert és a fajtáját. Vérrel, ha kell."],
-    ["",4,57,86,"Te pedig dönthetsz. Szolgálsz engem, vagy odalent a patkányok esznek meg élve."],
-    ["",3,86,70,"Dregon halálát megéneklik. A tiédről még jegyzőkönyv sem készül."]
+    ["tr",3,20,66,"Kimosom a vérünkből a déli fertőzést. Uthert és a fajtáját. Vérrel, ha kell."],
+    ["",3,53,69,"Te választhatsz. Engem szolgálsz, vagy odalent élve falnak fel a patkányok."],
+    ["",3,87,64,"Dregon halálát megéneklik. A tiédről még jegyzőkönyv sem készül."]
   ],
   [ // 23
-    ["box dark",3,24,48,"Végre fel tudta emelni a fejét."],
-    ["box dark",3,59,55,"Nem ítéllek el, öcsém. Élj. Csak élj."],
-    ["bl",3,70,65,"Esküszöm… Esküszöm a vérre, amely közös bennünk. Szolgállak, királyom."]
+    ["box dark",3,22,44,"Nagy nehezen fölemelte a fejét."],
+    ["box dark",54,55,43,"Nem ítéllek el, öcsém. Élj. Csak élj."],
+    ["bl",41,69,55,"Esküszöm a vérre, amely közös bennünk. Szolgállak, királyom."]
   ],
   [ // 24
-    ["",3,22,38,"Elég legyen!"],
-    ["",3,56,90,"Testvérek vagyunk, Radaous. Egy anya hordott ki minket. Egy apa tanított járni ezeken a köveken."],
-    ["",3,87,55,"Testvérek. Hadd gondolkodjam."]
+    ["east loud",4,8,39,"Elég legyen!"],
+    ["tl",3,53,76,"Egy anya hordott ki minket, Radaous. Egy apa tanított járni ezeken a köveken. Testvérek vagyunk!"],
+    ["tr",3,87,51,"Testvérek. Hadd gondolkodjam."]
   ],
   [ // 25
-    ["",3,19,75,"Tizennyolc évesen egy aranypáncélos mosolyért hátat fordítottál Frostának."],
-    ["",3,52,83,"Huszonkét évig haza se jöttél. Apánk temetésére sem. Uther bábja vagy. Egy hadifogoly."],
-    ["",3,89,73,"Hadifogoly. Ám legyen. Akkor a hadifogoly kérdez tőled egyet."]
+    ["",3,23,67,"Tizennyolc évesen egy aranypáncélos mosolyért hátat fordítottál Frostának."],
+    ["tr",3,52,75,"Huszonkét évig haza se jöttél. Apánk temetésére sem. Uther bábja vagy. Egy hadifogoly."],
+    ["tr",3,89,61,"Hadifogoly. Ám legyen. Akkor a hadifogoly kérdez tőled valamit."]
   ],
   [ // 26
-    ["",3,24,64,"Hogyan merészeled apánk koronáját viselni?"],
-    ["box dark",3,55,57,"Rikard összerezzent a nevetéstől."],
-    ["box dark",55,73,42,"A keze is apánké volt."]
+    ["tl",3,23.5,44,"Hogy mered viselni apánk koronáját?"],
+    ["box dark",3,56,44,"Rikard összerezzent a nevetéstől."],
+    ["box dark",68,88,29,"A keze is apánké volt."]
   ],
   [ // 27
-    ["box dark",48,3,49,"Nálunk a csatába indulóknak kezet csókolnak az asszonyok. A csók hazahozza őket, mondták."],
-    ["box dark",3,35,56,"Három napja Dregonnak is kezet csókoltam."],
-    ["box dark",3,91,66,"Egy pillanatra megszorította az ujjaimat. Még meleg volt a keze."]
+    ["box dark",3,18.5,46,"Nálunk a csatába indulóknak kezet csókolnak az asszonyok. A csók hazahozza őket, mondták."],
+    ["box dark",55,54,42,"Három napja Dregonnak is kezet csókoltam."],
+    ["box dark",3,89,55,"Egy pillanatra megszorította az ujjaimat. Még meleg volt a keze."]
   ],
   [ // 28
-    ["box dark",3,21,65,"Ha az én csókom halált hoz, hát jusson neked is, bátyám."],
-    ["box dark",3,55,65,"Martin. Már az erdei úton jártok. A hó betemeti a nyomotokat."],
-    ["box dark",3,91,68,"Egy lélegzetvétellel tovább maradtam így. Hadd higgyék, hogy hódolok."]
+    ["box dark",3,22,55,"Ha az én csókom halált hoz, hát jusson neked is, bátyám."],
+    ["box dark",3,55,54,"Martin. Már az erdei úton járhattok. A hó betemeti a nyomotokat."],
+    ["box dark",65,84,32,"Még egy lélegzetvétel. Hadd higgyék, hogy hódolok."]
   ],
   [ // 29
-    ["box dark",3,22,47,"Aludd át az egész országot, Lucius."],
-    ["box dark",3,57,77,"Frostát egyesítjük, Uthert megöljük. Emlékszem az eskünkre, Dregon."],
-    ["box dark",3,89,60,"Danzoo. Liona. Értetek is ilyen mélyre hajolok."]
+    ["box dark",3,22,42,"Aludd át az egész országot, Lucius."],
+    ["box dark",3,54,37,"Emlékszem az eskünkre, Dregon."],
+    ["box dark",55,57,42,"Egyesítjük Frostát. Megöljük Uthert."],
+    ["box dark",3,89,51,"Danzoo. Liona. Értetek is ilyen mélyre hajolok."]
   ],
   [ // 30
-    ["box dark",3,21,54,"Mire fölegyenesedtem, nyugodt volt az arcom."],
-    ["box dark",3,55,59,"A szemében érdeklődés villant. Ettől féltem a legjobban."],
-    ["box dark",3,89,55,"Meg se hallottam, hogy mögém léptek."]
+    ["box dark",3,22,48,"Mire fölegyenesedtem, nyugodt volt az arcom."],
+    ["box dark",72,50,25,"Érdeklődés. Ettől féltem a legjobban."],
+    ["box dark",3,89,46,"Meg se hallottam, hogy mögém léptek."]
   ],
   [ // 31
-    ["",3,21,56,"Nocsak. Tényleg múlandó a szépség."],
-    ["box dark",3,55,40,"Nem pislogtam."],
-    ["",3,86,80,"Munkára! Mondjátok meg mindenkinek, hogy a sötét sereg mindenkiért eljön. Mindenkiért."]
+    ["tl",3,21,48,"Nocsak. Tényleg múlandó a szépség."],
+    ["box dark",3,56,30,"Nem pislogtam."],
+    ["tl",3,88,71,"Munkára! Vigyétek hírül, hogy a sötét sereg mindenkiért eljön. Mindenkiért!"]
   ],
   [ // 32
-    ["box dark",3,22,57,"Honnan került oda az az öreg?"],
-    ["box dark",3,55,59,"Mintha még a fáklyafény is elhajolt volna körülötte."],
-    ["",3,87,70,"Küldess Sirsiért. Mondd meg neki, hogy végre hazatérhetünk."]
+    ["box dark",3,22,46,"Honnan került oda az az öreg?"],
+    ["box dark",3,55,49,"Mintha még a fáklyafény is elhajolt volna körülötte."],
+    ["tr",3,87,61,"Küldess Sirsiért. Mondd meg neki, hogy végre hazatérhetünk."]
   ],
   [ // 33
-    ["box dark",3,21,68,"Hazatérhetünk? Hiszen itthon vagy, Radaous. Hová akarsz még hazamenni?"],
-    ["box dark",3,55,61,"A lépcsőfokokat számoltam. A számolás megtartott."],
-    ["fx white",3,89,29,"KATT"]
+    ["box dark",3,21,51,"Hazatérhetünk? Itthon vagy, Radaous. Hová akarsz még hazamenni?"],
+    ["box dark",3,55,45,"Számoltam a lépcsőfokokat. Így könnyebb volt."],
+    ["fx white",3,89,28,"KATT",-5]
   ],
   [ // 34
-    ["box dark",3,22,54,"A dajkát elvitték. Most már sírhattam."],
-    ["box dark",3,54,64,"Dregon. Rikard homloka a kövön. Dansen keze. Egyszerre szakadt rám minden."],
-    ["box dark",3,89,60,"Aztán a katonákra néztem. A gyerekeim élnek."]
+    ["box dark",3,22,44,"A dajkát elvitték. Most már sírhattam."],
+    ["box dark",3,55,49,"Dregon. Rikard homloka a kövön. Dansen keze."],
+    ["box dark",47,89,50,"Aztán megláttam Martin katonáit. A fiaim úton vannak."]
   ],
   [ // 35
-    ["box dark",3,24,68,"Amíg a gyerekeim élnek, én sem halhatok meg."],
-    ["box dark",3,56,74,"Nem nyugszom, amíg Fagyalja ég. Amíg az ikrek foglyok Limpiában. Amíg Radaous él."],
-    ["box dark",3,71,50,"Hadd higgye, hogy ma este egy hadifoglyot zárt ide."],
-    ["box dark",47,90,50,"A tél az én oldalamon áll."]
+    ["box dark",3,22,53,"Amíg a gyerekeim élnek, én sem halhatok meg."],
+    ["box dark",3,54,48,"Nem nyugszom, amíg Fagyalja ég. Amíg az ikrek foglyok Limpiában. Amíg Radaous él."],
+    ["box dark",3,70,48,"Hadd higgye, hogy ma este egy hadifoglyot zárt ide."],
+    ["box dark",54,91,43,"A tél az én oldalamon áll."]
   ]
 ];
-
