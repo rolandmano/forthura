@@ -287,7 +287,20 @@ function render(n,animate=false){
   spread.hidden=!wide.matches;
   label(spread,two()?'page':'book',two()?'Egyoldalas nézet':'Kétoldalas nézet');
   label(zoom,big?'zoomOut':'zoomIn',big?'Teljes oldal':'Nagyítás');
-  if(b<lastPage){const img=new Image();img.src=`${imagePath(b+1)}`}
+  if(b<lastPage){
+    const img=new Image();
+    img.src=imagePath(b+1);
+  }else if(lastPage>0){
+    const finalImage=papers.lastElementChild.querySelector('img');
+    const completedIssue=issue.id;
+    const notify=()=>{
+      if(finalImage.isConnected&&!reader.hidden&&issue?.id===completedIssue){
+        document.dispatchEvent(new CustomEvent('forthura:issue-completed',{detail:completedIssue}));
+      }
+    };
+    if(finalImage.complete&&finalImage.naturalWidth)notify();
+    else finalImage.addEventListener('load',notify,{once:true});
+  }
 }
 function open(n){
   if(reader.hidden){

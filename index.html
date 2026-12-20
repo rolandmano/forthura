@@ -8,6 +8,10 @@
   <link rel="icon" href="crest.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=41">
   <link rel="stylesheet" href="comic.css?v=49">
+  <link rel="stylesheet" href="community.css?v=2">
+  <meta name="forthura-api" content="/api">
+  <meta name="forthura-supabase-url" content="https://bqunoevdqtgvubkhkgrm.supabase.co">
+  <meta name="forthura-supabase-key" content="sb_publishable_FhuDI1h-bn6sEv2oocqFrA_9qa6EVry">
   <link rel="stylesheet" href="atlas.css?v=7">
   <link rel="stylesheet" href="atlas-motion.css?v=1">
   <link rel="stylesheet" href="capitals.css">
@@ -59,7 +63,8 @@
   <script defer src="comic/thoros6/dialogue.js?v=1"></script>
   <script defer src="comic/prixy7/dialogue.js?v=3"></script>
   <script defer src="comic/danzoo6/dialogue.js?v=4"></script>
-  <script defer src="comic.js?v=75"></script>
+  <script defer src="comic.js?v=76"></script>
+  <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
   <script defer src="capitals.js?v=2"></script>
@@ -76,6 +81,7 @@
       <a href="#terkep"><i data-icon="map"></i>Térkép</a>
     </nav>
     <div class="tools">
+      <span id="online-count" title="Az elmúlt 90 másodpercben aktív böngészők">Online: –</span>
       <button class="sound round"></button>
       <button class="full round"></button>
     </div>
@@ -94,6 +100,10 @@
             <button class="gold" id="read"><i data-icon="book"></i>Olvasás</button>
             <button class="outline" id="issue"><i data-icon="page"></i>Borító</button>
             <button class="outline" id="browse"><i data-icon="grid"></i>Oldalak</button>
+          </div>
+          <div class="issue-community">
+            <button type="button" class="issue-comments" data-open-comments><i data-icon="lettering"></i>Hozzászólások</button>
+            <span id="issue-readers" title="Az utolsó oldalig eljutó böngészők száma, képregényrészenként">Elolvasták: –</span>
           </div>
         </div>
       </div>
@@ -243,11 +253,35 @@
       <div id="page-steps"></div>
       <span id="folio" aria-live="polite"></span>
       <button class="round" id="comic-next" aria-label="Következő oldal" title="Következő oldal"><i data-icon="right"></i></button>
+      <button type="button" class="round" id="reader-comments" data-open-comments aria-label="Hozzászólások" title="Hozzászólások"><i data-icon="lettering"></i></button>
     </div>
   </section>
   <dialog id="modal" aria-labelledby="modalName">
     <button id="close" class="round" aria-label="Bezárás"><i data-icon="close"></i></button>
     <div id="detail"></div>
+  </dialog>
+  <dialog id="comments-dialog" aria-labelledby="comments-title" aria-describedby="comments-issue">
+    <div class="comments-heading">
+      <div>
+        <h2 id="comments-title">Hozzászólások</h2>
+        <p id="comments-issue"></p>
+      </div>
+      <button type="button" class="round" id="comments-close" aria-label="Bezárás" autofocus><i data-icon="close"></i></button>
+    </div>
+    <form id="comments-form">
+      <label for="comment-name">Név</label>
+      <input id="comment-name" type="text" autocomplete="nickname" required maxlength="40">
+      <label for="comment-message">Üzenet</label>
+      <textarea id="comment-message" required maxlength="1500" rows="3"></textarea>
+      <div class="comment-actions">
+        <button type="submit" class="gold" id="comment-send">Küldés</button>
+        <span>A név és az üzenet nyilvánosan megjelenik.</span>
+      </div>
+      <p id="comment-feedback" role="status" hidden></p>
+    </form>
+    <p id="comments-status" role="status"></p>
+    <ol id="comment-list" aria-label="Olvasói hozzászólások"></ol>
+    <button type="button" id="comments-more" hidden>Régebbi hozzászólások</button>
   </dialog>
   <canvas id="sparks" aria-hidden="true"></canvas>
 </body>

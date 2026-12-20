@@ -1,0 +1,46 @@
+#online-count{
+  display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;color:#c8ccda;
+  font-size:clamp(11px,1vw,14px);font-weight:750;font-variant-numeric:tabular-nums
+}
+#online-count::before{content:'';width:.55em;height:.55em;border-radius:50%;background:#a0a5b5}
+#online-count[data-online]::before{background:#77e6aa;box-shadow:0 0 8px #77e6aa70}
+.issue-community{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;margin-top:12px}
+.issue-comments{min-height:44px;color:#ffde88;font-size:15px;font-weight:800;text-shadow:0 2px 6px #000}
+.issue-comments:hover{color:white;text-decoration:underline;text-underline-offset:.25em}
+#issue-readers{color:#f3e8d0;font-size:13px;font-weight:750;font-variant-numeric:tabular-nums;text-shadow:0 2px 6px #000}
+#reader-comments{flex:none;color:#ffde88}
+#comments-dialog{
+  width:min(92vw,640px);padding:clamp(16px,4vw,30px);overscroll-behavior:contain;
+  color:#fff9ed;background:#17192e;border-color:#494c65;box-shadow:5px 5px var(--gold);color-scheme:dark
+}
+.comments-heading{display:flex;justify-content:space-between;align-items:start;gap:12px;margin-bottom:20px}
+.comments-heading .round{flex:none}
+#comments-issue{margin-top:4px;color:#ffde88;font-weight:750}
+#comments-form{display:grid;gap:6px;margin-bottom:20px}
+#comments-form label{font-size:14px;font-weight:800}
+#comments-form :is(input,textarea){
+  width:100%;margin-bottom:6px;border:1px solid #676b86;border-radius:4px;padding:8px 10px;
+  color:inherit;background:#101120;font:inherit
+}
+#comments-form textarea{resize:vertical;min-height:5em}
+#comments-form :is(input,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.comment-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding-left:4px}
+.comment-actions button{font-size:20px}
+.comment-actions span,#comments-status,#comment-feedback{font-size:13px;color:#cdcfe0}
+#comment-feedback{margin-top:6px;color:#ffde88}
+#comment-list{list-style:none;padding:0;margin:0}
+#comment-list li{padding:12px 0;border-top:1px solid #42465f;overflow-wrap:anywhere}
+.comment-byline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px}
+.comment-byline time{font-size:12px;color:#cdcfe0}
+#comment-list p{white-space:pre-wrap}
+#comments-more{min-height:42px;color:#ffde88;font-weight:800;font-size:14px;text-decoration:underline;text-underline-offset:.25em}
+@media(min-width:741px) and (max-width:880px){
+  header nav a{padding-inline:.6em}
+}
+@media(max-width:740px){
+  .comic-strip #page-steps{max-width:calc(100vw - 210px)}
+}
+@media(max-width:360px){
+  header .tools{gap:4px}
+  header .round{width:32px}
+}
