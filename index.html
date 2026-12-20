@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="atlas.css?v=7">
   <link rel="stylesheet" href="atlas-motion.css?v=1">
   <link rel="stylesheet" href="capitals.css">
+  <link rel="stylesheet" href="worlds.css">
   <link rel="preload" href="shelf-landscape.svg" as="image">
   <script defer src="story.js?v=65"></script>
   <script defer src="family-trees.js?v=2"></script>
@@ -186,6 +187,7 @@
           <button class="round" id="shelf-next" aria-controls="issues" aria-label="Következő képregény"><i data-icon="right"></i></button>
           <span class="shelf-status" aria-live="polite" aria-atomic="true"></span>
         </div>
+        <footer class="worlds-footer"><button type="button" class="worlds-open" aria-haspopup="dialog" aria-controls="worlds">Többi oldal</button></footer>
       </div>
     </section>
     <section class="library" id="cast" hidden>
@@ -212,7 +214,7 @@
       <div class="eyebrow">Forthura történelme</div>
       <h1>Krónika</h1>
       <div id="timeline"></div>
-      <footer>Madarász Roland <em>Forthura – Az Ezüst Tőr</em> című regénye és történelmi feljegyzései alapján. Rövidített képregényes feldolgozás.</footer>
+      <footer>Madarász Roland <em>Forthura – Az Ezüst Tőr</em> című regénye és történelmi feljegyzései alapján. Rövidített képregényes feldolgozás. <span class="worlds-extra"><button type="button" class="worlds-open" aria-haspopup="dialog" aria-controls="worlds">Többi oldal</button></span></footer>
     </section>
     <section id="atlas" hidden aria-label="Forthura interaktív térképe">
       <div class="atlas-head">
@@ -322,6 +324,28 @@
     <ol id="comment-list" aria-label="Olvasói hozzászólások"></ol>
     <button type="button" id="comments-more" hidden>Régebbi hozzászólások</button>
   </dialog>
+  <dialog class="worlds-popup" id="worlds" aria-label="Többi oldal">
+    <div class="worlds-art">
+      <img src="roland-kitty-danzoo.webp" width="1536" height="1024" loading="lazy" alt="Roland, Kitty és Danzoo">
+      <div class="worlds-links">
+        <a href="https://simsvilla.hu/" target="_blank" rel="noopener noreferrer" aria-label="Sims Villa – Roland (új lapon)"></a>
+        <a href="https://www.battleofmageworld.hu/" target="_blank" rel="noopener noreferrer" aria-label="Battle of Mage World – Kitty (új lapon)"></a>
+        <a href="https://forthura.hu/" target="_blank" rel="noopener noreferrer" aria-label="Forthura – Danzoo (új lapon)"></a>
+      </div>
+      <button class="worlds-close" type="button" aria-label="Bezárás" autofocus>×</button>
+    </div>
+  </dialog>
+  <script>
+    {
+      const popup = document.getElementById('worlds');
+      document.querySelectorAll('.worlds-open').forEach(button => {
+        button.onclick = () => popup.showModal();
+      });
+      popup.querySelector('.worlds-close').onclick = () => popup.close();
+      popup.onclick = event => { if (event.target === popup) popup.close(); };
+      popup.onkeydown = event => event.stopPropagation();
+    }
+  </script>
   <canvas id="sparks" aria-hidden="true"></canvas>
 </body>
 </html>

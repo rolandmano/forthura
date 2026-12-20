@@ -1,0 +1,87 @@
+.shelf:has(.worlds-footer) { padding-bottom: max(4svh, 42px); }
+.worlds-footer {
+  position: absolute;
+  bottom: max(5px, env(safe-area-inset-bottom));
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: .04em;
+}
+.worlds-extra {
+  display: inline-block;
+  padding-inline: 12px;
+  border-radius: 16px;
+  background: #10111f;
+  font-size: 13px;
+}
+
+.worlds-open {
+  font: inherit;
+  font-weight: 750;
+  color: #ffd462;
+  cursor: pointer;
+  padding: 5px 0;
+  border: 0;
+  white-space: nowrap;
+  background: transparent;
+}
+@supports (background-clip: text) {
+  .worlds-open {
+    background: linear-gradient(110deg, #ffc349 34%, #fff8cc 49%, #ffd768 57%, #ffc349 66%) 100% 50% / 300% 100%;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .worlds-open { animation: worlds-shine 4s ease-in-out infinite; }
+  @keyframes worlds-shine { 0% { background-position: 100% 50%; } 65%, 100% { background-position: 0% 50%; } }
+}
+.worlds-open:is(:hover, :focus-visible) { filter: drop-shadow(0 0 5px #ffbd4977); }
+dialog.worlds-popup {
+  width: min(1050px, 94vw, 135dvh);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #ffd98599;
+  background: #080e22;
+  box-shadow: 0 24px 80px #000b;
+}
+.worlds-popup::backdrop { background: #030617d9; }
+.worlds-popup .worlds-close {
+  position: absolute;
+  inset: 8px 8px auto auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  color: white;
+  border-radius: 50%;
+  border: 1px solid #fff9;
+  background: #090c22d9;
+  font: 26px/1 Arial, sans-serif;
+  padding: 0;
+  cursor: pointer;
+}
+.worlds-popup .worlds-close:hover { background: #141831; color: #ffdb77; }
+
+.worlds-art { position: relative; isolation: isolate; }
+.worlds-art img { display: block; width: 100%; height: auto; }
+/* Match the three printed addresses on the 1536 × 1024 illustration. */
+.worlds-links {
+  position: absolute;
+  inset: auto 2% 1.5%;
+  height: 11%;
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: 29fr 42fr 29fr;
+}
+.worlds-links a { --glow: #a4ff47; border-radius: 8px; }
+.worlds-links a:nth-child(2) { --glow: #45caff; }
+.worlds-links a:last-child { --glow: #ffce52; }
+.worlds-links a:is(:hover, :focus-visible) {
+  background: linear-gradient(transparent, color-mix(in srgb, var(--glow) 18%, transparent));
+  box-shadow: inset 0 -2px var(--glow);
+}
+.worlds-art .worlds-links a:focus-visible { outline: 2px solid white; outline-offset: -3px; }
