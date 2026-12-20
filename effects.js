@@ -60,6 +60,12 @@ function draw(now){
     ctx.globalAlpha=p.life;glint(p.x,p.y,p.r*p.life);
   }
   trail=trail.filter(p=>p.life>0);ctx.restore();
+  if(trail.length&&document.body.classList.contains('cinema')){
+    for(const letter of document.querySelectorAll('#papers .letter')){
+      const {x,y,width,height}=letter.getBoundingClientRect();
+      ctx.clearRect(x,y,width,height);
+    }
+  }
 }
 function tick(t){
   if(t-lastFx>15)draw(t);

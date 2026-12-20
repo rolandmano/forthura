@@ -85,16 +85,18 @@ const issues=[
     lead:'Az első este közelebb húztam a széket az ágyamhoz, hogy Juliannának legyen hová ülnie. Három napja üres. Ma végre kopogtak.'},
   {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=5', fullCover:true, text:danzoo5Lettering, alt:danzoo5Alt,
     lead:'Gunther ott állt a szakadék túloldalán. Amikor leestem, visszatett a párkányra. Apám csak annyit mondott, hogy szelídítsem meg a farkast. Aztán hátat fordított és kisétált a kapun.'},
-  {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=1', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
+  {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=2', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
     lead:'Az Anya már kérés nélkül is kikészíti nekem a három gyertyát. Ma reggel azt kérdezte, miért nem hozom magammal a lányaimat. Délután Heralda is kérdezett valamit. Mikor mehetünk haza?'},
-  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=1', fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
+  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=2', fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
     lead:'Gyerekkoromban mindig kivártam, amíg az utolsó Harparia is eltűnik a felhőben. Most itt áll előttem az egyik, és csak arra tudok gondolni, hogy ha még egyet lépek, elfogy a lábam alól a kő.'},
-  {id:'prixy7', title:'A saját szememmel', dir:'comic/prixy7', revision:'?v=1', fullCover:true, text:prixy7Lettering, alt:prixy7Alt,
+  {id:'prixy7', title:'A saját szememmel', dir:'comic/prixy7', revision:'?v=2', fullCover:true, text:prixy7Lettering, alt:prixy7Alt,
     lead:'A lámpás fénye ezúttal megállt a rács előtt. Peris leült mellé a kőre. Azt hittem, azt fogja kérdezni, hogyan halt meg a húga. Azt kérdezte, miért járt le hozzám.'},
-  {id:'danzoo6', title:'Csak te', dir:'comic/danzoo6', inserts:[{at:8, files:['glimpse','recognize']},{at:12, files:['search']}], revision:'?v=4', fullCover:true, text:danzoo6Lettering, alt:danzoo6Alt,
+  {id:'danzoo6', title:'Csak te', dir:'comic/danzoo6', inserts:[{at:8, files:['glimpse','recognize']},{at:12, files:['search']}], revision:'?v=5', fullCover:true, text:danzoo6Lettering, alt:danzoo6Alt,
     lead:'Azt hittem, előbb hallom meg Liona lépteit, mint az őrök. Most már csak egy hely van, ahol még nem kerestem. Oda gyerekkorunk óta tilos fölmennünk.'},
-  {id:'lilly6', title:'A zárt ajtó', dir:'comic/lilly6', revision:'?v=3', fullCover:true, text:lilly6Lettering, alt:lilly6Alt,
-    lead:'Olivia utoljára akkor szorított így, amikor még félt a vihartól. Ma éjjel egyetlen felhőt sem láttam az ablakom előtt. A lányom mégis úgy reszketett, hogy alig értettem, mit mond.'}
+  {id:'lilly6', title:'A zárt ajtó', dir:'comic/lilly6', revision:'?v=4', fullCover:true, text:lilly6Lettering, alt:lilly6Alt,
+    lead:'Olivia utoljára akkor szorított így, amikor még félt a vihartól. Ma éjjel egyetlen felhőt sem láttam az ablakom előtt. A lányom mégis úgy reszketett, hogy alig értettem, mit mond.'},
+  {id:'thoros7', title:'Téged vártalak', dir:'comic/thoros7', revision:'?v=4', fullCover:true, text:thoros7Lettering, alt:thoros7Alt,
+    lead:'Joben csak egy pillanatra nézett a szemembe. Aztán szó nélkül megmérte a vállamat. Mire elkészült a ruhám, Lilly úrnő már kétszer megkérdezte, ki az a sárga szemű katona.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -231,7 +233,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['lorena','danzoo6','lilly6'].includes(issue.id);
+  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

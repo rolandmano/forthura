@@ -309,8 +309,49 @@ const cast = [
   [42,"teaboy","A teát hozó fiú","Reggeli Égtoronyban","A rács elé teszi a tálcát, aztán hátrébb húzódik. Megvárja, amíg Prixy magától nyúl a csészéért."],
   [43,"serila","Serila","A Boszorkányerdő lakója","Futóbab kúszik a kunyhója ereszéig. Amikor az ajtó kinyílik, Serila még egy csészét tesz az asztalra. A herceget már a nevén szólítja."],
   [43,"palacevoice","A hang az ajtó mögül","Éjszakai levéldiktálás","A király hajnalig vár választ. Mielőtt a levél útnak indul, a diktáló még egyszer hallani akarja az utolsó mondatot."],
-  [44,"nightwatch","Éjjeli őr","A Fellegvár főterének őre","A lámpását az arcokhoz emeli. Lillynek feltűnik, hogy az őr egyszer sem néz le a kövekre, ahol Olivia a herceget látta."]
+  [44,"nightwatch","Éjjeli őr","A Fellegvár főterének őre","A lámpását az arcokhoz emeli. Lillynek feltűnik, hogy az őr egyszer sem néz le a kövekre, ahol Olivia a herceget látta."],
+  [45,"salonhost","A mádám","Egy előkelő ház úrnője","Az úr már elővette a pénzes erszényét. A mádám még mindig arra vár, hogy a vendége szólaljon meg előbb. Thoros jól ismeri ezt a csöndet."],
+  [45,"salonvisitor","A válogatós vendég","Thoros emléke a szalonból","Vastag erszénnyel érkezik a szalonba. Mire véget ér az este, még ő érzi úgy, hogy hálával tartozik a ház asszonyának."],
+  [45,"kitchenmaids","A konyhalányok","A palota konyhájában","Lilly szerint ennyi is elég a híreszteléshez. Az egyik lány leteszi az ezüsttálakat, és odahajol a társához a mosogató fölött."],
+  [45,"valleytrader","A kereskedő","A völgyi piacon","Amit este még csak a palotában suttogtak, azt reggel már a szekere mellől adja tovább. Egy vevője egészen közel hajol hozzá."],
+  [45,"marketnews","A piaci hallgató","A hír útja a Völgyben","Meghallgatja, mit mesél a kereskedő a sárga szemű katonáról. A következő ember, akinek továbbadhatja, egy hűbéres jelvényét viseli."],
+  [45,"liegecourier","A hűbéres futára","A Völgyből hazafelé","Lilly történetében vele kel útra a szóbeszéd. Mire a királyok egymást kérdezgetik, a palotában látott fiúból akár királyfi is lehet."]
 ];
+const thoros7Profiles={
+  "thoros": {
+    "role": "A sárga szemű katona",
+    "bio": "Reggel még azt hitte, bármikor lesétálhat a Völgybe. Estére már arra is van terve, hogyan juthatna el észrevétlenül egy hajóig. Csak azt nem tudja, kivel indulna útnak."
+  },
+  "woundedleaf": {
+    "name": "Rayos",
+    "role": "Ashay sebesült gárdistája",
+    "bio": "A szabónak még megmutatja, hol húzódik a kötése. A vacsorán már a sebéről is megfeledkezik, amikor Lilly Thoros családjáról kezd kérdezősködni."
+  },
+  "joben": {
+    "role": "Lilly ruhatervezője",
+    "bio": "A kék selyemövnek egy tenyérnyivel följebb keres helyet, hogy Rayos le tudjon ülni. A zöld ruhát egy pillanattal tovább tartja fölemelve, amíg Thoros elengedi a régi ingét."
+  },
+  "pirter": {
+    "role": "A Háború új Mestere",
+    "bio": "Uthernek két ashayi katonáról számolt be. A király mindkettőjüknek helyet talált a Kolosszusban. Pirter még megvárja, hogy elcsöndesedjen a folyosó, mielőtt Lillyről beszél."
+  },
+  "lilly": {
+    "role": "A vacsora háziasszonya",
+    "bio": "A mesterek tányérjait már leszedték, mire megérkezik a két katona. Lilly mindkettőjüket hellyel kínálja, de csak egyikük szemét figyeli a serlege fölött."
+  },
+  "rod": {
+    "role": "A Háború leváltott Mestere",
+    "bio": "Ashayban egy esős estén ő mondta meg Thorosnak, merre indult Holden. Amikor Thoros meghallja, hogy Rodot elvitték, önkéntelenül a torkához nyúl."
+  },
+  "holden": {
+    "role": "Thoros emléke a Völgyből",
+    "bio": "Egy gyertya égett mellettük, amikor a kék szemű férfi Thorosra nézett. A hosszú úton Thorosnak bőven jutott ideje elképzelni, mi következhetne ezután."
+  },
+  "trunkvalets": {
+    "role": "Lilly ajtajában",
+    "bio": "Mire a két vendég befordul a folyosón, az egyikük már a kilincsen tartja a kezét. A vacsora végén ugyanilyen pontosan tudják, mikor kell ajtót nyitni."
+  }
+};
 const lilly6Profiles={
   "lilly": {
     "role": "Olivia anyja",
@@ -942,5 +983,6 @@ const events = [
   ['2210 · A harmadik nyár','Ugyanaz az ég','Ashay három túlélője Nuvillában húzza meg magát éjszakára. Pirter a királynak vinné a hírt. Thoros Télkikötő felé indulna, de a Völgy kapujánál Rayos utána szól.',41],
   ['2210 · A harmadik nyár','A saját szememmel','Égtorony mélyén Prixy már a napok számát is elvesztette. Egy éjjel Flora bátyja ül le a cellája elé. Miközben Prixy a hercegnő utolsó látogatásáról mesél, a felvigyázó is hallja minden szavát.',42],
   ['2210 · A harmadik nyár','Csak te','Az őrség lámpásai még mindig a palotaudvaron járnak. Danzoo a tetőn keresné Lionát, ahol annyi reggelt töltöttek együtt. A lépcsőhöz már Olivia is követi.',43],
-  ['2210 · A harmadik nyár','A zárt ajtó','Olivia az éjszaka közepén fölveri az anyját. Azt mondja, látta Danzoót lezuhanni a toronyból. Lilly megkéri, hogy mutassa meg, hová esett a herceg.',44]
+  ['2210 · A harmadik nyár','A zárt ajtó','Olivia az éjszaka közepén fölveri az anyját. Azt mondja, látta Danzoót lezuhanni a toronyból. Lilly megkéri, hogy mutassa meg, hová esett a herceg.',44],
+  ['2210 · A harmadik nyár','Téged vártalak','Lilly új ruhát küld Thorosnak és Rayosnak. A vacsorán két helyet teríttet nekik, de mire a sültért nyúlnának, már arról beszélnek, melyik király vére folyhat Thoros ereiben.',45]
 ];

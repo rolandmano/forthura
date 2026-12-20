@@ -316,3 +316,16 @@
 [data-issue=lilly6] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
 [data-issue=lilly6] .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
 [data-issue=lilly6] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+
+[data-issue=thoros7] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=thoros7] #key-art{object-position:72% 50%}
+[data-issue=thoros7] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=thoros7] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=thoros7] .letter.long:is(.tr,.tl)::after{bottom:max(84%,calc(100% - 1.4cqw))}
+[data-issue=thoros7] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=thoros7] .letter.box.dark{background:#101d39fa;color:#fff9e8;border-color:#ffc978}
+[data-issue=thoros7] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+@media(max-width:760px){
+ [data-issue=thoros7] #key-art{object-position:72% 50%}
+ [data-issue=thoros7] #title-art{max-width:85%}
+}
