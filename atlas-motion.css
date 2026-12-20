@@ -1,0 +1,18 @@
+
+@keyframes mv-current{to{stroke-dashoffset:-80}}
+@keyframes mv-flare{to{opacity:.15}}
+@keyframes mv-rock{to{transform:translateY(-4px) rotate(4deg)}}
+@keyframes mv-wind{to{transform:skewX(-7deg)}}
+@keyframes mv-turn{to{transform:rotate(360deg)}}
+@keyframes mv-fly{0%{opacity:0;transform:translate(-120px,24px)}15%,82%{opacity:1}100%{opacity:0;transform:translate(180px,-34px)}}
+@keyframes mv-smoke{0%{opacity:0;transform:scale(.3)}24%{opacity:.55}100%{opacity:0;transform:translate(42px,-87px) scale(2.4)}}
+#map-wind .spin{animation:mv-turn 13s linear infinite}
+#map-wind .flock{animation:mv-fly 36s linear infinite}
+#map-wind .flow{animation:mv-current 8s linear infinite}
+#map-wind .glow{animation:mv-flare 1.65s ease-in-out infinite alternate}
+#map-wind .bob,#map-wind .sway{transform-box:fill-box;transform-origin:50% 100%;animation:mv-rock 2.7s ease-in-out infinite alternate}
+#map-wind .sway{animation-name:mv-wind}
+#map-wind .smoke{animation:mv-smoke 5s ease-out infinite}
+
+#map-wind{position:absolute;top:0;left:0;pointer-events:none;overflow:hidden}
+#map-wind.paused *{animation-play-state:paused!important}

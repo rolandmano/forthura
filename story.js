@@ -289,8 +289,236 @@ const cast = [
   [38,"councilguards","A tanácsterem őrei","Az Aranygárda két katonája","Egyikük a kilincsért nyúl. Rodnak épp annyi ideje marad, hogy levegye a kezét a kötésről."],
   [39, "pitwolf", "A fehér farkas", "Seneca egykori hátasa", "Aqrabába Senecát vitte, később Utherrel indult csatába. Ha elfordítja a fejét, a nyakán szétnyílik a szőr egy régi heg fölött."],
   [39, "lampkeeper", "A lámpás idomár", "A verem első idomárja", "Mielőtt félrehúzza a kaput, még szól a királynak, hogy a farkas az ételhez sem nyúlt. A kezén látszik, mennyire fél. A hangján alig."],
-  [39, "ropekeeper", "A köteles idomár", "A verem második idomárja", "A kapunál csak a társára néz. Amikor a lámpás fénye megindul a ketrec belseje felé, utánamegy a kötéllel."]
+  [39, "ropekeeper", "A köteles idomár", "A verem második idomárja", "A kapunál csak a társára néz. Amikor a lámpás fénye megindul a ketrec belseje felé, utánamegy a kötéllel."],
+  [40,"linenmaid","A szolgálólány","A hercegi lakosztály szolgálója","Néha ő veszi át a hercegnek szánt leveleket. Miközben Lilly kérését hallgatja, az ujjai begyűrik a frissen vasalt vásznat."],
+  [40,"curtainpage","Az udvari inas","A király ajtaja előtt","Tudja, kit várakoztattak előző este. A függöny mögött Lillynek is elárulja a nevét."],
+  [40,"classmates","Heralda iskolatársai","Két lány a Völgyből","Egyikük átkarolja Heraldát, a másik már tolja is elé a füzetét. Hazafelé kettesben indulnak el."],
+  [40,"trunkvalets","A lakájok","A palota szolgálatában","Már a ládák szíjait húzzák meg, amikor egyikük könyvet talál az ágy mellett. Heralda érte nyúl."],
+  [40,"valleydriver","A kocsis","Útban a Völgy felé","Foltos ponyvájú kocsival áll a hátsó lépcsőhöz. A kapuőrnek a király pecsétjét mutatja, az induláshoz Lilly szavát várja."],
+  [40,"harbormaster","A kikötőmester","Flint vendéglátója","Ő maga ajánlotta fel, hogy a hajó maradjon a kikötőben. Még bort is küldött a kapitánynak."],
+  [40,"valleyenvoys","A Völgy küldöttei","Lilly elképzelt követsége","Lilly már látja is őket a trón előtt. Egyikük pecsétes ígéretet nyújt át, a többiek a király válaszára várnak."],
+  [40,"valleycourier","A futár","Levelek a palotából","Hajnalban Erednek visz levelet. Mire Lilly leér a templom lépcsőjén, már a következő üzenet is útjára indulhatna."],
+  [41,"nuvillagate","Nuvilla kapuőre","Az alsó kapu őre","Éjjel is felismeri Pirtert. Amikor meghallja, mi történt Ashayban, lejjebb engedi a lámpást, hogy a sebesült lássa a küszöböt."],
+  [41,"valleygate","A völgyi kapuőr","A Büszkeségek Völgyének őre","A szekerek már a kapu előtt sorakoznak. Egy pillantás Rayos vértjére, és az őr int a társainak, hogy engedjék át a lovakat."],
+  [41,"harpariahandler","A felszállóhely katonája","A Harpariák kísérője","Rayos kérésére közelebb vezet egy madarat. Addig tartja a kengyelt, amíg Thoros biztosan ül a nyeregben."],
+  [41,"courtgardener","A kertész","Az első udvar gondozója","A sekély víz a palota kertje felé fut. A kertész félrehúzza a locsolóedényét a három poros utazó elől."],
+  [41,"valleyexile","A nefilin asszony","Thoros emléke a Völgyből","Amikor az aranyvértesek kirángatják az utcára, még ég odabent a lámpája. Mire Thoros újra kinéz, csak egy cipőt lát a köveken."],
+  [41,"secretguest","A távozó nemes","A Sárospatak utca vendége","A köpenye még a széktámlán lóg, de ő már az ajtónál áll. Mielőtt kilépne, megnézi, üres-e a folyosó."],
+  [41,"waterpage","A csarnok szolgálója","A palota szolgálatában","Gidion felesége int neki. Mire a vendégek újra útnak indulnak, Rayos már ivott egy pohár vizet."],
+  [41,"sunnychildren","Az udvaron játszó gyerekek","Thoros álma a békéről","Egyikük mezítláb szalad, a másik egy kendőt húz maga után. Az utca végén tárva-nyitva áll a kapu."],
+  [42,"teaboy","A teát hozó fiú","Reggeli Égtoronyban","A rács elé teszi a tálcát, aztán hátrébb húzódik. Megvárja, amíg Prixy magától nyúl a csészéért."],
+  [43,"serila","Serila","A Boszorkányerdő lakója","Futóbab kúszik a kunyhója ereszéig. Amikor az ajtó kinyílik, Serila még egy csészét tesz az asztalra. A herceget már a nevén szólítja."],
+  [43,"palacevoice","A hang az ajtó mögül","Éjszakai levéldiktálás","A király hajnalig vár választ. Mielőtt a levél útnak indul, a diktáló még egyszer hallani akarja az utolsó mondatot."]
 ];
+const danzoo6Profiles={
+  "danzoo": {
+    "role": "Liona ikeröccse",
+    "bio": "Egész nap a nővére lépteit várta. Most az udvaron járó lámpásokat számolja. Aztán észrevesz valamit a tükörben."
+  },
+  "liona": {
+    "role": "Az eltűnt hercegnő",
+    "bio": "Egyszer kendőt varrt az öccsének. Amikor átadta, az egyik sarkát az ujjával takarta el. Danzoo azóta is a zsebében hordja."
+  },
+  "olivia": {
+    "role": "Lilly középső lánya",
+    "bio": "Jobennél a tükör előtt gyakorolta, hogyan tartsa a vállát, hogy a farkas jól látszódjék. Most kettesben van Danzoóval, de a fiú egyre csak a tetőt fürkészi."
+  },
+  "pitwolf": {
+    "name": "A fehér óriásfarkas",
+    "role": "A farkas a veremből",
+    "bio": "A főtér kövén várakozik. Amikor fölemeli a fejét, a nyakán szétnyílik a szőr a régi heg fölött."
+  },
+  "woundedleaf": {
+    "name": "Rayos",
+    "role": "A sebesült gárdista",
+    "bio": "A palotában végre leülhet, de a bekötözött oldalát még mindig kíméli. Ashayból eljutottak a Fellegvárba. A királyra egyelőre hiába várnak."
+  },
+  "thoros": {
+    "role": "A kadét az ajtó mögött",
+    "bio": "Amikor arrébb teszi a gyertyát, egy pillanatra sárgán villan a szeme. Mire az ajtó felé fordul, már üres a folyosó."
+  },
+  "ponzo": {
+    "name": "Ponzó",
+    "role": "Az udvarmester",
+    "bio": "Danzoo újra maga előtt látja, milyen közel hajolt az udvarmester Lionához. Akkor azt hitte, megint csak híreket hozott."
+  },
+  "leva": {
+    "role": "A tornyok őrei",
+    "bio": "Messziről csak a jégkék szemük árulja el őket. Danzoo figyeli, mikor fordulnak a tető felé."
+  },
+  "thomas": {
+    "role": "Danzoo bátyja",
+    "bio": "Danzoo a hajába kapaszkodott, amikor Thomas a nyakába kapta. Még hallja, ahogy együtt nevetnek az udvaron."
+  },
+  "ginerva": {
+    "role": "Az ikrek édesanyja",
+    "bio": "Meredy ötszirmú jelét varrja a bélésbe. A kis Danzoo olyan közelről figyeli a tűt, hogy az anyja az orrával tolja félre a haját."
+  },
+  "martin": {
+    "role": "Danzoo kisöccse",
+    "bio": "Futva is alig bírja tartani a lépést a bátyjával. Danzoo emlékében még egy ujjnyi a távolság a kezük között."
+  },
+  "guard": {
+    "role": "A keresőcsapat",
+    "bio": "Lámpásaikat Danzoo az ablakából követi. Az egyik fény megáll a boltív alatt, aztán továbbindul."
+  }
+};
+const prixy7Profiles={
+  "prixy": {
+    "role": "Égtorony foglya",
+    "bio": "A köveket még számolja, de a napokat már nem tudja követni. Egyetlen kihallgatást szeretne a Saskirálytól. Attól fél, hogy a felvigyázó már az első mondatát is hallaná."
+  },
+  "peris": {
+    "role": "Flora bátyja",
+    "bio": "Egy lámpást hoz magával, és leül a rács elé. Tudni akarja, miért járt le a húga a tömlöcbe."
+  },
+  "flora": {
+    "role": "A Saskirály lánya",
+    "bio": "Egy szelet kenyérért egy történet járt. Flora döntötte el, miről meséljen Prixy. Néha a kikötőket választotta, néha a szerelmet."
+  },
+  "divine": {
+    "role": "A hetedik ezüstlovas",
+    "bio": "Hajnalban még élt. Mielőtt a lánc megfeszült, hátrafordult, és egyetlen ép szemével Prixyre nézett."
+  },
+  "rohan": {
+    "role": "Soras Saskirálya",
+    "bio": "Már olvasta a jelentést. Most arra kíváncsi, pontosan hol állt az őrség minden egyes tagja a lánya halálakor."
+  },
+  "eaglewarden": {
+    "role": "Égtorony felvigyázója",
+    "bio": "Az átok révén mindent lát és hall, amit Prixy. A fogoly most már azt is tudja, mióta figyelte így Flora látogatásait."
+  },
+  "bronzeeagle": {
+    "role": "Prixy cellatársa",
+    "bio": "Az óriássas hátrébb húzza a fejét, amikor Prixy segítséget kér tőle. Néhány nappal később helyet szorít neki a saját táljánál."
+  },
+  "blueeaglet": {
+    "role": "A zafírkék fióka",
+    "bio": "Egy távolodó láng láttán Prixy kimondja Flora nevét. A folyosóról nem érkezik válasz. A fióka odabújik a bokájához."
+  },
+  "skytowerguards": {
+    "role": "Az alsó szintek őrsége",
+    "bio": "Prixy csak a csizmájukat látja a kanyarban. A beszélgetésükből tudja meg, hogy a király ismét bekérette az aznapi névsort."
+  },
+  "nestshadows": {
+    "role": "A felvigyázó animorfjai",
+    "bio": "A kövek árnyékába húzódva várták Divine-t. Amikor Flora visszaszaladt a cellához, az ezüstlovas már a földön volt."
+  },
+  "courierboy": {
+    "role": "A fiú a lépcsőn",
+    "bio": "Azt mondta Florának, hogy szép a haja. A hercegnő még könnyes szemmel is mosolygott, amikor erről mesélt Prixynek."
+  }
+};
+const thoros6Profiles={
+  "thoros": {
+    "role": "Ashay egyik túlélője",
+    "bio": "Télkikötőből hajóval indulna Holdenhez. Pontosan tudja, hol kell elválnia az útitársaitól. Aztán Rayos leszáll a lóról."
+  },
+  "woundedleaf": {
+    "role": "Ashay sebesült gárdistája",
+    "bio": "A régi pincében még félrenéz, amikor elárulja a nevét. A felszállóhelyen ő kéri meg a katonát, hogy egy hátason mehessenek Thorosszal.",
+    "name": "Rayos"
+  },
+  "pirter": {
+    "role": "Lord Dén intézője",
+    "bio": "Nuvillában egyetlen éjszakára kér helyet a sebesültnek. A Fellegvárban már magát a királyt keresi, hogy elmondja, mi történt Ashayban."
+  },
+  "ashlord": {
+    "role": "Lord Dén kisebbik fia",
+    "bio": "Hajnalban még mindig az ablak mellett ült, pedig már régen elmehetett volna. Thoros most először mondja el valakinek, mennyire várta ezeket a látogatásokat."
+  },
+  "harparia": {
+    "role": "A Fellegvár szárnyas hátasai",
+    "bio": "Gyerekként Thoros a Völgyből figyelte, ahogy eltűnnek a felhőkben. Most az egyikük előtte ereszkedik le a kövezetre."
+  },
+  "gidion": {
+    "role": "Az Építészet Mestere",
+    "bio": "Annak idején Pirterrel együtt dolgozott Ashay falain. Most átsegíti régi barátját a palotaőrségen, de a tekintete újra meg újra visszatér Thorosra."
+  },
+  "gidionwife": {
+    "role": "A Mester félnefilin felesége",
+    "bio": "Rögtön észreveszi Rayos kötését. Amikor félresimítja a haját, Thorosnak egy odalent látott éjszaka jut eszébe."
+  },
+  "lilly": {
+    "role": "A Büszkeségek Völgyének úrnője",
+    "bio": "Név szerint köszönti Pirtert. A sebesültnek már tiszta kötést is készíttetett. A harmadik utas előtt megáll egy pillanatra."
+  },
+  "guard": {
+    "role": "A palota bejáratánál",
+    "bio": "A király most senkit sem fogad. Pirter szavaira az őr meg sem mozdul, Gidion hangjára viszont félreáll."
+  },
+  "goldenguard": {
+    "role": "A völgyi éjszaka katonái",
+    "bio": "Thoros egy ajtórésből látta, ahogy az aranyvértesek megtöltik az utcát. Az egyik házban még világított egy lámpa."
+  },
+  "trunkvalets": {
+    "role": "Lilly kísérői",
+    "bio": "Ketten érkeznek a csarnokba Lillyvel. Ők vezetik a lépcsőhöz az Ashayból érkezett vendégeket."
+  }
+};
+const lilly5Profiles={
+  "lilly": {
+    "role": "A Büszkeségek Völgyének úrnője",
+    "bio": "Hajnalban a menekülteknek keres fedelet. Estére már azt mérlegeli, mit adhatna Uthernek Olivia eljegyzéséért."
+  },
+  "heralda": {
+    "role": "Lilly legidősebb lánya",
+    "bio": "Két összehajtott iskolai lapot őriz a könyvében. Amikor a hazautazásról kérdezi az anyját, mindannyiukra gondol."
+  },
+  "olivia": {
+    "role": "Lilly középső lánya",
+    "bio": "Meghajol a tükör előtt. Azt ellenőrzi, ilyenkor is látszik-e a vállán Uther aranyfarkasa."
+  },
+  "mimi": {
+    "role": "Lilly legkisebb lánya",
+    "bio": "Futva ér le a kocsihoz. Csak akkor engedi el Heralda kabátujját, amikor meglátja az anyját a lépcsőn."
+  },
+  "swornmother": {
+    "role": "Meredy papnője",
+    "bio": "Esős reggeleken is számít Lillyre. Már előre kikészíti neki a három gyertyát.",
+    "name": "Az Anya"
+  },
+  "julianna": {
+    "role": "Rod lánya",
+    "bio": "Két szekér gabonát ajánl fel az Ashayból érkezőknek. A várnagya már csak azt várja, hol adhatja át a rakományt.",
+    "name": "Julianna Thodor"
+  },
+  "joben": {
+    "role": "Az arkanóriai ruhatervező",
+    "bio": "Lilly jelölte ki a farkas helyét. Most Olivia mondja meg neki, merre nézzen a hímzett fej."
+  },
+  "uther": {
+    "role": "Limpia királya",
+    "bio": "Mire Lilly megérkezik, mindenki kért már tőle valamit. Most végre hallani fogja azt is, miről beszéltek odakint."
+  },
+  "pirate": {
+    "role": "A kalózkapitány, Lilly egykori férje",
+    "bio": "Egy egész délutánon át hallgatta a kikötőmestert. Lilly évekkel később is fel tudja idézni, mit mondott utána a hajókorlátnál.",
+    "name": "Flint"
+  },
+  "ered": {
+    "role": "A Büszkeségek Völgyének helytartója",
+    "bio": "Lilly arra kéri, hogy nyittassa ki a régi magtárat. A levél alján az aláírás után még egy sor vár rá."
+  },
+  "danzoo": {
+    "role": "Limpia trónörököse",
+    "bio": "Lilly már a lánya mellett látja az ünnepi teremben. A következő pillanatban a herceg már lóháton ül."
+  },
+  "liona": {
+    "role": "Danzoo ikernővére",
+    "bio": "Amikor Lilly följebb emeli a gyertyát, a hercegnő egyenesen a szemébe néz."
+  },
+  "ponzo": {
+    "role": "A palota házmestere",
+    "bio": "A szolgálólány tudni szeretné, Ponzó előtt is szólhat-e Lillynek. Éjszaka előbb a házmester kulcsai tűnnek fel a gyertyafényben.",
+    "name": "Ponzó"
+  },
+  "meredy": {
+    "role": "Az Anyák rendjének szentje",
+    "bio": "Szobra lábánál egymásra rakódik a reggeli gyertyák viasza.",
+    "name": "Szent Meredy"
+  }
+};
 const danzoo5Profiles={
   "danzoo": {
     "role": "Limpia trónörököse",
@@ -677,5 +905,9 @@ const events = [
   ['2210 · A harmadik nyár','A fagy csókja','Fagyalja falai megremegnek. Ginerva Rhinerisre bízza a fiait, és egyedül lép a trónterembe. Huszonkét év után először látja viszont Radaoust.',36],
   ['2210 · A harmadik nyár','A hetedik kő','Az őrjárat késik, Flora két napja nem jött, a felvigyázó pedig levelet kapott a Főháztól. Éjjel újra lámpás fénye tűnik fel Égtorony mélyén.',37],
   ['2210 · A harmadik nyár','A király kegyelme','Három nappal az ashayi visszavonulás után Uther magához hívatja Rodot. Rod a trón lépcsője előtt áll meg. Uther ujjai közt ott van Ashay tornya.',38],
-  ['2210 · A harmadik nyár','A verem','Gunther két követ tesz a herceg elé a Kolosszus fölötti ösvényen. A palotában Uther is próbát szán a fiának. Lemennek a verembe, ahol a legszélesebb ketrecnél két idomár vár rájuk.',39]
+  ['2210 · A harmadik nyár','A verem','Gunther két követ tesz a herceg elé a Kolosszus fölötti ösvényen. A palotában Uther is próbát szán a fiának. Lemennek a verembe, ahol a legszélesebb ketrecnél két idomár vár rájuk.',39],
+  ['2210 · A harmadik nyár','Három gyertya','Lilly a Völgybe érkező menekülteknek kér segítséget. A templom lépcsőjén Julianna két szekér gabonát ajánl fel. Másnap reggel a palota hátsó udvarán egyetlen, foltos ponyvájú kocsi várakozik.',40],
+  ['2210 · A harmadik nyár','Ugyanaz az ég','Ashay három túlélője Nuvillában húzza meg magát éjszakára. Pirter a királynak vinné a hírt. Thoros Télkikötő felé indulna, de a Völgy kapujánál Rayos utána szól.',41],
+  ['2210 · A harmadik nyár','A saját szememmel','Égtorony mélyén Prixy már a napok számát is elvesztette. Egy éjjel Flora bátyja ül le a cellája elé. Miközben Prixy a hercegnő utolsó látogatásáról mesél, a felvigyázó is hallja minden szavát.',42],
+  ['2210 · A harmadik nyár','Csak te','Az őrség lámpásai még mindig a palotaudvaron járnak. Danzoo a tetőn keresné Lionát, ahol annyi reggelt töltöttek együtt. A lépcsőhöz már Olivia is követi.',43]
 ];

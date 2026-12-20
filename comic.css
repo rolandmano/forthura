@@ -65,7 +65,7 @@
 #comic-reader .round{width:clamp(36px,4.7vh,46px)}
 #comic-lettering span{display:none}
 #comic-lettering[aria-pressed=true]{color:var(--gold);border-color:#ffe19280}
-#comic-reader[data-issue=lorena].lettering-hidden .letter{display:none}
+#comic-reader.lettering-hidden .letter{display:none}
 @media(min-width:641px){
   #comic-reader #comic-lettering{display:flex;width:auto;height:clamp(33px,4.7vh,46px);aspect-ratio:auto;padding:0 12px;gap:6px;border-radius:999px;font-size:13px;white-space:nowrap}
   #comic-lettering span{display:inline}
@@ -251,3 +251,54 @@
  [data-issue=danzoo5] #title-art{max-width:83%}
  [data-issue=danzoo5] #key-art{left:auto;width:73%;mask-image:linear-gradient(transparent,#000 6% 85%,transparent),linear-gradient(90deg,transparent,#000 26%);mask-composite:intersect}
 }
+
+[data-issue=lilly5] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=lilly5] #key-art{object-position:85% 50%}
+[data-issue=lilly5] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=lilly5] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=lilly5] .letter.em{font-size:3.7cqw}
+[data-issue=lilly5] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=lilly5] .letter.box.dark{background:#07251dfa;color:#fff4db;border-color:#ffc16d}
+[data-issue=lilly5] .letter.memory{background:#111b38fa;color:#ffe9ca;border-color:#e4b776;font:400 3.38cqw/1.1 Patrick}
+[data-issue=lilly5] .letter.note,[data-issue=lilly5] .letter.address{border-radius:0;font:400 3.55cqw/1.1 Patrick;text-transform:none;text-align:left;background:#fff0d3;color:#412415;border-color:#aa743e}
+[data-issue=lilly5] .letter.address{background:none;box-shadow:none;border:0;font-size:4.15cqw}
+[data-issue=lilly5] .letter.box.ribbon{background:none;box-shadow:none;border:0;text-align:center;padding:0 2cqw;font-size:2.4cqw;line-height:1.13;color:#fff4d8;text-shadow:0 .2cqw .35cqw #070924}
+[data-issue=lilly5] .letter.fx{padding:0;font-size:7.8cqw}
+
+[data-issue=thoros6] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=thoros6] #key-art{object-position:70% 50%}
+[data-issue=thoros6] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=thoros6] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=thoros6] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=thoros6] .letter.box.dark{background:#101d39fa;color:#fff9e8;border-color:#ffc978}
+[data-issue=thoros6] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+@media(min-width:741px){
+ [data-issue=thoros6] #key-art{object-position:41% 50%}
+ [data-issue=thoros6] #title-art{max-width:85%}
+}
+
+[data-issue=prixy7] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=prixy7] #key-art{object-position:65% 50%}
+@media(max-width:700px){[data-issue=prixy7] #key-art{object-position:80% 50%}}
+[data-issue=prixy7] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=prixy7] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=prixy7] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=prixy7] .letter.box.dark{background:#101a32fa;color:#fff9e8;border-color:#e8a55d}
+[data-issue=prixy7] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+
+[data-issue=danzoo6] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=danzoo6] #key-art{object-position:65% 50%}
+@media(max-width:700px){[data-issue=danzoo6] #key-art{object-position:80% 50%}}
+[data-issue=danzoo6] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=danzoo6] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=danzoo6] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=danzoo6] .letter.box.dark{background:#091b35fa;color:#fff9e8;border-color:#efc475}
+[data-issue=danzoo6] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+/* A visszaemlékezés a második lap első paneljének alján ér véget. */
+:is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/19."],[src^="comic/danzoo6/thumb-19."]))::before,
+:is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/20."],[src^="comic/danzoo6/thumb-20."]))::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  backdrop-filter:sepia(.88) saturate(.92) contrast(.94);
+  background:radial-gradient(ellipse,#ffe2a006 52%,#83410c38 100%);
+}
+:is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/20."],[src^="comic/danzoo6/thumb-20."]))::before{height:22.85%}

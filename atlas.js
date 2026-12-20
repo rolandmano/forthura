@@ -34,9 +34,54 @@ const places={
 const section=$('#atlas'), frame=$('#map-window'), image=$('#terrain'), pins=$('#map-pins'), select=$('#place');
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
 let chart,place,ids,zoom=1,x=0,y=0,width,height,labels=true;
-const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(id==='world'?'?v=3':'');
-const relief=worldRelief(image);
-const cityInset=$('#city-inset');
+const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(regionalKeys.includes(id)?'?v=4':'');
+const tiles=$('#terrain-tiles');
+const styleButton=$('#map-style'),motionButton=$('#map-motion');
+const wind=$('#map-wind');
+let vector=true,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const isVector=()=>vector&&regionalKeys.includes(chart);
+function showTerrain(){
+  const regional=regionalKeys.includes(chart),active=isVector();
+  section.dataset.vector=active;
+  styleButton.hidden=!regional;
+  styleButton.setAttribute('aria-pressed',active);
+  styleButton.querySelector('span').textContent=active?'Vektoros':'Festett';
+  styleButton.title=active?'Váltás festett térképre':'Váltás vektoros térképre';
+  motionButton.hidden=!active;
+  wind.style.display=active?'block':'none';
+  if(active&&wind.dataset.chart!==chart){
+    wind.dataset.chart=chart;
+    wind.setAttribute('viewBox','0 0 '+charts[chart][1]+' '+charts[chart][2]);
+    wind.innerHTML=atlasMotion.defs+atlasMotion[chart];
+  }
+  updateMotion();
+  tiles.replaceChildren();
+  image.src=active?'atlas/'+chart+'.svg?v=2':file(chart);
+  image.alt=charts[chart][0]+(active?' – vektoros térkép':regional?' – festett domborzati térkép':' – részletes várostérkép');
+}
+function updateMotion(){
+  wind.classList.toggle('paused',!motion);
+  const suffix=motion||!isVector()?'':'#still';
+  for(const badge of pins.querySelectorAll('.shield')){
+    const src=badge.getAttribute('src');
+    const next=src.split('#')[0]+suffix;
+    if(src!==next)badge.src=next;
+  }
+  const action=motion?'Animáció szüneteltetése':'Animáció indítása';
+  motionButton.title=action+' (M)';
+  motionButton.setAttribute('aria-label',action);
+  motionButton.querySelector('path').setAttribute('d',motion?'M6 4h4v16H6zM14 4h4v16h-4z':'M6 3l15 9-15 9z');
+}
+styleButton.onclick=()=>{
+  vector=!vector;
+  showTerrain();
+  measurePins();
+  draw();
+};
+motionButton.onclick=()=>{
+  motion=!motion;
+  updateMotion();
+};
 const where=id=>places[id][3][chart];
 const mainIds=Object.keys(places);
 const details=new Map();
@@ -75,7 +120,7 @@ const regionalKeys=['world','atlas','north','south'];
 const byName=(a,b)=>places[a][0].localeCompare(places[b][0],'hu');
 const detailIds=[...details.keys()].sort(byName);
 const crest=id=>localSites.has(id)?undefined:cityCrests[places[id][0]];
-const shield=id=>`<img class="shield" alt="" draggable="false" src="crests/${crest(id)}.svg">`;
+const shield=(id,still=false)=>`<img class="shield" alt="" draggable="false" src="crests/${crest(id)}.svg?v=2${still?'#still':''}">`;
 const crested=detailIds.filter(crest).sort((a,b)=>idName(a).localeCompare(idName(b),'hu'));
 const gallery=$('#crest-gallery');
 const allIds=[...mainIds,...detailIds];
@@ -285,14 +330,12 @@ armDialog.onclose=()=>stage.querySelector('.arm-piece').focus({preventScroll:tru
 function load(key){
   chart=key;
   switchPage(key);
-  const [name,w,h,first]=charts[key];
-  image.src=file(key);
-  cityInset.hidden=key!=='world';
-  image.alt=name+(cityKeys.includes(key)?' – részletes várostérkép':' – festett domborzati térkép');
+  const first=charts[key][3];
+  showTerrain();
   ids=allIds.filter(where);
   if(capitals[key])ids.sort((a,b)=>a===first?-1:b===first?1:0);
   makeList();
-  pins.innerHTML=ids.map(id=>`<button class="map-pin" data-id="${id}" data-kind="${crest(id)?'crest':details.get(id)?.kind||'region'}" aria-label="${places[id][0]}"><span>${places[id][0]}</span>${crest(id)?shield(id):''}</button>`).join('');
+  pins.innerHTML=ids.map(id=>`<button class="map-pin" data-id="${id}" data-kind="${crest(id)?'crest':details.get(id)?.kind||'region'}" aria-label="${places[id][0]}"><span>${places[id][0]}</span>${crest(id)?shield(id,isVector()&&!motion):''}</button>`).join('');
   for(const el of pins.children)el.priority=level[el.dataset.kind]||0;
   measurePins();
   visiblePins.clear();
@@ -361,6 +404,42 @@ function measurePins(){
     sizes.set(el.dataset.id,[tag.offsetWidth,tag.offsetHeight]);
   }
 }
+// A 4× felbontású csempék egy-egy 256×256-os térképrészletet fednek le.
+// Jobbra és lefelé egy képpont az átfedés a kerekítési hézagok ellen.
+function drawTiles(left,top,scale,W,H,iw,ih){
+  if(isVector()||!regionalKeys.includes(chart)||scale*window.devicePixelRatio<=1.1){
+    if(tiles.childElementCount)tiles.replaceChildren();
+    return;
+  }
+  tiles.style.width=image.style.width;
+  tiles.style.height=image.style.height;
+  tiles.style.transform=image.style.transform;
+  const size=256;
+  const startX=Math.max(0,Math.floor(-left/scale/size))*size;
+  const startY=Math.max(0,Math.floor(-top/scale/size))*size;
+  const endX=Math.min(iw,(W-left)/scale),endY=Math.min(ih,(H-top)/scale);
+  const old=new Map([...tiles.children].map(tile=>[tile.dataset.key,tile]));
+  for(let y=startY;y<endY;y+=size){
+    for(let x=startX;x<endX;x+=size){
+      const key=x/size+'-'+y/size;
+      if(old.delete(key))continue;
+      const tile=new Image();
+      tile.alt='';
+      tile.draggable=false;
+      tile.decoding='async';
+      tile.dataset.key=key;
+      tile.style.left=x*100/iw+'%';
+      tile.style.top=y*100/ih+'%';
+      tile.style.width=Math.min(size+1,iw-x)*100/iw+'%';
+      tile.style.height=Math.min(size+1,ih-y)*100/ih+'%';
+      tile.onerror=()=>tile.hidden=true;
+      tile.src='atlas/hd/'+chart+'/'+key+'.webp';
+      tiles.append(tile);
+    }
+  }
+  for(const tile of old.values())tile.remove();
+}
+
 function draw(){
   if(!chart||section.hidden||$('.atlas-body').hidden)return;
   const W=frame.clientWidth,H=frame.clientHeight,[,iw,ih]=charts[chart];
@@ -370,36 +449,44 @@ function draw(){
   const dx=Math.max(0,(width-W)/2),dy=Math.max(0,(height-H)/2);
   x=limit(x,-dx,dx);y=limit(y,-dy,dy);
   const left=(W-width)/2+x,top=(H-height)/2+y;
-  relief(chart==='world'?{left,top,w:W,h:H,scale}:null);
   image.style.width=width+'px';image.style.height=height+'px';
   image.style.transform='translate('+left+'px,'+top+'px)';
-  if(chart==='world'){
-    cityInset.style.width=width*.1875+'px';
-    cityInset.style.transform='translate('+(left+width*.8125)+'px,'+(top+height*.31640625)+'px)';
+  if(isVector()){
+    wind.style.width=image.style.width;
+    wind.style.height=image.style.height;
+    wind.style.transform=image.style.transform;
   }
+  drawTiles(left,top,scale,W,H,iw,ih);
   $('#scale').value=Math.round(zoom*100)+'%';
   $('#map-in').disabled=zoom>=maxZoom;
   $('#map-out').disabled=zoom<=1;
   // A kisebb nevekhez a rajz képernyőn elfoglalt mérete is számít.
   const extent=width*(({world:1,atlas:2.55,north:3.3,south:2.5,city:13,volgy:3.35})[chart]||8);
   const thresholds=[0,1350,2280,3350,5300];
-  const candidates=[],points=[],taken=[];
+  const candidates=[],taken=[];
   const now=new Set();
   if(labels)for(const el of pins.children){
     const id=el.dataset.id,priority=el.priority;
-    if(id!==place&&extent<thresholds[priority])continue;
+    const minExtent=isVector()&&el.dataset.kind==='crest'?920:thresholds[priority];
+    if(id!==place&&extent<minExtent)continue;
     const [u,v]=where(id),X=left+width*u/100,Y=top+height*v/100;
     if(X<0||X>W||Y<0||Y>H)continue;
     candidates.push({el,id,X,Y,r:crest(id)?18:8,rank:id===place?-1:priority});
   }
   candidates.sort((a,b)=>a.rank-b.rank);
-  for(const p of candidates){
-    const {id,X,Y,rank,r}=p;
-    if(points.some(q=>Math.abs(X-q.X)<r+q.r&&Math.abs(Y-q.Y)<r+q.r))continue;
-    points.push(p);
-    taken.push([X-r,Y-r,X+r,Y+r]);
+  // Előbb a régiók nevét helyezzük el, majd a szabadon maradt területre a címereket.
+  const groups=isVector()?[candidates.filter(p=>p.rank<=0),candidates.filter(p=>p.rank>0)]:[candidates];
+  for(const group of groups){
+    const points=[];
+    for(const p of group){
+      const {X,Y,r}=p;
+      if(taken.some(([l,t,right,b])=>X-r<right&&X+r>l&&Y-r<b&&Y+r>t))continue;
+      points.push(p);
+      taken.push([X-r,Y-r,X+r,Y+r]);
+    }
+    for(const point of points)showPin(point);
   }
-  for(const {el,id,X,Y,rank,r} of points){
+  function showPin({el,id,X,Y,rank,r}){
     const tag=el.firstChild;
     const [w,h]=sizes.get(id);
     const gap=r+4;
@@ -413,7 +500,7 @@ function draw(){
       taken.push([l-3,t-3,l+w+3,t+h+3]);break;
     }
     if(!offset&&id===place)offset=[limit(X-w/2,3,W-w-3)-X,Y>h+gap?-h-gap:gap];
-    if(!offset&&rank>0&&zoom<maxZoom&&!crest(id))continue;
+    if(!offset&&rank>0&&zoom<maxZoom&&!crest(id))return;
     el.style.transform='translate('+X+'px,'+Y+'px)';
     el.setAttribute('aria-pressed',id===place);
     el.classList.add('visible');
@@ -547,6 +634,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();e.stopPropagation();
     if(!e.repeat)(alone?leaveMap():showOnlyMap());
   }
+  if(key==='m'&&!e.repeat&&isVector())motionButton.click();
   if(key==='l'&&!e.repeat)$('#map-labels').click();
 },true);
 frame.addEventListener('pointerup',e=>{

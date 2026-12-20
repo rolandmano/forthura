@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 148" role="img">
 <title>Ezüst Város</title>
-<style>
+<style id="still">
 @keyframes float{to{transform:translateY(-3.3px)}}
 @keyframes pulse{to{transform:scale(1.055);filter:brightness(1.3)}}
 @keyframes spread{to{transform:scale(1.04,.83) translateY(-2px)}}
@@ -10,6 +10,7 @@
 .float,.pulse,.spread,.spark,.turn,.sweep{animation:float 2.4s ease-in-out infinite alternate}
 .pulse{animation-name:pulse}.spread{animation-name:spread}.turn{animation:turn 29s linear infinite}.spark{animation-name:spark;animation-duration:1.55s}.sweep{animation:sweep 6.3s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
+svg:has(:target) *{animation:none!important}svg:has(:target) .sweep{display:none}
 </style>
 <defs>
 <linearGradient id="metal" x1="0" x2=".28" y1="0" y2="1"><stop offset="0" stop-color="#91c7fa"/><stop offset="0.25" stop-color="#ffffff"/><stop offset="0.5" stop-color="#9eabc7"/><stop offset="0.75" stop-color="#d1efff"/><stop offset="1" stop-color="#50669b"/></linearGradient>

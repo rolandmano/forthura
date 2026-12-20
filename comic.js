@@ -35,7 +35,7 @@ const issues=[
     lead:'Lilly egyetlen könnyet sem ejt Mangus ravatalánál. Amikor Ginerva megérkezik, mégis szüksége lesz a csipkés kendőre. Szóba kerül az első férje, Szarvkő hercege.'},
   {id:'rod2', title:'A kardnak nincs hűsége', dir:'comic/rod2', text:rod2Lettering, alt:rod2Alt,
     lead:'Peris Kékszárny egy ezüsttőrt pörget az ujjai között. Azt állítja, hogy Thomas vére volt rajta. Rodnak egy régi háború jut eszébe. Az is egy ilyen tőrrel kezdődött.'},
-  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', insertedPage:19, revision:'?v=3', text:danzoo3Lettering, alt:danzoo3Alt,
+  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', inserts:[{at:19, files:['olivia']}], revision:'?v=3', text:danzoo3Lettering, alt:danzoo3Alt,
     lead:'Kilencen ülnek az asztalnál a palota legmagasabb tornyában. Danzoo még a levesénél tart, amikor az apja bejelenti, ki örökli a Völgyet. Aztán Lilly előáll a férje másik kívánságával.'},
   {id:'thoros2', title:'A főnix illata', dir:'comic/thoros2', text:thoros2Lettering, alt:thoros2Alt,
     lead:'Thorosnak egyetlen estére elég Tűztölcsére maradt. Olyan vendéget keres, aki felismeri a főnixkirálynők parfümjét. Daran Gialsik egyetlen szippantás után feláll a párnáiról.'},
@@ -84,15 +84,29 @@ const issues=[
   {id:'rod6', title:'A király kegyelme', dir:'comic/rod6', revision:'?v=2', text:rod6Lettering, alt:rod6Alt,
     lead:'Az első este közelebb húztam a széket az ágyamhoz, hogy Juliannának legyen hová ülnie. Három napja üres. Ma végre kopogtak.'},
   {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=4', text:danzoo5Lettering, alt:danzoo5Alt,
-    lead:'Gunther ott állt a szakadék túloldalán. Amikor leestem, visszatett a párkányra. Apám csak annyit mondott, hogy szelídítsem meg a farkast. Aztán hátat fordított és kisétált a kapun.'}
+    lead:'Gunther ott állt a szakadék túloldalán. Amikor leestem, visszatett a párkányra. Apám csak annyit mondott, hogy szelídítsem meg a farkast. Aztán hátat fordított és kisétált a kapun.'},
+  {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=1', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
+    lead:'Az Anya már kérés nélkül is kikészíti nekem a három gyertyát. Ma reggel azt kérdezte, miért nem hozom magammal a lányaimat. Délután Heralda is kérdezett valamit. Mikor mehetünk haza?'},
+  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=1', fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
+    lead:'Gyerekkoromban mindig kivártam, amíg az utolsó Harparia is eltűnik a felhőben. Most itt áll előttem az egyik, és csak arra tudok gondolni, hogy ha még egyet lépek, elfogy a lábam alól a kő.'},
+  {id:'prixy7', title:'A saját szememmel', dir:'comic/prixy7', revision:'?v=1', fullCover:true, text:prixy7Lettering, alt:prixy7Alt,
+    lead:'A lámpás fénye ezúttal megállt a rács előtt. Peris leült mellé a kőre. Azt hittem, azt fogja kérdezni, hogyan halt meg a húga. Azt kérdezte, miért járt le hozzám.'},
+  {id:'danzoo6', title:'Csak te', dir:'comic/danzoo6', inserts:[{at:8, files:['glimpse','recognize']},{at:12, files:['search']}], revision:'?v=4', fullCover:true, text:danzoo6Lettering, alt:danzoo6Alt,
+    lead:'Azt hittem, előbb hallom meg Liona lépteit, mint az őrök. Most már csak egy hely van, ahol még nem kerestem. Oda gyerekkorunk óta tilos fölmennünk.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
 const pageName=n=>n?n+'. oldal':'Borító';
 const coverPath=book=>`${book.dir}/cover.webp${book.revision||''}`;
 function insertedPageFile(n){
-  if(!issue.insertedPage||n<issue.insertedPage)return n;
-  return n===issue.insertedPage?'olivia':n-1;
+  // A beszúrásokat időrendben tároljuk, a fájlnevet visszafelé számoljuk ki.
+  for(let i=(issue.inserts?.length??0)-1;i>=0;i--){
+    const {at,files}=issue.inserts[i];
+    if(n<at)continue;
+    if(n-at<files.length)return files[n-at];
+    n-=files.length;
+  }
+  return n;
 }
 function imagePath(n){
   if(n===0&&issue.fullCover)return coverPath(issue);
@@ -204,15 +218,19 @@ function loadIssue(){
       if(old>=5)localStorage.setItem(storageKey,old+1);
       localStorage.setItem(storageKey+'.bridge','1');
     }
-    if(issue.insertedPage&&!localStorage.getItem(storageKey+'.olivia')){
-      const old=Number(localStorage.getItem(storageKey));
-      if(old>=issue.insertedPage)localStorage.setItem(storageKey,old+1);
-      localStorage.setItem(storageKey+'.olivia','1');
+    for(const {at,files} of issue.inserts??[]){
+      const marker=storageKey+'.'+files[0];
+      if(!localStorage.getItem(marker)){
+        const old=Number(localStorage.getItem(storageKey));
+        if(old>=at)localStorage.setItem(storageKey,old+files.length);
+        localStorage.setItem(marker,'1');
+      }
     }
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=issue.id!=='lorena';
+  letteringToggle.hidden=!['lorena','danzoo6'].includes(issue.id);
+  if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';
   $('#issue-label').textContent=issueLabel(index);

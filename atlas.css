@@ -100,7 +100,8 @@ body.map-only #atlas #map-window:fullscreen{height:100vh;width:100vw}
 .map-search svg,.nearby svg,.parent-place svg{width:17px;height:17px;flex-shrink:0}
 #find-place{height:40px;width:100%;font:600 14px Manrope;border:1px solid #555970;color:#fff;background:#090e1e;padding:4px 8px 4px 35px;color-scheme:dark}
 #find-place::placeholder{color:#bdc6da;font-size:13px}
-#city-inset{position:absolute;top:0;left:0;pointer-events:none;max-width:none}
+#terrain-tiles{position:absolute;top:0;left:0;pointer-events:none}
+#terrain-tiles img{position:absolute;max-width:none}
 .map-search{display:flex;gap:6px}
 #find-place{min-width:0}
 #crest-gallery{width:42px;height:40px;flex:none;border:1px solid #676e83;background:#1a2036}
@@ -145,3 +146,29 @@ body.map-only #atlas #map-window:fullscreen{height:100vh;width:100vw}
   #scale{min-width:3.6em;font-size:13px}
   .map-pin:not([data-kind=region]) span{font-size:10px}
 }
+
+.map-tools #map-style{width:auto;padding:0 10px;gap:7px;font:800 13px Manrope}
+#map-motion svg{width:18px;height:18px}
+#atlas[data-vector=true] .map-pin:not([aria-pressed=true]):not(:hover):not(:focus-visible) span{
+  background:transparent;border-color:transparent;box-shadow:none;color:#fff6cf;
+  text-shadow:-1px -1px 1px #0e2225,1px -1px 1px #0e2225,-1px 1px 1px #0e2225,1px 1px 1px #0e2225,0 1px 4px #071622;
+  -webkit-text-stroke:3px #142c2e;paint-order:stroke fill
+}
+#atlas[data-vector=true] .map-pin[data-kind=region] span{font-family:Cinzel,Georgia,serif;font-size:clamp(12px,1vw,18px);letter-spacing:.04em}
+#atlas[data-vector=true] .map-pin[data-kind=crest] span{color:#fff3ca}
+#atlas[data-vector=true] .map-pin[data-kind=crest][aria-pressed=true] span,
+#atlas[data-vector=true] .map-pin[data-kind=crest]:hover span{color:var(--ink)}
+#atlas[data-vector=true] .map-pin:not([aria-pressed=true]):after{background:#ffcf64;border-color:#153335}
+@media(max-width:650px){
+  .map-tools #map-style{width:33px;padding:0}
+  #map-style span,#map-hint{display:none}
+  #atlas[data-vector=true] .map-pin[data-kind=region] span{font-size:11px}
+}
+@media(max-width:390px){
+  #atlas .map-tools{gap:2px;padding:5px 3px}
+  #atlas .map-tools button{width:29px;height:33px}
+  #atlas #scale{min-width:3.3em;font-size:12px}
+}
+
+#atlas[data-vector=true] :is(#terrain,#map-wind,#map-pins){will-change:transform}
+#atlas[data-vector=true] #map-pins{isolation:isolate}

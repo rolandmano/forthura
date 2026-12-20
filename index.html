@@ -7,12 +7,13 @@
   <title>Forthura – Az Ezüst Tőr · Madarász Roland</title>
   <link rel="icon" href="crest.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=41">
-  <link rel="stylesheet" href="comic.css?v=44">
-  <link rel="stylesheet" href="atlas.css?v=5">
+  <link rel="stylesheet" href="comic.css?v=49">
+  <link rel="stylesheet" href="atlas.css?v=7">
+  <link rel="stylesheet" href="atlas-motion.css?v=1">
   <link rel="stylesheet" href="capitals.css">
   <link rel="preload" href="comic/panorama.webp" as="image">
-  <script defer src="story.js?v=59"></script>
-  <script defer src="app.js?v=58"></script>
+  <script defer src="story.js?v=63"></script>
+  <script defer src="app.js?v=62"></script>
   <script defer src="effects.js"></script>
   <script defer src="comic/dialogue.js"></script>
   <script defer src="comic/thomas/dialogue.js"></script>
@@ -54,12 +55,16 @@
   <script defer src="comic/prixy6/dialogue.js?v=1"></script>
   <script defer src="comic/rod6/dialogue.js?v=5"></script>
   <script defer src="comic/danzoo5/dialogue.js?v=3"></script>
-  <script defer src="comic.js?v=68"></script>
+  <script defer src="comic/lilly5/dialogue.js?v=1"></script>
+  <script defer src="comic/thoros6/dialogue.js?v=1"></script>
+  <script defer src="comic/prixy7/dialogue.js?v=3"></script>
+  <script defer src="comic/danzoo6/dialogue.js?v=4"></script>
+  <script defer src="comic.js?v=75"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
   <script defer src="capitals.js?v=2"></script>
-  <script defer src="world-relief.js?v=1"></script>
-  <script defer src="atlas.js?v=7"></script>
+  <script defer src="atlas-motion.js?v=1"></script>
+  <script defer src="atlas.js?v=9"></script>
 </head>
 <body>
   <header>
@@ -135,6 +140,10 @@
           <a href="#kepregeny/prixy6"></a>
           <a href="#kepregeny/rod6"></a>
           <a href="#kepregeny/danzoo5"></a>
+          <a href="#kepregeny/lilly5"></a>
+          <a href="#kepregeny/thoros6"></a>
+          <a href="#kepregeny/prixy7"></a>
+          <a href="#kepregeny/danzoo6"></a>
         </div>
         <div class="shelf-controls">
           <button class="round" id="shelf-prev" aria-controls="issues" aria-label="Előző képregény"><i data-icon="left"></i></button>
@@ -147,7 +156,7 @@
     <section class="library" id="cast" hidden>
       <div class="eyebrow">Az Ezüst Tőr</div>
       <h1>Szereplők</h1>
-      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button></div>
+      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button><button>Lilly V.</button><button>Thoros VI.</button><button>Prixy VII.</button><button>Danzoo VI.</button></div>
       <div id="portraits"></div>
     </section>
     <section class="library" id="history" hidden>
@@ -181,11 +190,14 @@
         <div class="atlas-view">
           <div id="map-window" tabindex="0" role="region" aria-label="Mozgatás a nyilakkal, nagyítás és kicsinyítés a plusz és mínusz gombbal" aria-describedby="map-hint">
             <img id="terrain" draggable="false" alt="">
-            <img id="city-inset" draggable="false" alt="" src="atlas/arkanoria.webp" hidden>
+            <div id="terrain-tiles" aria-hidden="true"></div>
+            <svg id="map-wind" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"></svg>
             <div id="map-pins"></div>
           </div>
           <div class="map-tools">
             <button type="button" id="map-labels" aria-pressed="true" aria-label="Helynevek és jelölők" title="Helynevek és jelölők (L)"><i data-icon="pin"></i></button>
+            <button type="button" id="map-style" aria-pressed="true" aria-label="Vektoros térkép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 19L9 5l4 8 3-5 6 11ZM6 11l3 2 2-2"/></svg><span>Vektoros</span></button>
+            <button type="button" id="map-motion" aria-label="Animáció szüneteltetése" title="Animáció szüneteltetése (M)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
             <span id="map-hint">Nagyíts a kisebb helynevekhez</span>
             <button type="button" id="map-out" aria-label="Kicsinyítés" title="Kicsinyítés"><i data-icon="minus"></i></button>
             <output id="scale"></output>
