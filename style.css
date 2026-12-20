@@ -31,6 +31,22 @@ nav a:hover,.round:hover:not(:disabled){color:var(--gold)}
 nav a[aria-current]{color:var(--ink)}
 nav a[aria-current]:before{background:var(--gold)}
 .tools{justify-self:end;gap:12px}
+.skyfansub-link{
+  display:none;flex:none;flex-direction:column;align-items:flex-start;gap:3px;
+  width:clamp(104px,10vw,160px);min-height:44px
+}
+.skyfansub-label{font-size:clamp(9px,.8vw,11px);font-weight:750;line-height:1.2;color:#f6dfa9;white-space:nowrap}
+.skyfansub-logos{display:grid;justify-items:start;gap:3px;width:100%}
+.skyfansub-link img{width:100%;height:auto}
+.skyfansub-link img:first-child{width:46%}
+body:has(#comics:not([hidden]) .shelf:not([hidden])) .skyfansub-link{display:flex}
+@media(prefers-reduced-motion:no-preference){
+  .skyfansub-logos{animation:skyfansub-glow 1.4s ease-in-out;transition:transform .18s ease-out}
+  .skyfansub-link:is(:hover,:focus-visible) .skyfansub-logos{transform:translateY(-2px)}
+  @keyframes skyfansub-glow{
+    45%{filter:brightness(1.16) drop-shadow(0 0 5px #f4be5c77)}
+  }
+}
 .round{width:40px;aspect-ratio:1;border:1.5px solid #ffffff47;border-radius:50%;color:white;background:#101120bd}
 .round:hover:not(:disabled){border-color:var(--gold)}
 .hero{background:#121127;color:white;position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;min-height:clamp(470px,38vw,800px);padding:3vw var(--pad) 3.8vw}
@@ -110,6 +126,12 @@ dialog:has(.profile){color:#f5f5ff;background:#16182d;border-color:#393c58;color
   #portraits{grid-template-columns:repeat(3,minmax(0,1fr))}
 
 }
+@media(min-width:741px) and (max-width:980px){
+  body:has(#comics:not([hidden]) .shelf:not([hidden])) > header{column-gap:8px}
+}
+@media(max-width:980px){
+  .skyfansub-link{width:clamp(88px,13vw,104px)}
+}
 @media(max-width:740px){
   :root{--pad:5vw}
   header{grid-template-columns:1fr auto;grid-template-rows:60px 42px}
@@ -147,6 +169,18 @@ dialog:has(.profile){color:#f5f5ff;background:#16182d;border-color:#393c58;color
   .filters{gap:7px;margin-right:5px}
   .filters button{padding-inline:.3em;flex:1 0 auto;height:38px;font-size:clamp(14px,4vw,17px)}
 }
+@media(max-width:500px), (min-width:741px) and (max-width:860px){
+  body:has(#comics:not([hidden]) .shelf:not([hidden])) > header .tools{
+    display:grid;grid-template-columns:repeat(2,auto) auto;gap:1px 5px;
+    justify-items:center
+  }
+  body:has(#comics:not([hidden]) .shelf:not([hidden])) > header #online-count{grid-column:1/3}
+  .skyfansub-link{grid-column:3;grid-row:1/3}
+}
+@media(max-width:500px){
+  .skyfansub-link{width:clamp(78px,21vw,94px)}
+  .skyfansub-link img:first-child{width:56%}
+}
 @media(max-width:450px){
   .actions button{padding-inline:.67em;font-size:16px;gap:5px;height:2.55em}
   .actions button svg{width:17px}
@@ -155,6 +189,7 @@ dialog:has(.profile){color:#f5f5ff;background:#16182d;border-color:#393c58;color
 
 }
 @media(max-width:368px){
+  body:has(#comics:not([hidden]) .shelf:not([hidden])) > header .brand{gap:6px;font-size:26px}
   nav a{padding-inline:.6em}
   .actions button svg{display:none}
 
