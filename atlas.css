@@ -172,3 +172,5 @@ body.map-only #atlas #map-window:fullscreen{height:100vh;width:100vw}
 
 #atlas[data-vector=true] :is(#terrain,#map-wind,#map-pins){will-change:transform}
 #atlas[data-vector=true] #map-pins{isolation:isolate}
+
+#atlas:is([data-map=world],[data-map=atlas],[data-map=north],[data-map=south]) #map-window{background:url("atlas/margins.svg") center/100% 100% no-repeat,radial-gradient(ellipse at 50% 49%,#254e58,#0b2031 85%)}

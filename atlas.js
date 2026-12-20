@@ -34,7 +34,7 @@ const places={
 const section=$('#atlas'), frame=$('#map-window'), image=$('#terrain'), pins=$('#map-pins'), select=$('#place');
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
 let chart,place,ids,zoom=1,x=0,y=0,width,height,labels=true;
-const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(regionalKeys.includes(id)?'?v=4':'');
+const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(regionalKeys.includes(id)?'?v=5':'');
 const tiles=$('#terrain-tiles');
 const styleButton=$('#map-style'),motionButton=$('#map-motion');
 const wind=$('#map-wind');
@@ -56,7 +56,7 @@ function showTerrain(){
   }
   updateMotion();
   tiles.replaceChildren();
-  image.src=active?'atlas/'+chart+'.svg?v=2':file(chart);
+  image.src=active?'atlas/'+chart+'.svg?v=3':file(chart);
   image.alt=charts[chart][0]+(active?' – vektoros térkép':regional?' – festett domborzati térkép':' – részletes várostérkép');
 }
 function updateMotion(){
@@ -433,7 +433,7 @@ function drawTiles(left,top,scale,W,H,iw,ih){
       tile.style.width=Math.min(size+1,iw-x)*100/iw+'%';
       tile.style.height=Math.min(size+1,ih-y)*100/ih+'%';
       tile.onerror=()=>tile.hidden=true;
-      tile.src='atlas/hd/'+chart+'/'+key+'.webp';
+      tile.src='atlas/hd/'+chart+'/'+key+'.webp?v=2';
       tiles.append(tile);
     }
   }

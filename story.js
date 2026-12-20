@@ -315,8 +315,42 @@ const cast = [
   [45,"kitchenmaids","A konyhalányok","A palota konyhájában","Lilly szerint ennyi is elég a híreszteléshez. Az egyik lány leteszi az ezüsttálakat, és odahajol a társához a mosogató fölött."],
   [45,"valleytrader","A kereskedő","A völgyi piacon","Amit este még csak a palotában suttogtak, azt reggel már a szekere mellől adja tovább. Egy vevője egészen közel hajol hozzá."],
   [45,"marketnews","A piaci hallgató","A hír útja a Völgyben","Meghallgatja, mit mesél a kereskedő a sárga szemű katonáról. A következő ember, akinek továbbadhatja, egy hűbéres jelvényét viseli."],
-  [45,"liegecourier","A hűbéres futára","A Völgyből hazafelé","Lilly történetében vele kel útra a szóbeszéd. Mire a királyok egymást kérdezgetik, a palotában látott fiúból akár királyfi is lehet."]
+  [45,"liegecourier","A hűbéres futára","A Völgyből hazafelé","Lilly történetében vele kel útra a szóbeszéd. Mire a királyok egymást kérdezgetik, a palotában látott fiúból akár királyfi is lehet."],
+  [46,"frontcadet","A sorasi kadét","Gyógyító a keleti frontról","A csizmáján még ott a limpiai agyag. Mire Prixy megkérdezi, hol tanult ilyen gyorsan kötést cserélni, a fiú már a vászon végét igazítja az ujjai közé."],
+  [46,"avianmedic","Az animorf orvos","A fióka gyógyítója","A hajából fakó tollak merednek elő. Mielőtt a kék fiókához érne, az anyjától kér egy tenyérnyi helyet."],
+  [46,"keyguard","A kulcsos őr","Őrségben Prixy cellájánál","A lámpása mellett tartja a kulcsait. Amikor meghallja, mi baja a fiókának, egy pillanatra elgondolkodik. Aztán föláll, és ő maga is benéz a rácson."],
+  [46,"towerprisoners","A többi fogoly","Égtorony rabjai","A szomszédos cellákban még mindig a szalmán alszanak. Egyikük fölül a kövön csikorduló acél hangjára."]
 ];
+const prixy8Profiles={
+  "prixy": {
+    "role": "A rács innenső oldalán",
+    "bio": "A kezében már meg tudja tartani a bögrét. Ha egészen közel emeli az ujjait a vashoz, a köztük gyúló fény még mindig kialszik."
+  },
+  "divine": {
+    "role": "A hetedik ezüstlovas",
+    "bio": "Amikor az embereivel Prixyért jött, a hegy felől jutott be Égtoronyba. Azóta is emlékszik rá, hol fordultak le a főlépcsőről."
+  },
+  "bronzeeagle": {
+    "role": "A fióka anyja",
+    "bio": "A karmai halkan megkoccannak az ágy lábánál. Megvárja, míg Prixy ránéz, aztán visszafordul a szalma felé."
+  },
+  "blueeaglet": {
+    "role": "A bronzsas kicsinye",
+    "bio": "Az itató pereméről már le tud ugrani anélkül, hogy hanyatt esne. Egyik este arra sincs ereje, hogy fölemelje a fejét."
+  },
+  "skytowerguards": {
+    "role": "A folyosó őrjárata",
+    "bio": "Három lámpás fénye imbolyog a kövön. Mire a kanyarhoz érnek, a túloldalról már lila fény vetül a falra."
+  },
+  "rohan": {
+    "role": "Soras Saskirálya",
+    "bio": "Prixy maga elé képzeli a királyt a lánya haláláról szóló jelentéssel. A pergamen mögött még képzeletben sem látja az arcát."
+  },
+  "flora": {
+    "role": "A Saskirály lánya",
+    "bio": "A helyet, ahol a lámpása összetört, Prixy azóta is fölismeri. Az egyik kövön sötétebb folt maradt."
+  }
+};
 const thoros7Profiles={
   "thoros": {
     "role": "A sárga szemű katona",
@@ -932,57 +966,3 @@ const prixy6Profiles={
     "bio": "Rohan király katonái egész este parancsokra várnak az Égtoronyban. A lánya megpróbálja kideríteni, kiért indulnak el."
   }
 };
-
-const events = [
-  ['Mintegy 15 000 éve','A bukás','Egy régi civilizáció eltűnt. A természet rendje felborult, és évezredek teltek el, mire az emberek újra falvakat emelhettek.'],
-  ['A forradalom előtt 6000 körül','A bajnokok kora','A mágusok ekkor már iskolákban tanultak. Amikor az égi palota kapui megnyíltak, fehér szárnyú, aranyfegyveres bajnokok érkeztek. Szent Meredy katonái voltak.'],
-  ['A forradalom után 66','Lavos születése','Lisa Heart Drogoniából egy déli vulkanikus szigetre vezette népét. A főnix tüzének örökösei fekete vasból emelték fel Lávakő tornyait.'],
-  ['1865','A Lurtheák uralma','A Valkűrök kora lezárult. A nemesség és a köznép egyaránt változást várt, amikor Elizabeth Lurthea került a trónra.'],
-  ['2155 · A harmadik tavasz','Lavos ostroma','Seneca az északi jeges birodalommal szövetkezett. Julia Heart hiába próbált tárgyalni. A várt figyelmeztetés elmaradt, és a seregek meglepték Lávakövet.',0],
-  ['2187–2190','A trónörökös','Uther tizenkilenc évesen került trónra. A következő évben északra lovagolt, és feleségül vette Ginerva Volumbert. 2190 második nyarán megszületett Thomas.'],
-  ['2210 · Az első nyár','Ötvenöt évvel később','Az Ezüst Rend erdejében rózsaszínbe fordulnak a lombok. A húszéves herceg két kadéttal indul útnak az akadémia utolsó küldetésén.',1],
-  ['2210 · A második nyár','A korona ára','Lance Selavir hazakíséri az ikreket a varázsiskolából. Thomas halála után a régi Valkűr-törvény Danzoot teszi meg trónörökössé.',2],
-  ['2210 · A második nyár','Három nap a lángokig','Uther temetési behívója megérkezik Ezüst Városba. Miközben a Florento testvérek a válaszon vitáznak, a Mágus Tanács küldöttei átlépik a Százszín Templom küszöbét.',3],
-  ['2210 · A második nyár','Alku a Holdért','A Büszkeségek Völgyébe királyi üzenet érkezik. Lilly egyetlen feltétellel kötné össze a férjének felajánlott tisztséget és a trónörökös jövőjét.',4],
-  ['2210 · A második nyár','Eskü a felhők felett','Frosta hallgat. Uther északra küldené Ginervát, hogy újítsa meg a házasságukkal kötött szövetséget. A királynénak egyetlen kérése van.',5],
-  ['2210 · A második nyár','A mosoly éle','A forradalom ünnepén a Florento testvérek a Szabadság szobrához vezetik a menetet. A főpap éppen a Történetek Könyvéből olvas, amikor egy férfi áttör a sorfalon.',6],
-  ['2210 · A második nyár','Két tűz között','A Főház négy követet küld Thomas temetésére. Uther azonnal megtorlást követel. Rod Thodor a térképhez lép, hogy megmutassa, kiknek kedvezne egy háború.',7],
-  ['2210 · A második nyár','Vér a selymen','Thomas temetésének előestéjén Mangus Tej faluban akar megszállni. A hintó átgördül a kapun. Lilly a három lányával gyalog indul utána a sárban.',8],
-  ['2210 · A második nyár','A márvány mosolya','Thomas koporsója mögött Uther várja a családját. A gyászmenet a királyok kertjébe tart, ahol Danzoo álmában már járt.',9],
-  ['2210 · A második nyár','Égi kalitka','Az Óházak tudta nélkül két Florento érkezik Égtoronyba. Soras királya olyan bizonyítékot ígér nekik, amelyet nem mer levélben elküldeni.',10],
-  ['2210 · A második nyár','Két tallér híján','A Völgy fölött egész éjjel ragyog az Isteni Birodalom. A Sárpatak utcában két tiszt is megfordul Thoros bérelt szobájában. Reggelre a pékségben kétszer annyiba kerül a kenyér.',11],
-  ['2210 · A második nyár','A gyász színe','A temetés után Uther lakomán mutatja be a birodalom új örökösét. Ginerva a taps közben a fia arcát figyeli. Danzoo most hallja először, mit vállalt a nevében az apja.',12],
-  ['2210 · A második nyár','Viasz és levendula','Meredy templomában egy Anya arra inti Lillyt, hogy ne engedje el a lányai kezét. Néhány perccel később Lilly már Olivia jövőjéről tárgyal a királynéval.',13],
-  ['2210 · A második nyár','A kardnak nincs hűsége','Uther összehívja a belső tanácsot. A Háború Mestere a fiával együtt ül a kőpadon, amikor megtudja, kire bízta a király a seregét.',14],
-  ['2210 · A második nyár','Kilenc teríték','A király a családi vacsorán jelöli ki a Büszkeségek Völgyének következő urát. Mire az asztalnál szóba kerül a régi frostai vérszerződés, már két herceg jövője a tét.',15],
-  ['2210 · A második nyár','A főnix illata','A Völgyben Daran Gialsik a királyi udvar vendégeit fogadja. Thoros egy rég kihalt virág illatával vonja magára a házigazda figyelmét. Aztán a nagyteremben elhallgat a zene.',16],
-  ['2210 · A második nyár','Az első hóig','Ginerva és Martin útra kelnek Frostába. Liona egy apró arany farkasfejet ad az anyjának, Lilly pedig ígéretet tesz a királynénak az Isteni Palota udvarán.',17],
-  ['2210 · A második nyár','Egyetlen tollvonás','A napforduló előtti napon Lilly parancsot ad Mangus temetésére. Olivia két perc különbséggel magyarázza el az anyjának, mit vett el Lionától a Valkűrök törvénye.',18],
-  ['2210 · A második nyár','Minden egyes hajszálért','Égtoronyban egy rozsdás olló csattan. Estére egy kislány ételt hoz a fogolynak, és mesét kér érte az Ezüst Rendről.',19],
-  ['2210 · A második nyár','Két körrel tartozol','Gunther Mund átveszi Lance-től a herceget. Mire az Aranygárda megérkezik a Kolosszusba, Danzoo már azt is tudja, milyen messze van egymástól két kapu.',20],
-  ['2210 · A második nyár','A korona festéke','Uther közös parancsot ad Rodnak és Beringtonnak. Két napjuk van felkészülni az útra Ashayba. Johanna a palotában marad.',21],
-  ['2210 · A második nyár','Csak három utca','A Völgyben az Aranygárda éjjel elhurcolja a nefilineket. Thoros Gialsik ládájából egy fekete lapot visz magával. Mire hazaér vele, a nyomában van Pofa.',22],
-  ['2210 · A harmadik nyár · II. felvonás','Hamu a bársonyon','Lávakő bukása után ötvenöt évvel Lorena repedéseket talál a menedéket fűtő Tűzszíven. A bányászok segítséget kérnek, a felszínről pedig üzenet érkezik.',23],
-  ['2210 · A harmadik nyár','A vas nem melegít','A Harpariák Hópataknál nem bírják tovább a hideget. Ginerva és Martin vaskocsin indulnak Fagyaljára, a varniszok földjén át.',24],
-  ['2210 · A harmadik nyár','Kéretlen vendégek','Rod és Berington száz gárdistával érkezik Ashayba. A Kereszt Rengeteg felől az Ezüst Rend fenyeget, de előbb Lord Dént kell rávenniük, hogy megnyissa a kaput.',25],
-  ['2210 · A harmadik nyár','Egyetlen névért','Thoros álnéven menetel Ashay felé. A táborban egy kadét, a vár alatt egy régi ismerős figyel fel sárgán izzó szemére.',26],
-  ['2210 · A harmadik nyár','Huszonkét tél','Ginerva Martinnal érkezik Fagyaljára, hogy megerősítse Frosta fogadalmát. A trónteremben az öccse várja, fején durva vaskoronával.',27],
-  ['2210 · A harmadik nyár','A hegy éhsége','A mauronikok áttörtek a harmadik szinten. Lorena Marcót, Jaffart és Vakondot küldi le a Sötét Vájogokba, mielőtt a járatok utat nyitnának a fagynak.',28],
-  ['2210 · A harmadik nyár','Lakoma a parázson','Miközben Marco csapata a Vájogokban harcol, Lorena felkeresi a Vasháromszög három helytartóját. A királynő a felszínre készül, de a fegyvereket és a vasat ők őrzik.',29],
-  ['2210 · A harmadik nyár','Egy toll súlya','Flora egy történetet kér vacsoráért cserébe. Prixy gondolatban visszatér a Fény kikötőbe, ahol először látta meg Leonidast. Az Égtorony mélyén közben egyre erősebb a bronzsas.',30],
-  ['2210 · A harmadik nyár','A pajzson kívül','Ashay kapuján száz aranyvértes és ezer gyalogos vonul ki. Berington a nyílt tisztáson várja az Ezüst Rendet. Az első csapás az égből érkezik.',31],
-  ['2210 · A harmadik nyár','A csend túloldalán','Ashay elestekor Thoros a trónterem melletti raktárban húzza meg magát. A győztesek azt hiszik, senki sem hallja, mit ígért nekik Berington.',32],
-  ['2210 · A harmadik nyár','A hóba írt eskü','Fagyalján Ginerva apja nevét adja újszülött fiának. Rhineris hírt hoz a Jégfolyótól, Dregon pedig végre elmondja, mi várta otthon a hófenyéri csata után.',33],
-  ['2210 · A harmadik nyár','Két penge a hamuban','Marco, Jaffar és Vakond feljutnak a Sötétség Labirintusába. A bazaltba vésett háború nyomait követik, amikor az egyik oszlop mögül karmok karcolása hallatszik.',34],
-  ['2210 · A harmadik nyár','A hegy szívverése','A vájatokból százak indulnak a Vasháromszög felé. Lorena megnyittatja a pajzsfalat, de a Titkos alagútból Solon is megérkezik a Setét Tanok Könyvével.',35],
-  ['2210 · A harmadik nyár','A fagy csókja','Fagyalja falai megremegnek. Ginerva Rhinerisre bízza a fiait, és egyedül lép a trónterembe. Huszonkét év után először látja viszont Radaoust.',36],
-  ['2210 · A harmadik nyár','A hetedik kő','Az őrjárat késik, Flora két napja nem jött, a felvigyázó pedig levelet kapott a Főháztól. Éjjel újra lámpás fénye tűnik fel Égtorony mélyén.',37],
-  ['2210 · A harmadik nyár','A király kegyelme','Három nappal az ashayi visszavonulás után Uther magához hívatja Rodot. Rod a trón lépcsője előtt áll meg. Uther ujjai közt ott van Ashay tornya.',38],
-  ['2210 · A harmadik nyár','A verem','Gunther két követ tesz a herceg elé a Kolosszus fölötti ösvényen. A palotában Uther is próbát szán a fiának. Lemennek a verembe, ahol a legszélesebb ketrecnél két idomár vár rájuk.',39],
-  ['2210 · A harmadik nyár','Három gyertya','Lilly a Völgybe érkező menekülteknek kér segítséget. A templom lépcsőjén Julianna két szekér gabonát ajánl fel. Másnap reggel a palota hátsó udvarán egyetlen, foltos ponyvájú kocsi várakozik.',40],
-  ['2210 · A harmadik nyár','Ugyanaz az ég','Ashay három túlélője Nuvillában húzza meg magát éjszakára. Pirter a királynak vinné a hírt. Thoros Télkikötő felé indulna, de a Völgy kapujánál Rayos utána szól.',41],
-  ['2210 · A harmadik nyár','A saját szememmel','Égtorony mélyén Prixy már a napok számát is elvesztette. Egy éjjel Flora bátyja ül le a cellája elé. Miközben Prixy a hercegnő utolsó látogatásáról mesél, a felvigyázó is hallja minden szavát.',42],
-  ['2210 · A harmadik nyár','Csak te','Az őrség lámpásai még mindig a palotaudvaron járnak. Danzoo a tetőn keresné Lionát, ahol annyi reggelt töltöttek együtt. A lépcsőhöz már Olivia is követi.',43],
-  ['2210 · A harmadik nyár','A zárt ajtó','Olivia az éjszaka közepén fölveri az anyját. Azt mondja, látta Danzoót lezuhanni a toronyból. Lilly megkéri, hogy mutassa meg, hová esett a herceg.',44],
-  ['2210 · A harmadik nyár','Téged vártalak','Lilly új ruhát küld Thorosnak és Rayosnak. A vacsorán két helyet teríttet nekik, de mire a sültért nyúlnának, már arról beszélnek, melyik király vére folyhat Thoros ereiben.',45]
-];

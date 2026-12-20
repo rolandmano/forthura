@@ -277,14 +277,14 @@
  [data-issue=thoros6] #title-art{max-width:85%}
 }
 
-[data-issue=prixy7] #title-art{height:auto;aspect-ratio:auto}
-[data-issue=prixy7] #key-art{object-position:65% 50%}
-@media(max-width:700px){[data-issue=prixy7] #key-art{object-position:80% 50%}}
-[data-issue=prixy7] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
-[data-issue=prixy7] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
-[data-issue=prixy7] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
-[data-issue=prixy7] .letter.box.dark{background:#101a32fa;color:#fff9e8;border-color:#e8a55d}
-[data-issue=prixy7] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+:is([data-issue=prixy7],[data-issue=prixy8]) #title-art{height:auto;aspect-ratio:auto}
+:is([data-issue=prixy7],[data-issue=prixy8]) #key-art{object-position:65% 50%}
+@media(max-width:700px){:is([data-issue=prixy7],[data-issue=prixy8]) #key-art{object-position:80% 50%}}
+:is([data-issue=prixy7],[data-issue=prixy8]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+:is([data-issue=prixy7],[data-issue=prixy8]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+:is([data-issue=prixy7],[data-issue=prixy8]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+:is([data-issue=prixy7],[data-issue=prixy8]) .letter.box.dark{background:#101a32fa;color:#fff9e8;border-color:#e8a55d}
+:is([data-issue=prixy7],[data-issue=prixy8]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
 
 [data-issue=danzoo6] #title-art{height:auto;aspect-ratio:auto}
 [data-issue=danzoo6] #key-art{object-position:65% 50%}
@@ -329,3 +329,6 @@
  [data-issue=thoros7] #key-art{object-position:72% 50%}
  [data-issue=thoros7] #title-art{max-width:85%}
 }
+
+[data-issue=prixy8] .letter.long:is(.tr,.tl)::after{bottom:max(84%,calc(100% - 1.4cqw))}
+[data-issue=prixy8] .letter.whisper{border-style:dashed;font-size:2.95cqw;text-transform:none}

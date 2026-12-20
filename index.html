@@ -17,22 +17,26 @@
   <meta property="og:image:alt" content="Julia királynő Amandát öleli. Mögöttük lángoló főnix száll a vár fölött.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="crest.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=44">
+  <link rel="stylesheet" href="style.css?v=45">
+  <link rel="stylesheet" href="chronicle.css?v=1">
   <link rel="stylesheet" href="family-trees.css?v=2">
-  <link rel="stylesheet" href="comic.css?v=52">
+  <link rel="stylesheet" href="comic.css?v=53">
   <link rel="stylesheet" href="community.css?v=2">
   <meta name="forthura-api" content="/api">
   <meta name="forthura-supabase-url" content="https://bqunoevdqtgvubkhkgrm.supabase.co">
   <meta name="forthura-supabase-key" content="sb_publishable_FhuDI1h-bn6sEv2oocqFrA_9qa6EVry">
-  <link rel="stylesheet" href="atlas.css?v=7">
+  <link rel="stylesheet" href="atlas.css?v=8">
   <link rel="stylesheet" href="atlas-motion.css?v=1">
   <link rel="stylesheet" href="capitals.css">
   <link rel="stylesheet" href="worlds.css">
+  <link rel="stylesheet" href="tortenelem.css?v=7">
   <link rel="preload" href="shelf-landscape.svg" as="image">
-  <script defer src="story.js?v=65"></script>
+  <script defer src="story.js?v=68"></script>
+  <script defer src="chronicle-data.js?v=1"></script>
   <script defer src="family-trees.js?v=2"></script>
   <script defer src="family-records.js?v=1"></script>
-  <script defer src="app.js?v=66"></script>
+  <script defer src="app.js?v=68"></script>
+  <script defer src="chronicle.js?v=1"></script>
   <script defer src="effects.js?v=2"></script>
   <script defer src="comic/dialogue.js"></script>
   <script defer src="comic/thomas/dialogue.js"></script>
@@ -78,15 +82,19 @@
   <script defer src="comic/thoros6/dialogue.js?v=1"></script>
   <script defer src="comic/prixy7/dialogue.js?v=3"></script>
   <script defer src="comic/danzoo6/dialogue.js?v=4"></script>
-  <script defer src="comic/lilly6/dialogue.js?v=8"></script>
+  <script defer src="comic/lilly6/dialogue.js?v=9"></script>
   <script defer src="comic/thoros7/dialogue.js?v=4"></script>
-  <script defer src="comic.js?v=85"></script>
+  <script defer src="comic/prixy8/dialogue.js?v=5"></script>
+  <script defer src="tortenelem-adatok.js?v=2"></script>
+  <script defer src="tortenelem-kockak.js?v=7"></script>
+  <script defer src="tortenelem.js?v=7"></script>
+  <script defer src="comic.js?v=92"></script>
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
   <script defer src="capitals.js?v=2"></script>
-  <script defer src="atlas-motion.js?v=1"></script>
-  <script defer src="atlas.js?v=9"></script>
+  <script defer src="atlas-motion.js?v=2"></script>
+  <script defer src="atlas.js?v=10"></script>
 </head>
 <body>
   <header>
@@ -95,6 +103,7 @@
       <a href="#kepregeny"><i data-icon="panels"></i>Képregény</a>
       <a href="#szereplok"><i data-icon="people"></i>Szereplők</a>
       <a href="#kronika"><i data-icon="scroll"></i>Krónika</a>
+      <a href="#tortenelem"><i data-icon="book"></i>Történelem</a>
       <a href="#terkep"><i data-icon="map"></i>Térkép</a>
     </nav>
     <div class="tools">
@@ -180,6 +189,7 @@
           <a href="#kepregeny/danzoo6"></a>
           <a href="#kepregeny/lilly6"></a>
           <a href="#kepregeny/thoros7"></a>
+          <a href="#kepregeny/prixy8"></a>
         </div>
         <div class="shelf-controls">
           <button class="round" id="shelf-prev" aria-controls="issues" aria-label="Előző képregény"><i data-icon="left"></i></button>
@@ -198,7 +208,7 @@
         <a href="#szereplok/csaladfak">Családfák</a>
       </div>
       <div id="cast-profiles">
-      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button><button>Lilly V.</button><button>Thoros VI.</button><button>Prixy VII.</button><button>Danzoo VI.</button><button>Lilly VI.</button><button>Thoros VII.</button></div>
+      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button><button>Lilly V.</button><button>Thoros VI.</button><button>Prixy VII.</button><button>Danzoo VI.</button><button>Lilly VI.</button><button>Thoros VII.</button><button>Prixy VIII.</button></div>
       <div id="portraits"></div>
       </div>
       <div id="family-trees" hidden>
@@ -210,12 +220,28 @@
         <div id="family-tree"></div>
       </div>
     </section>
-    <section class="library" id="history" hidden>
-      <div class="eyebrow">Forthura történelme</div>
-      <h1>Krónika</h1>
-      <div id="timeline"></div>
+    <section id="history" hidden aria-labelledby="chronicle-title">
+      <div class="chronicle-cover">
+        <div class="eyebrow">Forthura történelme</div>
+        <h1 id="chronicle-title">Krónika</h1>
+        <button type="button" class="jump-present">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15m-6-6 6 6 6-6"/></svg>
+          Ugrás a jelenkorhoz
+        </button>
+      </div>
+      <div class="chronicle-layout">
+        <aside class="era-index" aria-label="Korszakok">
+          <h2><i data-icon="scroll"></i>Korszakok</h2>
+          <div class="era-links"></div>
+          <label class="era-chooser"><i data-icon="scroll"></i>
+            <select aria-label="Korszak kiválasztása"></select>
+          </label>
+        </aside>
+        <div id="timeline"></div>
+      </div>
       <footer>Madarász Roland <em>Forthura – Az Ezüst Tőr</em> című regénye és történelmi feljegyzései alapján. Rövidített képregényes feldolgozás. <span class="worlds-extra"><button type="button" class="worlds-open" aria-haspopup="dialog" aria-controls="worlds">Többi oldal</button></span></footer>
     </section>
+    <section id="historia" hidden aria-label="Forthura történelme"></section>
     <section id="atlas" hidden aria-label="Forthura interaktív térképe">
       <div class="atlas-head">
         <h1>Forthura térképe</h1>

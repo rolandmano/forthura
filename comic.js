@@ -96,7 +96,9 @@ const issues=[
   {id:'lilly6', title:'A zárt ajtó', dir:'comic/lilly6', revision:'?v=4', fullCover:true, text:lilly6Lettering, alt:lilly6Alt,
     lead:'Olivia utoljára akkor szorított így, amikor még félt a vihartól. Ma éjjel egyetlen felhőt sem láttam az ablakom előtt. A lányom mégis úgy reszketett, hogy alig értettem, mit mond.'},
   {id:'thoros7', title:'Téged vártalak', dir:'comic/thoros7', revision:'?v=4', fullCover:true, text:thoros7Lettering, alt:thoros7Alt,
-    lead:'Joben csak egy pillanatra nézett a szemembe. Aztán szó nélkül megmérte a vállamat. Mire elkészült a ruhám, Lilly úrnő már kétszer megkérdezte, ki az a sárga szemű katona.'}
+    lead:'Joben csak egy pillanatra nézett a szemembe. Aztán szó nélkül megmérte a vállamat. Mire elkészült a ruhám, Lilly úrnő már kétszer megkérdezte, ki az a sárga szemű katona.'},
+  {id:'prixy8', title:'A rács túlsó oldalán', dir:'comic/prixy8', inserts:[{at:22, files:['promise']},{at:29, files:['recognition']}], revision:'?v=5', fullCover:true, text:prixy8Lettering, alt:prixy8Alt,
+    lead:'Először a levest hozták. Aztán egy ágyat, tiszta ruhát, még a sasnak is külön tálat. Napok óta azon töröm a fejem, ki akarja ennyire, hogy erőre kapjak.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -194,6 +196,7 @@ track.addEventListener('pointerup',e=>{
 track.addEventListener('pointercancel',()=>{gesture=null});
 track.addEventListener('click',e=>{if(dragged&&e.detail)e.preventDefault()});
 function paper(n){
+  if(issue===historyComic)return historyComic.paper(n);
   const coverTitle=issue.fullCover?'':`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
   const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
     `<span class="letter ${type}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
@@ -202,12 +205,28 @@ function paper(n){
 const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
 function loadIssue(){
   const index=all('.issues a').findIndex(a=>a.hash===location.hash);
+  const historyMode=!$('#historia').hidden;
+  $('#reader-comments').hidden=historyMode;
+  $('#comic-back').setAttribute('aria-label',historyMode?'Vissza a főmenübe':'Vissza a képregényekhez');
   $('.shelf').hidden=index>=0;
   $('.hero').hidden=index<0;
   if(index<0){
     if(issue&&location.hash==='#kepregeny')$('.issues a[aria-current]')?.focus({preventScroll:true});
     issue=null;
     $('#comics').dataset.issue='shelf';
+    if(historyMode){
+      issue=historyComic;
+      lastPage=issue.length;
+      storageKey='forthura.comic.tortenelem';
+      reader.dataset.issue=issue.id;
+      reader.setAttribute('aria-label',issue.title+' – képregényolvasó');
+      $('.comic-bar h2').textContent='Forthura világa';
+      letteringToggle.hidden=false;
+      if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
+      nums=Array.from({length:lastPage+1},(_,n)=>n);
+      setSteps();
+      open(issue.start());
+    }
     return;
   }
   centerBook(index);
@@ -233,7 +252,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7'].includes(issue.id);
+  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7','prixy8'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';
@@ -248,9 +267,12 @@ function loadIssue(){
   if(!reduced.matches&&!$('#comics').hidden){
     $('#key-art').animate([{opacity:.5,transform:'scale(1.035)'},{opacity:1,transform:'scale(1)'}],{duration:480,easing:'ease-out'});
   }
-  $('#page-steps').innerHTML=nums.map(n=>`<button title="${pageName(n)}" aria-label="${pageName(n)}" data-step="${n}"></button>`).join('');
+  setSteps();
   resume();
   if(document.activeElement.closest('.issues'))$('.to-shelf').focus({preventScroll:true});
+}
+function setSteps(){
+  $('#page-steps').innerHTML=nums.map(n=>`<button title="${pageName(n)}" aria-label="${pageName(n)}" data-step="${n}"></button>`).join('');
 }
 function resume(){
   $('#resume').hidden=!(saved>1&&saved<=lastPage);
@@ -267,13 +289,14 @@ function render(n,animate=false){
   cursor=n;
   const a=startAt(n),b=two()&&a?Math.min(lastPage,a+1):a;
   const indices=b===a?[a]:[a,b];
-  if(a){
+  if(a&&issue!==historyComic){
     saved=cursor;
     try{localStorage.setItem(storageKey,saved)}catch{}
   }
   reader.classList.toggle('zoomed',big);
   papers.classList.toggle('duo',indices.length===2);
   papers.innerHTML=indices.map(paper).join('');
+  if(issue===historyComic)issue.update(cursor,indices);
   view.scrollTo(0,0);
   if(animate&&a!==old&&!reduced.matches){
     const forward=a>old;
@@ -291,6 +314,7 @@ function render(n,animate=false){
   spread.hidden=!wide.matches;
   label(spread,two()?'page':'book',two()?'Egyoldalas nézet':'Kétoldalas nézet');
   label(zoom,big?'zoomOut':'zoomIn',big?'Teljes oldal':'Nagyítás');
+  if(issue===historyComic)return;
   if(b<lastPage){
     const img=new Image();
     img.src=imagePath(b+1);
@@ -322,6 +346,10 @@ $('#comic-back').onclick=()=>{
   $('header').hidden=$('main').hidden=false;
   document.body.classList.remove('cinema');
   papers.replaceChildren();
+  if(issue===historyComic){
+    if(location.hash==='#tortenelem/'+cursor)location.hash='#kepregeny';
+    return;
+  }
   resume();
   returnFocus?.focus({preventScroll:true});
 };
@@ -329,6 +357,7 @@ $('#read').onclick=()=>open(1);
 $('#issue').onclick=()=>open(0);
 $('#resume').onclick=()=>open(saved);
 $('#browse').onclick=$('#comic-grid').onclick=()=>{
+  if(issue===historyComic)return issue.directory(open);
   openDetail(`<div class="page-menu"><h2 id="modalName">Oldalak</h2><div class="comic-thumbs">${nums.map(thumb).join('')}</div></div>`);
   all('.comic-thumbs button').forEach(btn=>btn.onclick=()=>{modal.close();open(+btn.dataset.sheetLink)});
 };
@@ -348,7 +377,7 @@ letteringToggle.onclick=()=>{
 wide.addEventListener('change',()=>{if(!reader.hidden)render(cursor)});
 let touch;
 view.addEventListener('touchstart',e=>{
-  touch=!big&&e.touches.length===1?e.touches[0]:null;
+  touch=!big&&e.touches.length===1&&!e.target.closest('button,select')?e.touches[0]:null;
 },{passive:true});
 view.addEventListener('touchend',e=>{
   if(!touch)return;
@@ -358,6 +387,7 @@ view.addEventListener('touchend',e=>{
 },{passive:true});
 papers.onclick=e=>{
   const sheet=e.target.closest('.paper');
+  if(issue===historyComic&&sheet&&issue.action(e.target,+sheet.dataset.sheet))return;
   if(!sheet||big)return;
   const rect=sheet.getBoundingClientRect();
   const x=(e.clientX-rect.left)/rect.width,y=(e.clientY-rect.top)/rect.height;

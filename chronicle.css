@@ -1,0 +1,197 @@
+#history {
+  --night: #0b0c18;
+  --rule: #82819d38;
+  --gutter: clamp(24px, 3.5vw, 68px);
+  color: #fffcf6;
+  background: radial-gradient(#aba8ff0b 1px, transparent 1.4px) 0 0/6px 6px,
+    radial-gradient(ellipse 75vw 950px at 10% 230px, #1a1b34, transparent), var(--night);
+  padding-bottom: 48px;
+}
+.chronicle-cover {
+  min-height: clamp(284px, 21vw, 420px);
+  padding: 38px var(--pad);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  background: linear-gradient(90deg, #080a1bdf, #0b0b1c75 29%, transparent 52%),
+    linear-gradient(0deg,#08091992,transparent 30%),
+    url(chronicle/egbolt.webp) center 44% / cover;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 6px 30px #03030a60;
+}
+.chronicle-cover .eyebrow { margin-left: 5px; box-shadow: 3px 3px #070914 }
+#chronicle-title {
+  font-size: clamp(80px, 7.4vw, 138px);
+  text-shadow: 3px 4px #a33a24, 6px 7px #090a19, 0 8px 26px #050619;
+  margin: .25em 0 14px;
+  line-height: 1;
+}
+.jump-present { font-size: clamp(14px,1vw,17px); font-weight: 800; text-shadow: 0 2px 6px #030418 }
+.jump-present svg { width: 28px; height: 28px; border: 1px solid; padding: 4px; border-radius: 50%; color: var(--gold) }
+.jump-present:hover { color: var(--gold); transform: translateY(2px) }
+.chronicle-top { margin: 12px 0 0 4px; color: var(--gold); font-weight: 800 }
+.chronicle-top:hover { color: white }
+.chronicle-layout {
+  display: grid;
+  grid-template-columns: clamp(270px, 22vw, 364px) minmax(0, 1fr);
+  gap: var(--gutter);
+  padding: clamp(32px,3vw,56px) var(--pad) 0;
+}
+.era-index {
+  position: sticky;
+  top: 16px;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+.era-index h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 0 0 16px 3px;
+  font-size: clamp(26px,2vw,34px);
+}
+.era-index h2 svg, .era-chooser svg { width: 24px; height: 24px; color: var(--gold) }
+.era-index h2::after { content: ''; height: 1px; background: var(--rule); flex: 1 }
+.era-links {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #494a63 transparent;
+}
+.era-links button {
+  position: relative;
+  width: 100%;
+  gap: clamp(10px,1vw,18px);
+  justify-content: flex-start;
+  text-align: left;
+  font-size: clamp(14px,1.04vw,17px);
+  font-weight: 750;
+  line-height: 1.3;
+  color: #cccede;
+  padding: clamp(7px,1vh,12px) 10px clamp(7px,1vh,12px) 13px;
+  border-bottom: 1px solid var(--rule);
+}
+.era-links img {
+  flex: none;
+  width: clamp(50px,4.1vw,72px);
+  aspect-ratio: 1.52;
+  object-fit: cover;
+  clip-path: polygon(10% 0,100% 0,90% 100%,0 100%);
+}
+.era-links button svg { visibility: hidden; width: 16px; height: 18px; margin-left: auto; stroke-width: 3 }
+.era-links button:hover { color: white; background: #ffffff0b }
+.era-links button:focus-visible { outline-offset: -3px }
+.era-links button[aria-current] {
+  background: linear-gradient(100deg,#ffcc3729,#ffcc3708);
+  color: var(--gold);
+  box-shadow: inset 3px 0 var(--gold);
+}
+.era-links button[aria-current] svg { visibility: visible }
+.era-chooser { display: none }
+.chronicle-era { scroll-margin-top: 20px; outline: none }
+.chronicle-era + .chronicle-era { margin-top: clamp(40px,5vw,80px) }
+.era-art {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  display: flex;
+  align-items: end;
+  min-height: 232px;
+  aspect-ratio: 3.4;
+  padding: clamp(20px,2.4vw,42px);
+  border: 2px solid #474661;
+  box-shadow: 5px 6px #060711;
+  background: #19192b;
+}
+.era-art img, .era-art::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.era-art::after {
+  content: '';
+  background: linear-gradient(14deg, #070717f5, #0808198c 29%, transparent 57%),
+    linear-gradient(0deg,#0b0d1d75,transparent 44%);
+}
+.era-caption .eyebrow { font-size: 12px; padding: 3px 10px; margin-left: 3px }
+.era-caption h2 { font-size: clamp(38px,3.8vw,68px); text-shadow: 3px 4px #090916, 0 1px 14px #000b; margin-top: 12px; text-wrap: balance }
+.era-events {
+  margin: 0 0 0 clamp(14px,2.4vw,42px);
+  padding: 12px 0 0 clamp(28px,2.6vw,48px);
+  position: relative;
+}
+.era-events::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -1px;
+  width: 2px;
+  background: linear-gradient(#ffce39a8 85%,transparent);
+}
+#timeline article { position: relative; padding: clamp(22px,2vw,36px) 0 }
+#timeline article + article { border-top: 1px solid var(--rule) }
+#timeline article::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--gold);
+  border: 3px solid var(--night);
+  box-shadow: 0 0 0 1px var(--gold), 0 0 16px #ffcf383d;
+  position: absolute;
+  left: calc(-1 * clamp(28px,2.6vw,48px));
+  top: calc(clamp(22px,2vw,36px) + 10px);
+  transform: translate(-50%,-50%) rotate(45deg);
+}
+#timeline small { display: block; color: var(--gold); font-size: clamp(12px,.85vw,14px); line-height: 20px }
+#timeline h3 { font: 400 clamp(29px,2.3vw,40px)/1.12 Bangers,Impact,sans-serif; letter-spacing: .04em; margin: 9px 0 10px; text-wrap: balance }
+#timeline p { font-size: clamp(16px,1.09vw,19px); line-height: 1.75; max-width: 84ch; color: #d3d5e5; text-wrap: pretty }
+#history footer { border-top: 1px solid var(--rule); padding-top: 24px; margin-inline: var(--pad); color: #afb0c4 }
+@media (max-width: 1000px) {
+  .chronicle-layout { grid-template-columns: minmax(0,1fr); gap: 18px; padding-top: 0 }
+  .era-index { z-index: 3; top: 0; margin: 0 calc(-1 * var(--pad)); padding: 10px var(--pad); background: #111223; border-bottom: 1px solid var(--rule) }
+  .era-index h2, .era-links { display: none }
+  .era-chooser { display: flex; align-items: center; gap: 12px; color: var(--gold) }
+  .era-chooser select { font: 800 16px Manrope,sans-serif; flex: 1; min-width: 0; width: 0; color: inherit; background: #111223; border: 0; height: 42px }
+  .chronicle-era { scroll-margin-top: 76px }
+  .era-art { aspect-ratio: 3; min-height: 218px }
+}
+@media (max-width: 740px) {
+  .chronicle-cover {
+    min-height: clamp(236px,54vw,302px);
+    justify-content: flex-end;
+    padding-block: 24px;
+    background: linear-gradient(32deg,#08091af7,#0a0a1a88 40%,transparent 66%),
+      url(chronicle/egbolt.webp) 33% center / cover;
+  }
+  .chronicle-cover .eyebrow { font-size: 10px; margin-left: 2px; padding: 3px 8px }
+  #chronicle-title { font-size: clamp(54px,13vw,80px); margin: 13px 0 10px }
+  .jump-present { font-size: 13px; gap: 6px }
+  .jump-present svg { width: 23px; height: 23px; padding: 3px }
+  .era-art { min-height: 194px; aspect-ratio: 2; padding: 16px }
+  .era-caption .eyebrow { font-size: 10px; padding: 2px 7px }
+  .era-caption h2 { font-size: clamp(30px,7vw,40px); margin-top: 9px }
+  .era-events { padding-top: 6px; margin-left: 10px }
+  #timeline p { line-height: 1.62 }
+  #timeline h3 { font-size: 27px }
+}
+@media (min-width:981px) and (max-width:1250px) {
+  body:has(#history:not([hidden])) > header nav { gap: 8px }
+  body:has(#history:not([hidden])) > header nav a { padding-inline: .44em; gap: 6px }
+}
+@media (min-width:741px) and (max-width:860px) {
+  body:has(#history:not([hidden])) > header { gap: 6px; padding-inline: 2vw }
+  body:has(#history:not([hidden])) > header .brand { font-size: 26px; gap: 5px }
+  body:has(#history:not([hidden])) > header nav { gap: 6px }
+  body:has(#history:not([hidden])) > header nav a { padding-inline: .5em; font-size: 13px }
+}
+@media (max-width:368px) {
+  body:has(#history:not([hidden])) > header .brand { font-size: 25px; gap: 4px }
+  body:has(#history:not([hidden])) > header nav a { padding-inline: .22em; font-size: 11px }
+}
