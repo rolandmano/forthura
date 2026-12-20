@@ -23,7 +23,7 @@ h1,h2,.brand,.gold,.outline,.issues strong,.portrait strong,.filters button{font
 header{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:clamp(72px,5.4vw,92px);padding:0 var(--pad);color:white;background:var(--ink);border-bottom:3px solid #070915}
 .brand{justify-self:start;gap:10px;font-size:clamp(32px,2.7vw,50px);transform:rotate(-3deg);text-shadow:2px 3px #993724}
 .brand img{width:1.28em}
-nav,.tools,.actions,.filters,.byline,.shelf-head{display:flex;align-items:center}
+nav,.tools,.actions,.filters,.byline{display:flex;align-items:center}
 nav{height:100%;gap:clamp(10px,1.3vw,26px)}
 nav a{font-weight:800;font-size:clamp(14px,1.08vw,18px);height:100%;padding-inline:1.25em;position:relative;isolation:isolate}
 nav a:before{content:'';position:absolute;inset:0;transform:skewX(-11deg);z-index:-1}
@@ -205,22 +205,40 @@ dialog:has(.profile){color:#f5f5ff;background:#16182d;border-color:#393c58;color
 :root{--head:clamp(72px,5.4vw,92px)}
 header{min-height:var(--head)}
 .shelf{
-  --width:min(21vw,34svh,530px);
+  --width:min(20.5vw,39svh,570px);
   display:flex;flex-direction:column;justify-content:center;align-items:center;
   min-height:calc(100svh - var(--head));padding:3svh 0 4svh;overflow:hidden;
-  color:white;position:relative;isolation:isolate;background:#060c23
+  color:white;position:relative;isolation:isolate;
+  background:#060c23 url(shelf-landscape.svg) center/100% 100% no-repeat
 }
-.shelf:before,.shelf:after{
-  content:'';position:absolute;inset:0 auto 0 0;width:58%;z-index:-1;
-  background:linear-gradient(#0b0b204f,transparent 45%,#08091c99),url(comic/panorama.webp) left center/auto 100% no-repeat;
-  mask-image:linear-gradient(90deg,black 56%,transparent)
+.shelf-sky{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  mask-image:linear-gradient(black 63%,transparent 84%)
 }
-.shelf:after{left:auto;right:0;background-position:right center;mask-image:linear-gradient(-90deg,black 56%,transparent)}
-.shelf-head{flex-direction:column;gap:1.75svh;margin-bottom:clamp(28px,4.7svh,76px)}
-.shelf-head small{display:flex;align-items:center;gap:16px;text-transform:uppercase;font-size:clamp(11px,1.4svh,18px);font-weight:800;letter-spacing:.3em;color:#ffe2a6;text-shadow:0 2px 6px #000}
-.shelf-head small:after,.shelf-head small:before{content:'';width:5em;height:1px;background:linear-gradient(90deg,transparent,#ffda85)}
-.shelf-head small:after{transform:rotate(180deg)}
-.shelf-head h1{font-size:clamp(44px,7svh,94px);transform:rotate(-2deg);letter-spacing:.055em;text-shadow:0 3px #a53d2d,0 6px 6px #000b}
+@media(max-aspect-ratio:6/5){
+  .shelf-sky{
+    mask-image:linear-gradient(black 60%,transparent 78%),linear-gradient(90deg,black 61%,transparent 80%);
+    mask-composite:intersect
+  }
+}
+.shelf-sky:before,.shelf-sky:after{content:'';position:absolute}
+.shelf-sky:before{
+  inset:-6%;background:url(shelf-starlight.svg) center/100% 100% no-repeat;
+  opacity:.64
+}
+.shelf-sky:after{
+  top:47%;left:50%;height:93%;aspect-ratio:1;translate:-50% -50%;
+  background:url(shelf-dial.svg) center/contain no-repeat;opacity:.65
+}
+@media(prefers-reduced-motion:no-preference){
+  .shelf-sky:before{animation:shelf-drift 23s ease-in-out infinite alternate}
+  .shelf-sky:after{animation:shelf-turn 240s linear infinite}
+  @keyframes shelf-drift{
+    from{transform:translate(-3%,1%);opacity:.48}
+    to{transform:translate(3%,-2%);opacity:.85}
+  }
+  @keyframes shelf-turn{to{transform:rotate(1turn)}}
+}
 .issues{
   width:100%;display:grid;grid-template-columns:var(--width);justify-content:center;
   touch-action:pan-y pinch-zoom;user-select:none;isolation:isolate
@@ -265,12 +283,14 @@ header{min-height:var(--head)}
   @keyframes shelf-arrive{from{opacity:0}to{opacity:1}}
 }
 .shelf-controls,.shelf-steps{display:flex;align-items:center;justify-content:center}
-.shelf-controls{gap:clamp(16px,2vw,40px);margin-top:clamp(20px,3.8svh,65px)}
+.shelf-controls{width:94%;gap:clamp(16px,2vw,40px);margin-top:clamp(20px,3.8svh,65px)}
+.shelf-controls .round{flex:none}
+.shelf-steps{min-width:0}
 .shelf-controls .round{width:clamp(44px,5.6svh,64px);border-color:#ffdb827d;color:#ffeab3;box-shadow:0 3px 14px #0007}
 .shelf-controls .round:hover{color:var(--ink);background:var(--gold)}
 .shelf-controls .round svg{width:55%;height:55%}
-.shelf-steps button{width:clamp(30px,2.4vw,48px);height:44px}
-.shelf-steps button:before{content:'';width:9px;height:9px;background:#0b0c1bba;border:1.5px solid #fff4daba;transform:rotate(45deg)}
+.shelf-steps button{width:clamp(30px,2.4vw,48px);height:44px;min-width:0}
+.shelf-steps button:before{content:'';width:min(9px,.8vw);aspect-ratio:1;flex:none;background:#0b0c1bba;border:1px solid #fff4daba;box-sizing:border-box;transform:rotate(45deg)}
 .shelf-steps button:is(:hover,[aria-pressed=true]):before{background:var(--gold);border-color:#fff1b3;box-shadow:0 0 12px #ffbb477a;transform:rotate(45deg) scale(1.24)}
 .shelf-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .filters,.profile-links{flex-wrap:wrap}
@@ -289,8 +309,6 @@ header{min-height:var(--head)}
 
 
   .filters button{min-width:0;font-size:clamp(12px,3.55vw,17px)}
-  .shelf-steps{max-width:calc(100vw - 136px)}
-  .shelf-steps button{width:30px;min-width:0}
 }
 .profile-links{gap:0 12px}
 .profile-links a{padding-inline:.8em;font-size:18px}
@@ -353,47 +371,37 @@ header{min-height:var(--head)}
   .actions button{padding-inline:.85em}
 }
 @media(max-width:1050px){
-  .shelf{--width:min(34vw,35svh)}
+  .shelf{--width:min(34vw,39svh)}
   .issues a[data-offset$="2"]{opacity:0;pointer-events:none}
 }
 @media(max-width:740px){
   :root{--head:105px}
-  .shelf{--width:min(63vw,36svh);background:linear-gradient(transparent 8%,#060b22a8 24%,#060b22 45%,#07091c 90%,#11192f),url(comic/panorama.webp) center top/100% auto no-repeat,#07091c}
-  .shelf:before,.shelf:after{display:none}
-  .shelf-head{text-shadow:0 2px 6px #000}
-  .shelf-head{margin:2svh 0 3svh}
-  .shelf-head h1{font-size:clamp(36px,10vw,55px)}
+  .shelf{--width:min(66vw,38svh)}
+  .shelf-steps button:before{width:max(3px,.85vw)}
+  .shelf-steps button[aria-pressed=true]:before{width:6px}
   .issues a[data-offset="-1"]{--x:-91%}
   .issues a[data-offset="1"]{--x:91%}
   .issues a:not([data-offset="0"]) .book-label{visibility:hidden}
   .issues a{gap:clamp(17px,2.4svh,30px)}
   .book-label{font-size:clamp(13px,3.8vw,20px);gap:.45em}
   .book-label svg{width:1em}
-  .shelf-head small{font-size:10px}
-  .shelf-head small:after,.shelf-head small:before{width:9vw}
   .to-shelf{position:absolute;top:10px;left:var(--pad);background:#07091fd9;padding:7px 12px 7px 6px;border-radius:3px;margin:0;font-size:13px}
   :is([data-issue=ginerva],[data-issue=prixy2],[data-issue=rod],[data-issue=lilly2],[data-issue=danzoo2],[data-issue=prixy3],[data-issue=thoros],[data-issue=ginerva2],[data-issue=lilly3],[data-issue=rod2],[data-issue=danzoo3],[data-issue=thoros2],[data-issue=ginerva3],[data-issue=lilly4]) .to-shelf{width:42px;height:42px;padding:0;gap:0;font-size:0;border-radius:50%}
   .hero:before{background:linear-gradient(transparent min(43vw,222px),#0b0c1b min(75vw,380px))}
   .issue-info{margin-top:max(-16vw,-70px)}
 }
 @media(max-width:740px) and (max-height:745px){
-  .shelf{--width:min(60vw,30svh);padding-block:10px}
-  .shelf-head{margin:0 0 20px;gap:8px}
+  .shelf{--width:min(64vw,36svh);padding-block:10px}
   .shelf-controls{margin-top:16px}
 }
 @media(max-height:545px) and (min-aspect-ratio:4/3){
   .shelf{--width:min(21vw,29svh);padding-block:8px}
-  .shelf-head{margin:0 0 14px;gap:4px}
-  .shelf-head h1{font-size:32px}
   .issues a{gap:14px}
-  .shelf-controls{position:absolute;inset:55% 4vw auto;margin:0;justify-content:space-between;pointer-events:none;z-index:5}
+  .shelf-controls{position:absolute;inset:50% 4vw auto;width:auto;margin:0;justify-content:space-between;pointer-events:none;z-index:5}
   .shelf-controls .round{pointer-events:auto}
   .shelf-steps{display:none}
-  .book-label{font-size:clamp(10px,2.7svh,13px)}
+  .book-label{font-size:clamp(10px,2.7svh,13px);white-space:nowrap;gap:.45em}
   .issues a:not([data-offset="0"]) .book-label{visibility:hidden}
-}
-@media(max-height:405px) and (min-aspect-ratio:4/3){
-  .shelf-head small{display:none}
 }
 
 

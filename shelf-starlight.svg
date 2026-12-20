@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <defs>
+    <linearGradient id="veil" x2="0" y2="1">
+      <stop stop-color="#9582df" stop-opacity="0"/>
+      <stop offset=".76" stop-color="#879cfa" stop-opacity=".1"/>
+      <stop offset="1" stop-color="#959bff" stop-opacity=".38"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop stop-color="#fff5c8" stop-opacity=".7"/>
+      <stop offset="1" stop-color="#f8a255" stop-opacity="0"/>
+    </radialGradient>
+    <g id="spark">
+      <circle r="12" fill="url(#shine)"/>
+      <path fill="#fff1d2" d="M0-10Q1-1 7 0 1 1 0 10-1 1-7 0-1-1 0-10"/>
+    </g>
+    <pattern id="dust" width="533" height="367" patternUnits="userSpaceOnUse" patternTransform="rotate(19)">
+      <use href="#spark" transform="translate(78 103) scale(.8)"/>
+      <use href="#spark" transform="translate(371 228) scale(.51)"/>
+      <use href="#spark" transform="translate(461 62) scale(.45)"/>
+      <use href="#spark" transform="translate(225 298) scale(.42)"/>
+      <path fill="none" stroke="#d7cff7" stroke-width=".6" opacity=".23" d="M78 103l34 27 16-38 42-11m291-19-48 59 12 62-54 45-22 8"/>
+      <g fill="#e1dffa">
+        <circle cx="112" cy="130" r="1.6"/><circle cx="128" cy="92" r="1.1"/><circle cx="170" cy="81" r="2"/>
+        <circle cx="413" cy="121" r="1.7"/><circle cx="425" cy="183" r="1.4"/><circle cx="349" cy="236" r="1"/>
+        <circle cx="282" cy="58" r="1"/><circle cx="300" cy="190" r="1.3"/><circle cx="46" cy="240" r="1.2"/>
+        <circle cx="156" cy="273" r=".8"/><circle cx="486" cy="284" r="1.3"/><circle cx="377" cy="326" r=".8"/>
+      </g>
+    </pattern>
+  </defs>
+  <svg width="100%" height="100%" viewBox="0 0 1800 900" preserveAspectRatio="none">
+    <g fill="url(#veil)">
+      <path d="M0 0h1000Q650 55 485 156T0 339Z"/>
+      <path d="M0 0h920Q739 20 469 145T0 276Z" opacity=".65"/>
+      <path d="M1800 0H830q190 14 430 153t540 169Z"/>
+      <path d="M1800 0H1000q203 51 318 127t482 126Z" opacity=".5"/>
+    </g>
+  </svg>
+  <rect width="100%" height="87%" fill="url(#dust)"/>
+</svg>
