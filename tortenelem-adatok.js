@@ -205,7 +205,7 @@ const historyVolumes = [
         "art": "korona",
         "caption": "Az aranykoszorú és a fehér márványtrón",
         "text": [
-          "Amikor Limpia kapui megnyíltak, I. Ranekton Valkűr foglalt helyet a márványtrónon. Rózsa aranykoszorút helyezett a fejére. Luminiel és Aurelioth hazatért az égbe.",
+          "Elyra férje, Rioderos Valkűr I. Ranekton néven foglalt helyet Limpia márványtrónján. Rózsa aranykoszorút helyezett a fejére. Luminiel és Aurelioth hazatért az égbe.",
           "A király helytartókat küldött a kontinens uradalmaiba. Ranekton a palota minden árnyékában Elyrát látta. Saját gyermekeitől is elfordult.",
           "Rózsa tanította meg őket harcolni és uralkodni. Megeskette őket, hogy mindig Meredy fényében vezetik majd a népet. Ranekton végül önkezével vetett véget életének. A koronát lányára hagyta."
         ]
@@ -216,7 +216,7 @@ const historyVolumes = [
         "art": "kockak/16-2",
         "caption": "Az aranyhadsereg katonái",
         "text": [
-          "A huszonöt éves Rioderos Valkűr olyan jószívű volt, hogy szinte minden kérésre igent mondott. A helytartók ekkor már saját koronára vágytak. Rózsa és az első mestertanács felállította az aranyhadsereget. A lázadókat leverték, a helytartók helyére hű embereket ültettek.",
+          "Ranekton lánya huszonöt évesen örökölte a trónt. A királynét Rioderos Valkűr néven emlegették. Olyan jószívű volt, hogy szinte minden kérésre igent mondott. A helytartók ekkor már saját koronára vágytak. Rózsa és az első mestertanács felállította az aranyhadsereget. A lázadókat leverték, a helytartók helyére hű embereket ültettek.",
           "Razendén megalakult a Mágikus Rend, hogy érvényt szerezzen Ozyak törvényeinek. Limpia fogadta a követeit.",
           "Rioderos és Benjamin Braveford két fia a hadvezéri pályát választotta. A királyné nyolcvanadik születésnapján lányát, Sinarsát koronázták meg."
         ],
@@ -879,7 +879,7 @@ const historyVolumes = [
         "art": "tuzfeszek",
         "caption": "A Főnix Trón és a lakóvájatok",
         "text": [
-          "A Bukás óta ötvenöt év telt el. A hatvanéves Lorena Heart vezeti a barlangvilágot. A régi házak megőrizték rangjukat, de ma már a lakófülke mélységéből is megmondható, ki milyen előkelő. A lávához legközelebb a legnagyobb urak élnek.",
+          "Lavos befagyása óta ötvenöt év telt el. A hatvanéves Lorena Heart vezeti a barlangvilágot. A régi házak megőrizték rangjukat, de ma már a lakófülke mélységéből is megmondható, ki milyen előkelő. A lávához legközelebb a legnagyobb urak élnek.",
           "A felső vájatokban egész családok osztoznak a szűk helyen. Az élelem és a tiszta víz jegyre jár.",
           "A mindennapi túlélést biztosító iparosok és mágusok közül sokan megkérdőjelezik a régi rendet. A mélyben lázadás tört ki."
         ]

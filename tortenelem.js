@@ -42,17 +42,20 @@ const historyComic = (() => {
   function picture(key,alt='') {
     return `<img draggable="false" alt="${alt}" src="${src(key)}">`;
   }
-  function panel([image,line,speech,effect],page,levels) {
-    const [left,right]=Array.isArray(speech)?speech:[null,speech];
+  function bubble([speaker,words,offscreen],tail) {
+    const name=speaker?`<span class="hc-speaker">${speaker}</span> `:'';
+    return `<span class="letter hc-speech ${tail}${offscreen?' hc-offscreen':''}">${name}${words}</span>`;
+  }
+  function panel([image,line,[left,right]=[],effect],page,levels) {
     return `<span class="hc-panel">
+      <span class="letter box hc-caption">${line}</span>
       <span class="hc-art">
         ${picture(image,image===page.art?page.caption:'')}
-        ${left?`<span class="letter hc-speech tr">${left}</span>`:''}
-        ${right?`<span class="letter hc-speech tl">${right}</span>`:''}
+        ${left?bubble(left,'tr'):''}
+        ${right?bubble(right,'tl'):''}
         ${effect?`<span class="letter fx">${effect}</span>`:''}
         ${levels}
       </span>
-      ${line?`<span class="letter box hc-caption">${line}</span>`:''}
     </span>`;
   }
   function paper(n) {
@@ -152,7 +155,8 @@ const historyComic = (() => {
       <div class="hc-results"></div></div>`);
     const input=get('input'),filter=get('.hc-search button'),results=get('.hc-results');
     const search=pages.map((p,i)=>fold([volumeName(p.group),p.title,p.date,p.caption,...p.text,
-      ...historyPanels[i].frames.flatMap(f=>f.slice(1).flat()),...(p.notes||[]).flat(),
+      ...historyPanels[i].frames.flatMap(([,line,voices=[],effect])=>
+        [line,effect,...voices.filter(Boolean).flatMap(([name,words])=>[name,words])]),...(p.notes||[]).flat(),
       ...(p.feature==='cities'?cities:p.feature==='family'?siblings:[]).flat()].join(' ')));
     function refresh(){
       const term=fold(input.value.trim()),only=filter.getAttribute('aria-pressed')==='true';
