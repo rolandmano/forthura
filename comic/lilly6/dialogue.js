@@ -138,7 +138,7 @@ const lilly6Lettering = [
   ],
   [
     ["east",34,3,30,"Rod is így nőtt föl?"],
-    ["east long",3,38,47,"Rod pontosan tudja, melyik lépcsőfoknál előzött meg bennünket a családod. Ha rajta múlik, a gyerekei már onnan indulnak tovább."],
+    ["east long",3,38,47,"Rod? Ha az öcsémen múlik, még az unokáink is ezen a mesén nőnek fel."],
     ["box dark",4,72,44,"Pár éjszaka alatt Ivan elmondta, mire várt a családja a Valkűrök bukása óta. A Thodorokban hát nem csalódtam."]
   ],
   [
