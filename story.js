@@ -308,8 +308,40 @@ const cast = [
   [41,"sunnychildren","Az udvaron játszó gyerekek","Thoros álma a békéről","Egyikük mezítláb szalad, a másik egy kendőt húz maga után. Az utca végén tárva-nyitva áll a kapu."],
   [42,"teaboy","A teát hozó fiú","Reggeli Égtoronyban","A rács elé teszi a tálcát, aztán hátrébb húzódik. Megvárja, amíg Prixy magától nyúl a csészéért."],
   [43,"serila","Serila","A Boszorkányerdő lakója","Futóbab kúszik a kunyhója ereszéig. Amikor az ajtó kinyílik, Serila még egy csészét tesz az asztalra. A herceget már a nevén szólítja."],
-  [43,"palacevoice","A hang az ajtó mögül","Éjszakai levéldiktálás","A király hajnalig vár választ. Mielőtt a levél útnak indul, a diktáló még egyszer hallani akarja az utolsó mondatot."]
+  [43,"palacevoice","A hang az ajtó mögül","Éjszakai levéldiktálás","A király hajnalig vár választ. Mielőtt a levél útnak indul, a diktáló még egyszer hallani akarja az utolsó mondatot."],
+  [44,"nightwatch","Éjjeli őr","A Fellegvár főterének őre","A lámpását az arcokhoz emeli. Lillynek feltűnik, hogy az őr egyszer sem néz le a kövekre, ahol Olivia a herceget látta."]
 ];
+const lilly6Profiles={
+  "lilly": {
+    "role": "Olivia anyja",
+    "bio": "Még a kislányát látja maga előtt, amikor Olivia a karjába bújik. Aztán észreveszi, hová néz a lánya, miközben a toronyról mesél."
+  },
+  "olivia": {
+    "role": "Lilly középső lánya",
+    "bio": "Két kő találkozásánál áll meg. A párkányról nézve egészen biztos volt benne, hogy itt fogják megtalálni Danzoót."
+  },
+  "danzoo": {
+    "role": "Az eltűnt herceg",
+    "bio": "Olivia szerint a herceg elé állt, amikor Liona rájuk támadt. Lilly egyetlen dolgot szeretne biztosan tudni. Mit látott a lánya a zuhanás után?"
+  },
+  "liona": {
+    "role": "Danzoo ikernővére",
+    "bio": "Olivia történetében Liona a párkánynál áll. Lilly épp csak elképzeli a jelenetet, és már tudni véli, hogyan ítélne a lány fölött Uther."
+  },
+  "uther": {
+    "role": "Forthura királya",
+    "bio": "A hálószobáját máskor ketten őrzik. Ma éjjel a két falilámpa között egyetlen lándzsát sem látni."
+  },
+  "julianna": {
+    "name": "Julianna Thodor",
+    "role": "Rod lánya",
+    "bio": "A gyertyafényben egy vörös tincs hullik a király csuklójára. Lilly közelebb hajol, hogy a hajtövét is lássa."
+  },
+  "ivan": {
+    "role": "Rod bátyja",
+    "bio": "A poharában alig maradt bor, mire eljutott a történetben a Valkűrök bukásáig. Lillynek arra is volt ideje, hogy Rod felől kérdezze."
+  }
+};
 const danzoo6Profiles={
   "danzoo": {
     "role": "Liona ikeröccse",
@@ -909,5 +941,6 @@ const events = [
   ['2210 · A harmadik nyár','Három gyertya','Lilly a Völgybe érkező menekülteknek kér segítséget. A templom lépcsőjén Julianna két szekér gabonát ajánl fel. Másnap reggel a palota hátsó udvarán egyetlen, foltos ponyvájú kocsi várakozik.',40],
   ['2210 · A harmadik nyár','Ugyanaz az ég','Ashay három túlélője Nuvillában húzza meg magát éjszakára. Pirter a királynak vinné a hírt. Thoros Télkikötő felé indulna, de a Völgy kapujánál Rayos utána szól.',41],
   ['2210 · A harmadik nyár','A saját szememmel','Égtorony mélyén Prixy már a napok számát is elvesztette. Egy éjjel Flora bátyja ül le a cellája elé. Miközben Prixy a hercegnő utolsó látogatásáról mesél, a felvigyázó is hallja minden szavát.',42],
-  ['2210 · A harmadik nyár','Csak te','Az őrség lámpásai még mindig a palotaudvaron járnak. Danzoo a tetőn keresné Lionát, ahol annyi reggelt töltöttek együtt. A lépcsőhöz már Olivia is követi.',43]
+  ['2210 · A harmadik nyár','Csak te','Az őrség lámpásai még mindig a palotaudvaron járnak. Danzoo a tetőn keresné Lionát, ahol annyi reggelt töltöttek együtt. A lépcsőhöz már Olivia is követi.',43],
+  ['2210 · A harmadik nyár','A zárt ajtó','Olivia az éjszaka közepén fölveri az anyját. Azt mondja, látta Danzoót lezuhanni a toronyból. Lilly megkéri, hogy mutassa meg, hová esett a herceg.',44]
 ];

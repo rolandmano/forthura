@@ -302,3 +302,17 @@
   background:radial-gradient(ellipse,#ffe2a006 52%,#83410c38 100%);
 }
 :is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/20."],[src^="comic/danzoo6/thumb-20."]))::before{height:22.85%}
+
+[data-issue=lilly6] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=lilly6] #key-art{object-position:74% 50%}
+@media(min-width:741px){
+ [data-issue=lilly6] #key-art{max-height:41vw;margin-block:auto;mask-image:linear-gradient(transparent,#000 7% 84%,transparent)}
+ [data-issue=lilly6] #title-art{max-width:80%}
+ [data-issue=lilly6] .issue-info p{max-width:min(28em,36vw)}
+}
+@media(max-width:740px){[data-issue=lilly6] #key-art{height:min(68vw,380px);object-position:80% 50%}}
+[data-issue=lilly6] .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+[data-issue=lilly6] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=lilly6] .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+[data-issue=lilly6] .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
+[data-issue=lilly6] .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}

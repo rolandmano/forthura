@@ -44,6 +44,7 @@ const issueLink=i=>issueLinks[i].hash;
 const castFilters=all('.filters button');
 const issueLabel=i=>castFilters[i+1].textContent;
 const laterIssues={
+  ivan:[44],
   pitwolf:[43],
   nestshadows:[42],
   woundedleaf:[41,43],
@@ -112,13 +113,13 @@ const laterIssues={
   anhurt:[21],
   berington:[21,25,26,31,32,38],
   joko:[20],
-  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43],
-  liona:[5,9,12,15,17,18,20,24,27,33,36,40,43],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
-  lilly:[8,12,13,15,17,18,27,40,41],mangus:[8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43],frostans:[8,15,17,18,24],walter:[8,21],
+  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44],
+  liona:[5,9,12,15,17,18,20,24,27,33,36,40,43,44],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
+  lilly:[8,12,13,15,17,18,27,40,41,44],mangus:[8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
   prixy:[6,10,14,19,30,32,37,42],ahel:[6,10,19,30,32,37],rohendar:[6,10],florentos:[6,10,19,30],
   divine:[10,32,37,42],silverguard:[10],rohan:[10,14,19,30,32,37,42],noel:[10,32],eagleriders:[10,12,14,30,31],meredy:[10,13,14,16,21,24,34,40],dolor:[10,14,32],
   ered:[11,15,18,32,40],ashlord:[26,31,32,38,41],den:[11,18,21,25,26,31,32,38],holden:[11,14,16,17,21,22,24,25,26,27,31,32,38],rod:[11,12,14,17,18,21,24,25,26,31,32,38],
-  julianna:[12,14,18,21,25,31,38,40],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
+  julianna:[12,14,18,21,25,31,38,40,44],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
   aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
   silverfour:[14,21],assassin:[14],mages:[14],
   tavernguards:[15],leva:[15,21,34,43],
@@ -128,6 +129,7 @@ const laterIssues={
 };
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter){
+  if(filter===45)return portraitPath(id,41);
   if(filter===44){
     if(id==='danzoo')return portraitPath(id,40);
     if(id==='thoros')return portraitPath(id,42);
@@ -184,7 +186,8 @@ function portraitPath(id,filter){
   if((filter===7||filter===11)&&(id==='prixy'||id==='ahel'))return `cast/${id}-${filter}.webp`;
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
-const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles};
+const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles};
+const castById=new Map(cast.map(profile=>[profile[1],profile]));
 function showCast(filter){
   castFilters.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===filter));
   const profiles=chapterProfiles[filter] ?? {};
@@ -211,16 +214,26 @@ castFilters.forEach((btn,i)=>btn.onclick=()=>showCast(i));
 $('#portraits').onclick=e=>{
   const btn=e.target.closest('button');
   if(!btn)return;
-  const [chapter,id,,,bio]=cast[btn.dataset.index];
-  const role=btn.querySelector('small').textContent;
-  const desc=chapterProfiles[$('#portraits').dataset.filter]?.[id]?.bio ?? bio;
-  const name=btn.querySelector('strong').textContent;
+  const [,id]=cast[btn.dataset.index];
+  openCastProfile(id,{
+    filter:$('#portraits').dataset.filter,
+    role:btn.querySelector('small').textContent,
+    name:btn.querySelector('strong').textContent,
+    portrait:btn.querySelector('img').getAttribute('src')
+  });
+};
+function openCastProfile(id,{filter=0,name,role,portrait}={}){
+  const [chapter,,baseName,baseRole,bio]=castById.get(id);
+  const desc=chapterProfiles[filter]?.[id]?.bio ?? bio;
   openDetail(`<article class="profile">
-    <img src="${btn.querySelector('img').getAttribute('src')}" alt="">
-    <div><small>${role}</small><h2 id="modalName">${name}</h2><p>${desc}</p>
+    <img src="${portrait ?? portraitPath(id,filter)}" alt="">
+    <div><small>${role ?? baseRole}</small><h2 id="modalName">${name ?? baseName}</h2><p>${desc}</p>
     <div class="profile-links">${appearances(chapter,id).map(i=>`<a class="gold" href="${issueLink(i)}">${icon('book')}${issueLabel(i)}</a>`).join('')}</div></div>
   </article>`);
-};
+}
+const castMenu=all('.cast-menu a');
+const familyRoute=castMenu[1].hash;
+const renderFamilyTree=setupFamilyTrees({base:familyRoute,profiles:castById,portraitPath,openProfile:openCastProfile,issueLinks,issueLabel});
 $('#timeline').innerHTML=events.map(([era,name,text,chapter],i)=>`
   <article>
     <small>${era}</small>
@@ -229,11 +242,20 @@ $('#timeline').innerHTML=events.map(([era,name,text,chapter],i)=>`
     ${chapter==null?'':`<a href="${issueLink(chapter)}">${issueLabel(chapter)} ${icon('right')}</a>`}
   </article>`).join('');
 function route(){
-  const index=Math.max(0,all('nav a').findIndex(a=>a.hash===location.hash.split('/')[0]));
+  const mainLinks=all('body > header > nav > a');
+  const [section,subpage,familyId]=location.hash.split('/');
+  const index=Math.max(0,mainLinks.findIndex(a=>a.hash===section));
+  const showFamilies=`${section}/${subpage}`===familyRoute;
   if(modal.open)modal.close();
   if(!$('#comic-reader').hidden)$('#comic-back').click();
-  all('nav a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  mainLinks.forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   all('main>section').forEach((s,i)=>s.hidden=i!==index);
+  castMenu.forEach((a,i)=>i===Number(showFamilies)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  $('#cast-title').textContent=showFamilies?'Családfák':'Szereplők';
+  $('#cast-profiles').hidden=showFamilies;
+  $('#family-trees').hidden=!showFamilies;
+  if(showFamilies)renderFamilyTree(familyId);
+  else if(document.fullscreenElement?.id==='family-viewer')document.exitFullscreen();
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
