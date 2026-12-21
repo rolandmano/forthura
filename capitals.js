@@ -71,7 +71,7 @@ const capitals={
       ["Alsó híd",19,76]
     ]],
   kincs:["Kincs Város","Kincs Város","dusk",84,26,
-    "Az Alkony Föld déli partján a folyó a kikötő kellős közepén ömlik a tengerbe. A rakpart fölött aranyban úszik a piac, alatta a sziklákba vájt járatokban az alvilág kereskedik.",[
+    "Az Alkony Föld déli partján a folyó a kikötő kellős közepén ömlik a tengerbe. A nyirkos vasrakpart fölött lilás köd lepi el az éjszakai piacot. A sziklákba vájt járatokban az alvilág kereskedik.",[
       ["Kincstár",30,11],
       ["Éjszakai piac",28,40],
       ["Folyóhíd",51,52],

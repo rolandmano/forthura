@@ -1,34 +1,78 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 148" role="img">
-<title>Főváros</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 296" role="img" aria-labelledby="name">
+<title id="name">Arkanória – a vörös torony és a magasvasút</title>
 <style id="still">
-@keyframes float{to{transform:translateY(-3.3px)}}
-@keyframes pulse{to{transform:scale(1.055);filter:brightness(1.3)}}
-@keyframes spread{to{transform:scale(1.04,.83) translateY(-2px)}}
-@keyframes spark{50%{opacity:.04}75%{opacity:1}}
-@keyframes turn{to{transform:rotate(360deg)}}
-@keyframes sweep{0%,55%{transform:translateX(-140px)}100%{transform:translateX(180px)}}
-.float,.pulse,.spread,.spark,.turn,.sweep{animation:float 2.4s ease-in-out infinite alternate}
-.pulse{animation-name:pulse}.spread{animation-name:spread}.turn{animation:turn 29s linear infinite}.spark{animation-name:spark;animation-duration:1.55s}.sweep{animation:sweep 6.3s ease-in-out infinite}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.sweep{display:none}}
-svg:has(:target) *{animation:none!important}svg:has(:target) .sweep{display:none}
+  @keyframes signal{50%{opacity:.42}}
+  @keyframes transit{to{stroke-dashoffset:-212}}
+  @media (prefers-reduced-motion:no-preference){
+    #still:not(:target) ~ .lights{animation:signal 2.8s ease-in-out infinite}
+    #still:not(:target) ~ .train{animation:transit 3.8s linear infinite}
+  }
 </style>
 <defs>
-<linearGradient id="metal" x1="0" x2=".28" y1="0" y2="1"><stop offset="0" stop-color="#ff4bfc"/><stop offset="0.25" stop-color="#fffaff"/><stop offset="0.5" stop-color="#16fbff"/><stop offset="0.75" stop-color="#8e47da"/><stop offset="1" stop-color="#fa3fa3"/></linearGradient>
-<linearGradient id="silver" x1="0" x2=".28" y1="0" y2="1"><stop offset="0" stop-color="#91c8ff"/><stop offset="0.3333333333333333" stop-color="#ffffff"/><stop offset="0.6666666666666666" stop-color="#dceaff"/><stop offset="1" stop-color="#778ec8"/></linearGradient>
-<linearGradient id="gem" x1="0" x2=".28" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.5" stop-color="#ff44cb"/><stop offset="1" stop-color="#781884"/></linearGradient>
-<linearGradient id="field" x1="0" x2=".28" y1="0" y2="1"><stop offset="0" stop-color="#541490"/><stop offset="0.5" stop-color="#15132c"/><stop offset="1" stop-color="#541490"/></linearGradient>
-<clipPath id="crop"><path d="M60 14Q77 29 111 27L108 77Q106 115 60 141Q14 115 12 77L9 27Q43 29 60 14Z"/></clipPath></defs>
-<path d="M60 14Q77 29 111 27L108 77Q106 115 60 141Q14 115 12 77L9 27Q43 29 60 14Z" stroke="#0a0920" stroke-width="8" fill="#12142c"/>
-<path d="M60 14Q77 29 111 27L108 77Q106 115 60 141Q14 115 12 77L9 27Q43 29 60 14Z" stroke="url(#metal)" stroke-width="5" fill="url(#field)"/>
-<g clip-path="url(#crop)">
-<g transform="translate(60 74)" class=""><g transform="rotate(0)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(25.714285714285715)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(51.42857142857143)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(77.14285714285714)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(102.85714285714286)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(128.57142857142858)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(154.28571428571428)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(180)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(205.71428571428572)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(231.42857142857142)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(257.14285714285717)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(282.85714285714283)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(308.57142857142856)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="rotate(334.2857142857143)" class=""><path d="M0 0L-8-72H8Z" fill="#ffffff10" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g></g>
-<g transform="translate(6 7) scale(.9)" class=""><path d="M60 14Q77 29 111 27L108 77Q106 115 60 141Q14 115 12 77L9 27Q43 29 60 14Z" fill="none" stroke="#00fffe" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></g>
-<g transform="translate(8 10) scale(.866)" class=""><path d="M60 14Q77 29 111 27L108 77Q106 115 60 141Q14 115 12 77L9 27Q43 29 60 14Z" fill="none" stroke="#0007" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round"/></g>
-<g transform="translate(60 74)" class=""><path d="M-28 19L-25-8 -13-20 -13 19Z" fill="#00efff" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><path d="M-22 19L-20-4 -16-9 -16 19Z" fill="#193686" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><g transform="scale(-1 1)" class=""><path d="M-28 19L-25-8 -13-20 -13 19Z" fill="#00efff" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><path d="M-22 19L-20-4 -16-9 -16 19Z" fill="#193686" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/></g><path d="M-10 23L-6-21 4-39 10 23Z" fill="#ff49c9" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><path d="M-4 22L1-27 5 22Z" fill="url(#silver)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><g transform="" class="float"><ellipse cy="-6" rx="37" ry="7" stroke="#ff67e6" fill="none" stroke-width="3"/><ellipse cy="-6" rx="37" ry="7" stroke="white" fill="none" stroke-width="1"/></g><g transform="translate(2 -28) scale(0.7)" class="spark"><path d="M0-12L2-2 9 0 2 2 0 12 -2 2 -9 0 -2 -2Z" fill="#ffffea" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g></g>
-<g transform="" class="sweep"><path d="M0 0H19L-30 145H-49ZM26 0H32L-17 145H-23Z" fill="#ffffff40" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g>
+  <linearGradient id="steel" x2=".24" y2="1">
+    <stop stop-color="#f8ffff"/><stop offset=".18" stop-color="#758390"/>
+    <stop offset=".34" stop-color="#d8e6ed"/><stop offset=".49" stop-color="#45515f"/>
+    <stop offset=".67" stop-color="#202531"/><stop offset=".84" stop-color="#d6e0e5"/><stop offset="1" stop-color="#4c5363"/>
+  </linearGradient>
+  <linearGradient id="scarlet" x2="0" y2="1">
+    <stop stop-color="#ffb483"/><stop offset=".35" stop-color="#ff3425"/><stop offset=".75" stop-color="#ee0717"/><stop offset="1" stop-color="#790515"/>
+  </linearGradient>
+  <radialGradient id="enamel"><stop stop-color="#74111a"/><stop offset=".7" stop-color="#230e16"/><stop offset="1" stop-color="#090e16"/></radialGradient>
+  <pattern id="mesh" patternUnits="userSpaceOnUse" width="9" height="9"><path d="M0 9L9 0" stroke="#fff" opacity=".07" stroke-width="2"/></pattern>
+  <path id="face" d="M120 32L158 53 214 63 205 161 187 198 158 231 120 259 82 231 53 198 35 161 26 63 82 53Z"/>
+  <g id="half">
+    <!-- Layered armor and three recessed vents -->
+    <path d="M7 39L73 46 94 27 82 61 34 71 29 142 17 130Z" fill="url(#steel)" stroke="#0a0b10" stroke-width="4"/>
+    <path d="M7 39L34 71 82 61 74 53Z" fill="#222831"/>
+    <path d="M16 53L29 69 26 117 21 107Z" fill="#d41d20"/>
+    <path d="M12 43L71 49 78 54 28 59Z" fill="#e1edf4"/>
+    <path d="M10 123L34 145 46 181 28 165Z" fill="url(#steel)" stroke="#0a0b10" stroke-width="3"/>
+    <path d="M18 132L31 146 37 162 25 151Z" fill="#ff3028"/>
+    <path d="M28 178L54 196 89 236 99 259 53 224Z" fill="url(#steel)" stroke="#0a0b10" stroke-width="3"/>
+    <path d="M34 185L56 207 85 239 59 222Z" fill="#96121c"/>
+    <path d="M42 192L50 206M49 198L59 214M56 206L67 221" stroke="#191d26" stroke-width="3"/>
+    <g fill="#e0e7e9" stroke="#10131b" stroke-width="2"><circle cx="31" cy="58" r="4"/><circle cx="66" cy="227" r="3"/></g>
+    <!-- Circuit traces, stacks and the stepped silhouette of the industrial district -->
+    <path d="M42 78H60L75 94V108M83 70V83L99 97M50 93L60 103V122" fill="none" stroke="#a13237" stroke-width="2"/>
+    <path d="M83 70V82M42 78H56" stroke="#ff6653" stroke-width="3"/>
+    <path d="M42 158V116H51V98H55V118H65V137H74V165Z" fill="#242732" stroke="#070a0f" stroke-width="2"/>
+    <path d="M46 125H54M46 132H54M46 139H54M49 104H56" stroke="#ff4637" stroke-width="3"/>
+    <path d="M56 183L63 121 88 95 94 162 78 192Z" fill="#0b1019" stroke="#05060b" stroke-width="4"/>
+    <path d="M56 183L63 121 88 95 72 127 66 179Z" fill="url(#steel)"/>
+    <path d="M72 127L88 95 83 145 75 158Z" fill="#465365"/>
+    <path d="M63 171L68 124 81 108 72 129 68 170Z" fill="#ff301e"/>
+  </g>
+  <path id="rail" d="M32 148C16 175 60 196 120 196S224 175 208 148" pathLength="212"/>
+</defs>
+<path d="M120 11L162 39 228 49 218 163 199 205 168 242 120 281 72 242 41 205 22 163 12 49 78 39Z" fill="url(#steel)" stroke="#060b11" stroke-width="6"/>
+<use href="#face" fill="url(#enamel)" stroke="#12151f" stroke-width="9"/>
+<use href="#face" fill="url(#mesh)" stroke="#f04136" stroke-width="3"/>
+<path d="M46 151Q120 129 194 151" stroke="#9e2933" stroke-width="5" fill="none"/>
+<use href="#half"/><use href="#half" transform="translate(240) scale(-1 1)"/>
+<!-- The tower and buttresses form the initial A. -->
+<path d="M120 37L145 93 151 141 174 189 150 185 120 153 90 185 66 189 89 141 95 93Z" fill="#070b13" stroke="#060911" stroke-width="5"/>
+<path d="M120 37L95 93 89 141 66 189 81 183 100 149 105 93Z" fill="#b9c9d6"/>
+<path d="M120 37L145 93 151 141 174 189 158 181 140 149 134 93Z" fill="url(#steel)"/>
+<path d="M120 38L105 93 100 149 81 183 110 151 120 130Z" fill="#3c4656"/>
+<path d="M120 38L134 93 140 149 158 181 130 151 120 130Z" fill="#161c27"/>
+<path d="M97 103L104 98M96 112L103 107M95 121L102 116M94 130L101 125M143 103L136 98M144 112L137 107M145 121L138 116M146 130L139 125" stroke="#151620" stroke-width="2.2"/>
+<path d="M106 100V129M134 100V129" stroke="#ff5742" stroke-width="1.7"/>
+<path d="M120 52L130 99 130 136 160 184 120 149 80 184 110 136 110 99Z" fill="url(#scarlet)"/>
+<path class="lights" d="M120 63L124 103 124 135 141 162 120 144 99 162 116 135 116 103Z" fill="#fff3d5"/>
+<path d="M86 181L120 153 154 181 120 171Z" fill="#e6322b"/>
+<path d="M83 207L120 216 157 207 120 243Z" fill="#394151"/>
+<path d="M92 210L120 220 148 210 120 235Z" fill="url(#scarlet)"/>
+<path d="M105 216L120 222 135 216 120 229Z" fill="#0a0b11"/>
+<g fill="none">
+  <use href="#rail" stroke="#090b10" stroke-width="18"/>
+  <use href="#rail" stroke="url(#steel)" stroke-width="13"/>
+  <use href="#rail" stroke="#270e17" stroke-width="7"/>
+  <use href="#rail" stroke="#ff3125" stroke-width="4"/>
 </g>
-<g transform="translate(60 0)" class=""><path d="M-50 30L-57 21 -54 54 -44 68 -49 48 -40 54 -47 41 -36 38Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><circle cx="-48" cy="33" r="3" fill="url(#gem)" stroke="#221527" stroke-width="1"/><path d="M-34 119Q-22 135-3 136L-8 128Q-20 130-34 119Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><g transform="scale(-1 1)" class=""><path d="M-50 30L-57 21 -54 54 -44 68 -49 48 -40 54 -47 41 -36 38Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><circle cx="-48" cy="33" r="3" fill="url(#gem)" stroke="#221527" stroke-width="1"/><path d="M-34 119Q-22 135-3 136L-8 128Q-20 130-34 119Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/></g></g>
-<g transform="translate(60 6)" class=""><path d="M-21 4L-8 10 0-3 8 10 21 4 15 20Q0 14-15 20Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><path d="M0 1L6 10 0 18 -6 10Z" fill="url(#gem)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><g transform="translate(-4 7) scale(0.55)" class="spark"><path d="M0-12L2-2 9 0 2 2 0 12 -2 2 -9 0 -2 -2Z" fill="#ffffea" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g></g>
-<g transform="translate(60 131)" class=""><path d="M0-13L9 0 0 14 -9 0Z" fill="url(#metal)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/><path d="M0-8L5 0 0 8 -5 0Z" fill="url(#gem)" stroke="#160e25" stroke-width="0.95" stroke-linejoin="round" fill-rule="evenodd"/></g>
-<g transform="translate(20 30) scale(0.76)" class="spark"><path d="M0-12L2-2 9 0 2 2 0 12 -2 2 -9 0 -2 -2Z" fill="#ffffea" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g><g transform="translate(96 100) scale(0.42)" class="spark"><path d="M0-12L2-2 9 0 2 2 0 12 -2 2 -9 0 -2 -2Z" fill="#ffffea" stroke="#160e25" stroke-width="0" stroke-linejoin="round" fill-rule="evenodd"/></g>
+<use href="#rail" class="train" stroke-dasharray="14 2 7 189" stroke="#fff4dd" stroke-width="4" fill="none"/>
+<path d="M76 28L104 35 120 5 136 35 164 28 148 56 120 45 92 56Z" fill="url(#steel)" stroke="#090d14" stroke-width="4"/>
+<path d="M120 14L132 36 120 48 108 36Z" fill="url(#scarlet)" stroke="#2b0d13" stroke-width="3"/>
+<path class="lights" d="M120 20L124 35 120 41 116 35Z" fill="#ffdfc8"/>
+<path d="M92 244L120 258 148 244 140 268 120 291 100 268Z" stroke="#090e15" stroke-width="4" fill="url(#steel)"/>
+<path d="M102 254L120 264 138 254 120 282Z" fill="#d10b1d"/>
 </svg>

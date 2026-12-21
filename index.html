@@ -25,7 +25,7 @@
   <meta name="forthura-api" content="/api">
   <meta name="forthura-supabase-url" content="https://bqunoevdqtgvubkhkgrm.supabase.co">
   <meta name="forthura-supabase-key" content="sb_publishable_FhuDI1h-bn6sEv2oocqFrA_9qa6EVry">
-  <link rel="stylesheet" href="atlas.css?v=8">
+  <link rel="stylesheet" href="atlas.css?v=10">
   <link rel="stylesheet" href="atlas-motion.css?v=1">
   <link rel="stylesheet" href="capitals.css">
   <link rel="stylesheet" href="worlds.css">
@@ -34,7 +34,7 @@
   <link rel="preload" href="shelf-landscape.svg" as="image">
   <script defer src="story.js?v=70"></script>
   <script defer src="chronicle-data.js?v=1"></script>
-  <script defer src="family-trees.js?v=2"></script>
+  <script defer src="family-trees.js?v=3"></script>
   <script defer src="family-records.js?v=1"></script>
   <script defer src="app.js?v=70"></script>
   <script defer src="bestarium-adatok.js?v=1"></script>
@@ -96,9 +96,10 @@
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
-  <script defer src="capitals.js?v=2"></script>
-  <script defer src="atlas-motion.js?v=2"></script>
-  <script defer src="atlas.js?v=10"></script>
+  <script defer src="capitals.js?v=3"></script>
+  <script defer src="atlas-motion.js?v=3"></script>
+  <script defer src="atlas-borders.js?v=1"></script>
+  <script defer src="atlas.js?v=13"></script>
 </head>
 <body>
   <header>
@@ -275,12 +276,14 @@
             <img id="terrain" draggable="false" alt="">
             <div id="terrain-tiles" aria-hidden="true"></div>
             <svg id="map-wind" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round"></svg>
+            <div id="map-countries" role="group" aria-label="Országok és vidékek" hidden></div>
             <div id="map-pins"></div>
           </div>
           <div class="map-tools">
             <button type="button" id="map-labels" aria-pressed="true" aria-label="Helynevek és jelölők" title="Helynevek és jelölők (L)"><i data-icon="pin"></i></button>
-            <button type="button" id="map-style" aria-pressed="true" aria-label="Vektoros térkép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 19L9 5l4 8 3-5 6 11ZM6 11l3 2 2-2"/></svg><span>Vektoros</span></button>
-            <button type="button" id="map-motion" aria-label="Animáció szüneteltetése" title="Animáció szüneteltetése (M)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+            <button type="button" id="map-style" aria-pressed="false" aria-label="Vektoros térkép"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 19L9 5l4 8 3-5 6 11ZM6 11l3 2 2-2"/></svg><span>Festett</span></button>
+            <button type="button" id="map-borders" aria-controls="map-countries" aria-pressed="false" aria-label="Országhatárok" title="Országhatárok és országnevek 100%-on (O)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg><span>Országok</span></button>
+            <button type="button" id="map-motion" hidden aria-label="Animáció szüneteltetése" title="Animáció szüneteltetése (M)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
             <span id="map-hint">Nagyíts a kisebb helynevekhez</span>
             <button type="button" id="map-out" aria-label="Kicsinyítés" title="Kicsinyítés"><i data-icon="minus"></i></button>
             <output id="scale"></output>
@@ -288,7 +291,7 @@
             <button type="button" id="map-home" aria-label="Alaphelyzet" title="Alaphelyzet (Home)"><i data-icon="reset"></i></button>
             <button type="button" id="map-full" aria-label="Térkép teljes képernyőn" title="Csak a térkép (F) · Kilépés Esc vagy dupla koppintás"><i data-icon="full"></i></button>
           </div>
-          <div class="map-help">F · Teljes képernyő &nbsp; L · Helynevek &nbsp; Esc vagy dupla koppintás · Kilépés</div>
+          <div class="map-help">F · Teljes képernyő &nbsp; L · Helynevek &nbsp; O · Országok &nbsp; Esc vagy dupla koppintás · Kilépés</div>
         </div>
         <aside id="map-info">
           <div class="map-search">

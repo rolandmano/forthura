@@ -499,7 +499,7 @@ function setupFamilyTrees({base, profiles, portraitPath, openProfile, issueLinks
       <div class="family-hero">
         ${hero ? `<img class="family-hero-art" src="${portraitPath(hero, 0)}" alt="">` : ''}
         <div class="family-heading">
-          <img class="family-crest" src="crests/${crest}.svg" alt="" width="78" height="92">
+          <img class="family-crest" src="crests/${crest}.svg?v=3" alt="" width="78" height="92">
           <div><p>${house.place}</p><h2>${house.name}</h2>
           ${house.rows ? '<span class="family-record-label">Korábbi karaktertáblázat</span>' : ''}</div>
         </div>

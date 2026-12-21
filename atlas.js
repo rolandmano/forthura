@@ -28,17 +28,17 @@ const places={
   drogonia:['Drogonia','Razende • Drognis','A vulkanikus hegyláncokon sárkányok fészkelnek. Innen indult útnak Lisa Heart a népével, hogy új otthont találjon a főnixeknek.',{world:[76,60]},[0]],
   prikoz:['Prikoz','Razende • Pironia','A sivatag és Arkanória közötti hegyvidéken találhatók Prikoz szentélyei. Ez a tűztemplomok földje.',{world:[82,53]}],
   atlantika:['Atlantika','Razende • Virmir','Arkanóriától északra fekszik Atlantika, a kék bőrű, kopoltyús hátiszok otthona. A víz alatti fővárost, Virmirt elkerülte a környékén terjedő gombafertőzés.',{world:[85,38]}],
-  arkanoria:['Arkanória','Razende • Kelet','A Helas-tenger partján magasvasút ível át a hat körzet között. A központi torony rózsaszín fényét a kikötő vizén is látni. A déli peremen húzódnak a rabszolganegyedek.',{world:[93.25,43.2],city:[57,40]}],
+  arkanoria:['Arkanória','Razende • Kelet','A Helas-tenger partján magasvasút ível át a hat körzet között. A gyárak füstje megül a fekete acéltornyok között. A központi torony vörös fénye visszaverődik a kikötő olajos vizén. A déli peremen húzódnak a rabszolganegyedek.',{world:[93.25,43.2],city:[57,40]}],
   armiz:['Armiz','Razende • Sarosnia','A keleti hegység déli oldalán, Arkanória alatt élnek a Légtemplom őrzői. Partjaik előtt a Szabad-óceán hullámzik.',{world:[94,70]}]
 };
 const section=$('#atlas'), frame=$('#map-window'), image=$('#terrain'), pins=$('#map-pins'), select=$('#place');
 const limit=(v,min,max)=>Math.min(max,Math.max(min,v));
 let chart,place,ids,zoom=1,x=0,y=0,width,height,labels=true;
-const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(id==='virmir'?'?v=2':''):'atlas/'+id+'.webp'+(regionalKeys.includes(id)?'?v=5':'');
+const file=id=>capitals[id]?'atlas/capitals/'+id+'.webp'+(['virmir','kincs'].includes(id)?'?v=2':''):'atlas/'+id+'.webp?v=7';
 const tiles=$('#terrain-tiles');
 const styleButton=$('#map-style'),motionButton=$('#map-motion');
 const wind=$('#map-wind');
-let vector=true,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let vector=false,motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isVector=()=>vector&&regionalKeys.includes(chart);
 function showTerrain(){
   const regional=regionalKeys.includes(chart),active=isVector();
@@ -56,7 +56,7 @@ function showTerrain(){
   }
   updateMotion();
   tiles.replaceChildren();
-  image.src=active?'atlas/'+chart+'.svg?v=3':file(chart);
+  image.src=active?'atlas/'+chart+'.svg?v=4':file(chart);
   image.alt=charts[chart][0]+(active?' – vektoros térkép':regional?' – festett domborzati térkép':' – részletes várostérkép');
 }
 function updateMotion(){
@@ -82,7 +82,49 @@ motionButton.onclick=()=>{
   motion=!motion;
   updateMotion();
 };
-const where=id=>places[id][3][chart];
+// A festett világtérképen a jel az adott épület mellé kerül.
+// A koordináták a rajz 1536 × 1024-es rendszerében értendők.
+const paintedAnchors=new Map(Object.entries({
+  'Jégszarv':[125,100],'Fagyalja-város':[154,62],'Fagyváros':[64,141],
+  'Isteni Fellegvár':[248,129],'Limpia völgy':[175,229],'Télkikötő':[273,176],
+  'Limpia':[232,257],'Büszke vár':[243,204],'Rózsa kikötő':[325,182],
+  'Ezüst Város':[467,234],'Égtorony':[414,334],'Vörös vár':[334,660],
+  'Napfészek':[98,628],'Kincs Város':[248,777],'Lávakő':[153,902],
+  'Szigony Város':[633,370],'Gyöngyváros':[675,208],'Kalózváros':[1148,219],
+  'Hollók temploma':[551,471],'Serberg':[580,770],'Emlékvár':[547,810],
+  'Oázis':[872,550],'Sharasy-öböl':[977,556],'Virmir':[1200,380],
+  'Drognis':[1190,497],'Pironia':[1295,579],'Légtemplom':[1476,599],
+  'Sarosnia':[1400,701],'Főváros':[1446,492],'Törp város':[1205,643]
+}).map(([name,[u,v]])=>[name,[u/15.36,v/10.24]]));
+const localAnchors={
+  atlas:{
+    'Jégszarv':[234,92],'Fagyalja-város':[365,53],'Isteni Fellegvár':[366,183],
+    'Limpia völgy':[240,280],'Télkikötő':[208,228],'Ezüst Város':[715,320],
+    'Égtorony':[689,485],'Andrua falu':[320,577],'Arthuria vára':[422,666],
+    'Théba királyi vár':[284,756],'Ladybug vára':[394,794],'Dér kikötő':[571,790],
+    'Észak-Zaruja város':[155,685],'Dél-Zaruja város':[157,781],
+    'Vörös vár':[531,924],'Napfészek':[123,1034],'Tigris vár':[509,1153],
+    'Kincs Város':[310,1396],'Lávakő':[412,1575]
+  },
+  north:{
+    'Jégszarv':[100,100],'Fagyalja-város':[337,81],'Isteni Fellegvár':[269,188],
+    'Limpia völgy':[162,314],'Rhéna vára':[322,499],'Két torony':[326,653],
+    'Végvár':[456,709],'Égtorony':[1051,714],'Ezüst Város':[1077,506],
+    'Gyöngyváros':[1435,236],'Fényalja kikötő':[1481,331]
+  },
+  south:{
+    'Napfészek':[178,271],'Tükörtó vára':[544,282],'Tükörtó':[526,290],
+    'Hínárvár':[618,252],'Vörös vár':[900,198],'Párduc kikötő':[961,309],
+    'Oroszlán kikötő':[992,646],'Kincs Város':[395,814],'Lávakő':[308,1060]
+  }
+};
+function where(id){
+  const [name,,,coords]=places[id];
+  if(isVector()||!coords[chart])return coords[chart];
+  if(chart==='world')return paintedAnchors.get(name)||coords.world;
+  const point=localAnchors[chart]?.[name];
+  return point?[100*point[0]/charts[chart][1],100*point[1]/charts[chart][2]]:coords[chart];
+}
 const mainIds=Object.keys(places);
 const details=new Map();
 const regionName=id=>places[id]?.[0]||({sea:'Tengerek és óceánok',land:'Földrészek'})[id];
@@ -92,6 +134,9 @@ for(const [index,[region,name,kind,coords]] of atlasDetails.entries()){
   places[id]=[name,subtitle,'',coords,places[region]?.[4]];
   details.set(id,{region,kind});
 }
+
+places.volumber=['Ginerva otthona','Frosta • Volumber család','A sötét téglavár az északi fenyvesek szélén áll. Ginerva apja, a Volumber család feje a Jégkirály nevében kormányozza ezt a vidéket.',{world:[11.4,5.1],atlas:[33.6,3.2],north:[16.4,7.8]},[5]];
+details.set('volumber',{region:'frosta',kind:'point'});
 
 // A meglévő helyekhez kötjük a városlapokat, hogy a világtérkép és a címer ugyanoda vezessen.
 const cityKeys=[...Object.keys(capitals),'city'];
@@ -120,7 +165,7 @@ const regionalKeys=['world','atlas','north','south'];
 const byName=(a,b)=>places[a][0].localeCompare(places[b][0],'hu');
 const detailIds=[...details.keys()].sort(byName);
 const crest=id=>localSites.has(id)?undefined:cityCrests[places[id][0]];
-const shield=(id,still=false)=>`<img class="shield" alt="" draggable="false" src="crests/${crest(id)}.svg?v=2${still?'#still':''}">`;
+const shield=(id,still=false)=>`<img class="shield" alt="" draggable="false" src="crests/${crest(id)}.svg?v=3${still?'#still':''}">`;
 const crested=detailIds.filter(crest).sort((a,b)=>idName(a).localeCompare(idName(b),'hu'));
 const gallery=$('#crest-gallery');
 const allIds=[...mainIds,...detailIds];
@@ -176,7 +221,7 @@ function goTo(id,fromSearch=false){
     zoom=1;
   }else if(fromSearch&&details.has(id)){
     const coords=places[id][3];
-    const target=['city','north','south','atlas','world'].find(k=>coords[k]);
+    const target=id==='volumber'&&coords[chart]?chart:['city','north','south','atlas','world'].find(k=>coords[k]);
     if(target!==chart)load(target);
     zoom=1;
   }else if(!where(id))load('world');
@@ -374,6 +419,15 @@ function choose(id,focus=false){
   if(focus){
     const [,w,h]=charts[chart];
     const fit=Math.min(frame.clientWidth/w,frame.clientHeight/h);
+    if(chart==='world'&&!isVector()&&id==='limpia'){
+      // A lebegő várost és a völgyet együtt mutassuk keskeny képernyőn is.
+      const scale=Math.min(3,frame.clientWidth/230,frame.clientHeight/218);
+      zoom=limit(scale/fit,1,maxZoom);
+      x=(w/2-194)*fit*zoom;
+      y=(h/2-175)*fit*zoom;
+      draw();
+      return;
+    }
     if(capitals[chart]&&localSites.has(id)){
       zoom=limit(Math.max(zoom,1150/(w*fit)),1,maxZoom);
     }else if(!capitals[chart]&&details.has(id)){
@@ -404,10 +458,10 @@ function measurePins(){
     sizes.set(el.dataset.id,[tag.offsetWidth,tag.offsetHeight]);
   }
 }
-// A 4× felbontású csempék egy-egy 256×256-os térképrészletet fednek le.
+// A négy térképlap 6× felbontású csempéi egy-egy 256×256-os térképrészletet fednek le.
 // Jobbra és lefelé egy képpont az átfedés a kerekítési hézagok ellen.
 function drawTiles(left,top,scale,W,H,iw,ih){
-  if(isVector()||!regionalKeys.includes(chart)||scale*window.devicePixelRatio<=1.1){
+  if(isVector()||!regionalKeys.includes(chart)||scale*window.devicePixelRatio<=1.8){
     if(tiles.childElementCount)tiles.replaceChildren();
     return;
   }
@@ -433,13 +487,65 @@ function drawTiles(left,top,scale,W,H,iw,ih){
       tile.style.width=Math.min(size+1,iw-x)*100/iw+'%';
       tile.style.height=Math.min(size+1,ih-y)*100/ih+'%';
       tile.onerror=()=>tile.hidden=true;
-      tile.src='atlas/hd/'+chart+'/'+key+'.webp?v=2';
+      tile.src='atlas/hd/'+chart+'/'+key+'.webp?v=4';
       tiles.append(tile);
     }
   }
   for(const tile of old.values())tile.remove();
 }
 
+// Az országréteg saját feliratokat használ. Nagyításkor a szokásos jelölők térnek vissza.
+const countries=$('#map-countries'),borderButton=$('#map-borders'),hint=$('#map-hint');
+const originalHint=hint.textContent;
+let borders=false;
+function drawCountries(){
+  const regional=regionalKeys.includes(chart);
+  const overview=regional&&borders&&zoom===1;
+  borderButton.hidden=!regional;
+  countries.hidden=!overview;
+  const message=!regional||!borders?originalHint:overview?'Válassz országot a térképen':'Országhatárok 100%-os nézetben';
+  if(hint.textContent!==message)hint.textContent=message;
+  if(!overview)return false;
+  const mode=isVector()?'vector':'paint';
+  const [,w,h]=charts[chart];
+  if(countries.dataset.source!==chart+mode){
+    const data=atlasBorders.layers[chart];
+    const regions=Object.entries(data.regions);
+    const paths=regions.map(([id,[,,points]])=>
+      `<polygon data-country="${id}" points="${points}" fill="${atlasBorders.palettes[id]}"/>`).join('');
+    const names=regions.map(([id,[u,v]])=>
+      `<button type="button" data-country="${id}" style="left:${u*100/w}%;top:${v*100/h}%;--realm:${atlasBorders.palettes[id]}">${places[id][0]}</button>`).join('');
+    countries.innerHTML=`<svg aria-hidden="true" viewBox="0 0 ${w} ${h}">
+      <defs><clipPath id="realm-land"><path d="${data[mode]}" clip-rule="evenodd"/></clipPath></defs>
+      <g clip-path="url(#realm-land)">${paths}</g>
+    </svg>${names}`;
+    countries.dataset.source=chart+mode;
+  }
+  countries.style.width=image.style.width;
+  countries.style.height=image.style.height;
+  countries.style.transform=image.style.transform;
+  countries.style.fontSize=limit(width/(chart==='atlas'?22:62),chart==='world'?8:10,18)+'px';
+  const current=details.get(place)?.region||place;
+  for(const item of countries.querySelectorAll('[data-country]')){
+    const selected=item.dataset.country===current;
+    item.classList.toggle('chosen',selected);
+    if(item.tagName==='BUTTON'){
+      item.hidden=!labels;
+      item.setAttribute('aria-pressed',selected);
+    }
+  }
+  return true;
+}
+countries.onclick=e=>{
+  const id=e.target.dataset.country;
+  if(id&&(!moved||!e.detail))choose(id);
+};
+borderButton.onclick=()=>{
+  borders=!borders;
+  borderButton.setAttribute('aria-pressed',borders);
+  if(borders&&zoom!==1)zoomAt(1);
+  else draw();
+};
 function draw(){
   if(!chart||section.hidden||$('.atlas-body').hidden)return;
   const W=frame.clientWidth,H=frame.clientHeight,[,iw,ih]=charts[chart];
@@ -457,15 +563,21 @@ function draw(){
     wind.style.transform=image.style.transform;
   }
   drawTiles(left,top,scale,W,H,iw,ih);
+  const showingCountries=drawCountries();
   $('#scale').value=Math.round(zoom*100)+'%';
   $('#map-in').disabled=zoom>=maxZoom;
   $('#map-out').disabled=zoom<=1;
   // A kisebb nevekhez a rajz képernyőn elfoglalt mérete is számít.
   const extent=width*(({world:1,atlas:2.55,north:3.3,south:2.5,city:13,volgy:3.35})[chart]||8);
-  const thresholds=[0,1350,2280,3350,5300];
+  const paintedWorld=chart==='world'&&!isVector();
+  const thresholds=paintedWorld?[0,1600,3700,5350,7100]:[0,1350,2280,3350,5300];
+  // A feliratok hagyják szabadon a Fellegvárat, a vízeséseket és a Völgyet.
+  const protectedArt=paintedWorld?[[150,83,238,176],[171,171,221,222],[146,15,201,49],[209,716,286,761],[1434,361,1464,455]].map(
+    ([l,t,r,b])=>[left+l*scale,top+t*scale,left+r*scale,top+b*scale]
+  ):[];
   const candidates=[],taken=[];
   const now=new Set();
-  if(labels)for(const el of pins.children){
+  if(labels&&!showingCountries)for(const el of pins.children){
     const id=el.dataset.id,priority=el.priority;
     const minExtent=isVector()&&el.dataset.kind==='crest'?920:thresholds[priority];
     if(id!==place&&extent<minExtent)continue;
@@ -491,10 +603,13 @@ function draw(){
     const [w,h]=sizes.get(id);
     const gap=r+4;
     const positions=[[-w/2,-h-gap],[-w/2,gap],[gap,-h/2],[-w-gap,-h/2]];
+    if(id==='volumber')positions.unshift([gap,gap],[-w-gap,gap]);
+    if(paintedWorld&&crest(id)==='wreath')positions.unshift([gap,-h/2]);
     if(chart==='world'&&id==='frosta')positions.unshift([limit(width*.037,14,48),-h/2]);
     let offset;
     for(const [a,b] of positions){
       const l=limit(X+a,3,W-w-3),t=limit(Y+b,3,H-h-3);
+      if(protectedArt.some(([x0,y0,x1,y1])=>l<x1&&l+w>x0&&t<y1&&t+h>y0))continue;
       if(taken.some(([l0,t0,r0,b0])=>l<r0&&l+w>l0&&t<b0&&t+h>t0))continue;
       offset=[l-X,t-Y];
       taken.push([l-3,t-3,l+w+3,t+h+3]);break;
@@ -519,7 +634,16 @@ function zoomAt(s,cx=0,cy=0){
   x=cx+(x-cx)*next/zoom;y=cy+(y-cy)*next/zoom;
   zoom=next;draw();
 }
-$('#map-in').onclick=()=>zoomAt(zoom*1.5);
+function zoomIn(){
+  // A szélen kiválasztott hely maradjon a képernyőn a gombos nagyításnál is.
+  if(details.has(place)&&pins.querySelector('.map-pin.visible[aria-pressed=true]')){
+    const [u,v]=where(place);
+    x=width*(.5-u/100);
+    y=height*(.5-v/100);
+    zoomAt(zoom*1.5);
+  }else zoomAt(zoom*1.5);
+}
+$('#map-in').onclick=zoomIn;
 $('#map-out').onclick=()=>zoomAt(zoom/1.5);
 $('#map-home').onclick=()=>zoomAt(1);
 $('#map-labels').onclick=e=>{
@@ -543,7 +667,7 @@ frame.onkeydown=e=>{
     case 'ArrowRight':x-=65;break;
     case 'ArrowUp':y+=65;break;
     case 'ArrowDown':y-=65;break;
-    case '+':case '=':zoomAt(zoom*1.5);break;
+    case '+':case '=':zoomIn();break;
     case '-':zoomAt(zoom/1.5);break;
     case 'Home':zoomAt(1);break;
     default:return;
@@ -576,7 +700,7 @@ frame.onpointermove=e=>{
 frame.onlostpointercapture=frame.onpointercancel=frame.onpointerup=e=>fingers.delete(e.pointerId);
 pins.onclick=e=>{
   const pin=e.target.closest('button');
-  if(pin&&(!moved||!e.detail))choose(pin.dataset.id);
+  if(pin&&(!moved||!e.detail))choose(pin.dataset.id,chart==='world'&&!isVector()&&pin.dataset.id==='limpia'&&zoom===1);
 };
 // A külön térképnézetben a keret az egyetlen látható elem.
 let alone=false,native=false,lastTap,returnFocus,previousView;
@@ -592,7 +716,7 @@ function showOnlyMap(){
   const fit=Math.min(W/iw,H/ih);
   const [u,v]=where(place);
   const cx=zoom===1?u/100:.5-x/width,cy=zoom===1?v/100:.5-y/height;
-  zoom=limit(Math.max(zoom,Math.max(W/iw,H/ih)/fit),1,maxZoom);
+  if(!borders||zoom!==1)zoom=limit(Math.max(zoom,Math.max(W/iw,H/ih)/fit),1,maxZoom);
   x=(.5-cx)*iw*fit*zoom;y=(.5-cy)*ih*fit*zoom;
   draw();
   if(document.fullscreenEnabled&&frame.requestFullscreen){
@@ -634,6 +758,7 @@ document.addEventListener('keydown',e=>{
     e.preventDefault();e.stopPropagation();
     if(!e.repeat)(alone?leaveMap():showOnlyMap());
   }
+  if(key==='o'&&!e.repeat&&regionalKeys.includes(chart))borderButton.click();
   if(key==='m'&&!e.repeat&&isVector())motionButton.click();
   if(key==='l'&&!e.repeat)$('#map-labels').click();
 },true);

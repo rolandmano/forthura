@@ -149,6 +149,7 @@ body.map-only #atlas #map-window:fullscreen{height:100vh;width:100vw}
 
 .map-tools #map-style{width:auto;padding:0 10px;gap:7px;font:800 13px Manrope}
 #map-motion svg{width:18px;height:18px}
+#atlas[data-map=world][data-vector=false] .map-pin[data-kind=point]:not([aria-pressed=true]):not(:hover):not(:focus-visible) span,
 #atlas[data-vector=true] .map-pin:not([aria-pressed=true]):not(:hover):not(:focus-visible) span{
   background:transparent;border-color:transparent;box-shadow:none;color:#fff6cf;
   text-shadow:-1px -1px 1px #0e2225,1px -1px 1px #0e2225,-1px 1px 1px #0e2225,1px 1px 1px #0e2225,0 1px 4px #071622;
@@ -174,3 +175,30 @@ body.map-only #atlas #map-window:fullscreen{height:100vh;width:100vw}
 #atlas[data-vector=true] #map-pins{isolation:isolate}
 
 #atlas:is([data-map=world],[data-map=atlas],[data-map=north],[data-map=south]) #map-window{background:url("atlas/margins.svg") center/100% 100% no-repeat,radial-gradient(ellipse at 50% 49%,#254e58,#0b2031 85%)}
+
+.map-tools #map-borders{width:auto;padding:0 10px;display:inline-flex;align-items:center;gap:7px;font:800 13px Manrope}
+#map-borders svg{width:18px;height:18px}
+#map-countries{position:absolute;top:0;left:0;pointer-events:none;isolation:isolate}
+#map-countries svg{display:block;width:100%;height:100%;overflow:hidden}
+#map-countries polygon{pointer-events:visiblePainted;cursor:pointer;fill-opacity:.48;stroke:#fff4c9;stroke-width:1.1;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+#map-countries polygon:hover{fill-opacity:.66}
+#map-countries polygon.chosen{fill-opacity:.73;stroke:var(--gold);stroke-width:2}
+#map-countries button{
+  width:max-content;position:absolute;transform:translate(-50%,-50%);pointer-events:auto;
+  color:#fff9dd;background:#0a1024de;border:1px solid #fff3ccad;border-bottom:3px solid var(--realm);
+  box-shadow:0 2px 6px #03092180;font:800 1em/1.12 Manrope,sans-serif;letter-spacing:.015em;
+  white-space:nowrap;cursor:pointer;padding:.28em .54em
+}
+#map-countries button:is(:hover,:focus-visible,.chosen){background:var(--gold);color:var(--ink);border-color:#21170c;z-index:1}
+@media(max-width:1010px){
+  .map-tools #map-borders{width:33px;padding:0;justify-content:center}
+  #map-borders span{display:none}
+}
+@media(max-width:560px){
+  #map-countries button{padding:.23em .3em;letter-spacing:0;border-bottom-width:2px}
+  #atlas[data-map=world] #map-countries button{white-space:normal;width:max-content;max-width:19%;hyphens:manual}
+}
+@media(max-width:365px){
+  #atlas .map-tools button{width:26px}
+  #atlas .map-tools{gap:1px;padding-inline:1px}
+}
