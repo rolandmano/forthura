@@ -201,34 +201,55 @@ function paper(n){
   if(issue===historyComic)return historyComic.paper(n);
   const coverTitle=issue.fullCover?'':`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
   const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
-    `<span class="letter ${type}" style="left:${x}%;${issue===menedekComic&&y<0?'bottom':'top'}:${issue===menedekComic?Math.abs(y):y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
+    `<span class="letter ${type}" style="left:${x}%;${otherChapters.includes(issue)&&y<0?'bottom':'top'}:${otherChapters.includes(issue)?Math.abs(y):y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
   return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;
 }
 const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
 const otherBase='#mas-tortenetek/az-utolso-menedek';
-const otherChapter=otherBase+'/1';
-const otherResume=$('#other-resume');
-let resumeOther=false;
-otherResume.onclick=()=>{resumeOther=true;location.hash=otherChapter};
+const otherChapters=[menedekComic,menedek2Comic];
+const chapterCards=all('.story-chapters .chapter-card');
+const otherHash=book=>otherBase+'/'+(otherChapters.indexOf(book)+1);
+const otherKey=book=>'forthura.comic.'+book.id;
+let resumeOther=null;
+function selectScenery(book){
+  $('.story-chapters').dataset.scenery=book.id;
+}
+chapterCards.forEach((card,i)=>{
+  const book=otherChapters[i];
+  for(const event of ['pointerenter','focusin'])card.addEventListener(event,()=>selectScenery(book));
+  card.querySelector('button').onclick=()=>{
+    resumeOther=book;
+    location.hash=otherHash(book);
+  };
+});
 function otherStories(){
-  if($('#other-stories').hidden)return false;
-  const chapters=location.hash===otherBase||location.hash===otherChapter;
+  if($('#other-stories').hidden)return;
+  const chapter=otherChapters.find(book=>location.hash===otherHash(book));
+  const chapters=location.hash===otherBase||!!chapter;
   $('.story-library').hidden=chapters;
   $('.story-chapters').hidden=!chapters;
-  if(!chapters)return false;
-  storageKey='forthura.comic.'+menedekComic.id;
-  saved=0;
-  try{saved=Number(localStorage.getItem(storageKey))}catch{}
-  lastPage=menedekComic.text.length-1;
-  otherResume.hidden=!(Number.isInteger(saved)&&saved>1&&saved<lastPage);
-  otherResume.textContent='Folytatás · '+saved+'. oldal';
-  return location.hash===otherChapter;
+  if(!chapters)return;
+  otherChapters.forEach((book,i)=>{
+    const button=chapterCards[i].querySelector('button');
+    let marker=0;
+    try{marker=Number(localStorage.getItem(otherKey(book)))}catch{}
+    button.hidden=!(Number.isInteger(marker)&&marker>1&&marker<book.text.length-1);
+    button.textContent='Folytatás · '+marker+'. oldal';
+    button.setAttribute('aria-label',book.title+' · '+button.textContent);
+    if(book===chapter){
+      storageKey=otherKey(book);
+      lastPage=book.text.length-1;
+      saved=button.hidden?0:marker;
+      selectScenery(book);
+    }
+  });
+  return chapter;
 }
 function loadIssue(){
   const index=all('.issues a').findIndex(a=>a.hash===location.hash);
   const historyMode=!$('#historia').hidden;
   const otherMode=otherStories();
-  $('#reader-comments').hidden=historyMode||otherMode;
+  $('#reader-comments').hidden=historyMode||!!otherMode;
   $('#comic-back').setAttribute('aria-label',historyMode?'Vissza a főmenübe':'Vissza a képregényekhez');
   $('.shelf').hidden=index>=0;
   $('.hero').hidden=index<0;
@@ -237,7 +258,7 @@ function loadIssue(){
     issue=null;
     $('#comics').dataset.issue='shelf';
     if(otherMode){
-      issue=menedekComic;
+      issue=otherMode;
       reader.dataset.issue=issue.id;
       reader.setAttribute('aria-label','Az Utolsó Menedék: Tisztítás – képregényolvasó');
       $('#comic-back').setAttribute('aria-label','Vissza a fejezetekhez');
@@ -246,8 +267,8 @@ function loadIssue(){
       if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
       nums=issue.text.map((_,n)=>n);
       setSteps();
-      open(resumeOther&&!otherResume.hidden?saved:1);
-      resumeOther=false;
+      open(resumeOther===issue && saved ? saved : issue===menedekComic ? 1 : 0);
+      resumeOther=null;
     }else if(historyMode){
       issue=historyComic;
       lastPage=issue.length;
@@ -324,7 +345,7 @@ function render(n,animate=false){
   const a=startAt(n),b=two()&&a?Math.min(lastPage,a+1):a;
   const indices=b===a?[a]:[a,b];
   if(a&&issue!==historyComic){
-    saved=cursor;
+    saved=otherChapters.includes(issue)&&b===lastPage?lastPage:cursor;
     try{localStorage.setItem(storageKey,saved)}catch{}
   }
   reader.classList.toggle('zoomed',big);
@@ -344,7 +365,9 @@ function render(n,animate=false){
   $('#folio').textContent=a?indices.join('–')+' / '+lastPage:'Borító';
   all('#page-steps [data-step]').forEach(btn=>btn.setAttribute('aria-current',indices.includes(+btn.dataset.step)?'page':'false'));
   prev.disabled=a===0;
-  next.disabled=b===lastPage;
+  const following=b===lastPage && otherChapters.includes(issue) && otherChapters[otherChapters.indexOf(issue)+1];
+  next.disabled=b===lastPage&&!following;
+  next.title=next.ariaLabel=following?'Következő fejezet · '+following.title:'Következő oldal';
   spread.hidden=!wide.matches;
   label(spread,two()?'page':'book',two()?'Egyoldalas nézet':'Kétoldalas nézet');
   label(zoom,big?'zoomOut':'zoomIn',big?'Teljes oldal':'Nagyítás');
@@ -352,7 +375,7 @@ function render(n,animate=false){
   if(b<lastPage){
     const img=new Image();
     img.src=imagePath(b+1);
-  }else if(lastPage>0&&issue!==menedekComic){
+  }else if(lastPage>0&&!otherChapters.includes(issue)){
     const finalImage=papers.lastElementChild.querySelector('img');
     const completedIssue=issue.id;
     const notify=()=>{
@@ -380,9 +403,9 @@ $('#comic-back').onclick=()=>{
   $('header').hidden=$('main').hidden=false;
   document.body.classList.remove('cinema');
   papers.replaceChildren();
-  if(issue===menedekComic){
-    if(location.hash===otherChapter)location.hash=otherBase;
-    if(location.hash===otherBase)$('.story-chapters .other-book').focus({preventScroll:true});
+  if(otherChapters.includes(issue)){
+    if(location.hash===otherHash(issue))location.hash=otherBase;
+    if(location.hash===otherBase)chapterCards[otherChapters.indexOf(issue)].querySelector('a').focus({preventScroll:true});
     return;
   }
   if(issue===historyComic){
@@ -405,7 +428,13 @@ $('#page-steps').onclick=e=>{
   if(btn)render(+btn.dataset.step,true);
 };
 prev.onclick=()=>render(Math.max(0,startAt(cursor)-(two()?2:1)),true);
-next.onclick=()=>render(cursor===0?1:startAt(cursor)+(two()?2:1),true);
+next.onclick=()=>{
+  const target=cursor===0?1:startAt(cursor)+(two()?2:1);
+  if(target>lastPage&&otherChapters.includes(issue)){
+    const following=otherChapters[otherChapters.indexOf(issue)+1];
+    if(following)location.hash=otherHash(following);
+  }else render(target,true);
+};
 spread.onclick=()=>{pair=!two();big=false;render(cursor)};
 zoom.onclick=()=>{big=!big;render(cursor)};
 letteringToggle.onclick=()=>{

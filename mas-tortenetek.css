@@ -114,15 +114,36 @@ body>header nav a{white-space:nowrap}
 .story-chapters .other-book{--width:min(64vw,42svh,490px);--bank:0deg;--angle:0deg}
 .story-chapters .story-caption,.other-book:hover .story-caption{color:#ffce61}
 .story-top{position:absolute;top:20px;left:var(--pad);right:var(--pad);display:flex;align-items:center;gap:14px;text-shadow:0 2px 6px #000}
-.story-top a,#other-resume{font-weight:800;color:#ffe4a3;font-size:14px}
+.story-top a,.chapter-resume{font-weight:800;color:#ffe4a3;font-size:14px}
 .story-top svg{width:15px}
 .story-top h1{font:600 clamp(14px,1.3vw,22px) Georgia,serif;letter-spacing:0;border-left:1px solid #e6c89177;padding-left:14px;text-align:left}
-#other-resume{margin-top:12px;padding:7px 15px;border:1px solid #ffce619e;background:#10152cdb;border-radius:22px}
-#other-resume:hover{color:white;border-color:white}
+.chapter-resume{margin-top:12px;padding:7px 15px;border:1px solid #ffce619e;background:#10152cdb;border-radius:22px}
+.chapter-resume:hover{color:white;border-color:white}
 @media(max-aspect-ratio:4/5){.story-chapters picture img{object-position:25% center}}
 @media(max-width:559px){.story-top{gap:8px}.story-top a{font-size:12px;white-space:nowrap;gap:3px}.story-top h1{padding-left:8px}}
-[data-issue=menedek] .letter:not(.box,.fx){isolation:isolate;padding:2.55cqw 4.7cqw 3.35cqw;border-radius:48% / 39%;line-height:1.02}
-[data-issue=menedek] .letter:after{z-index:-1}
-[data-issue=menedek] .letter .speaker{display:block;position:relative;z-index:1;width:fit-content;margin:0 auto .45cqw;padding-inline:.35cqw;background:#fffcf6;font:800 1.85cqw/1.05 Manrope,sans-serif;letter-spacing:.075em;color:#564a43}
-[data-issue=menedek] .box.dark{background:#0b1c2f;color:#fffaf0;border-color:#ffc878;font-size:2.62cqw}
+:is([data-issue=menedek],[data-issue=menedek2]) .letter:not(.box,.fx){isolation:isolate;padding:2.55cqw 4.7cqw 3.35cqw;border-radius:48% / 39%;line-height:1.02}
+:is([data-issue=menedek],[data-issue=menedek2]) .letter:after{z-index:-1}
+:is([data-issue=menedek],[data-issue=menedek2]) .letter .speaker{display:block;position:relative;z-index:1;width:fit-content;margin:0 auto .45cqw;padding-inline:.35cqw;background:#fffcf6;font:800 1.85cqw/1.05 Manrope,sans-serif;letter-spacing:.075em;color:#564a43}
+:is([data-issue=menedek],[data-issue=menedek2]) .box.dark{background:#0b1c2f;color:#fffaf0;border-color:#ffc878;font-size:2.62cqw}
 .story-library .story-caption{font-size:min(3.35svh,5.75vw,40px);white-space:nowrap}
+
+.story-chapters{flex-direction:row;gap:clamp(20px,5vw,110px);padding-inline:3vw}
+.story-chapters .chapter-card{position:relative;padding-bottom:54px}
+.story-chapters .other-book{--width:min(43vw,37svh,450px)}
+.story-chapters .story-caption{font-size:clamp(16px,min(5vw,3.35svh),40px);margin-top:2.2svh;white-space:nowrap;gap:.35em}
+.chapter-card .chapter-resume{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,3vw,14px)}
+.story-chapters picture{transition:opacity .55s;pointer-events:none}
+.story-chapters .tunnel,.story-chapters[data-scenery=menedek2] picture:first-child{opacity:0}
+.story-chapters[data-scenery=menedek2] .tunnel{opacity:1}
+.story-chapters .tunnel img{object-position:center}
+.story-chapters:after{background:linear-gradient(#070e1ced,#070e1c8c 7%,transparent 19%,transparent 55%,#080d1bd9)}
+@media(prefers-reduced-motion:reduce){.story-chapters picture{transition:none}}
+@media(max-width:559px){
+  .story-chapters{gap:6vw}
+  .story-chapters .story-caption{gap:.27em}
+  .story-chapters .story-caption b{font-size:.55em}
+  .story-chapters .story-caption svg{width:.5em}
+  .chapter-card .chapter-resume{padding-inline:10px}
+}
+[data-issue=menedek2] .box.dark{font-size:2.48cqw;background:#12112af2;color:#fff0c8}
+[data-issue=menedek2] #page-steps button:before{width:calc(100% - 2px)}
