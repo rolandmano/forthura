@@ -201,14 +201,34 @@ function paper(n){
   if(issue===historyComic)return historyComic.paper(n);
   const coverTitle=issue.fullCover?'':`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
   const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
-    `<span class="letter ${type}" style="left:${x}%;top:${y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
+    `<span class="letter ${type}" style="left:${x}%;${issue===menedekComic&&y<0?'bottom':'top'}:${issue===menedekComic?Math.abs(y):y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
   return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;
 }
 const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
+const otherBase='#mas-tortenetek/az-utolso-menedek';
+const otherChapter=otherBase+'/1';
+const otherResume=$('#other-resume');
+let resumeOther=false;
+otherResume.onclick=()=>{resumeOther=true;location.hash=otherChapter};
+function otherStories(){
+  if($('#other-stories').hidden)return false;
+  const chapters=location.hash===otherBase||location.hash===otherChapter;
+  $('.story-library').hidden=chapters;
+  $('.story-chapters').hidden=!chapters;
+  if(!chapters)return false;
+  storageKey='forthura.comic.'+menedekComic.id;
+  saved=0;
+  try{saved=Number(localStorage.getItem(storageKey))}catch{}
+  lastPage=menedekComic.text.length-1;
+  otherResume.hidden=!(Number.isInteger(saved)&&saved>1&&saved<lastPage);
+  otherResume.textContent='Folytatás · '+saved+'. oldal';
+  return location.hash===otherChapter;
+}
 function loadIssue(){
   const index=all('.issues a').findIndex(a=>a.hash===location.hash);
   const historyMode=!$('#historia').hidden;
-  $('#reader-comments').hidden=historyMode;
+  const otherMode=otherStories();
+  $('#reader-comments').hidden=historyMode||otherMode;
   $('#comic-back').setAttribute('aria-label',historyMode?'Vissza a főmenübe':'Vissza a képregényekhez');
   $('.shelf').hidden=index>=0;
   $('.hero').hidden=index<0;
@@ -216,7 +236,19 @@ function loadIssue(){
     if(issue&&location.hash==='#kepregeny')$('.issues a[aria-current]')?.focus({preventScroll:true});
     issue=null;
     $('#comics').dataset.issue='shelf';
-    if(historyMode){
+    if(otherMode){
+      issue=menedekComic;
+      reader.dataset.issue=issue.id;
+      reader.setAttribute('aria-label','Az Utolsó Menedék: Tisztítás – képregényolvasó');
+      $('#comic-back').setAttribute('aria-label','Vissza a fejezetekhez');
+      $('.comic-bar h2').textContent=issue.title;
+      letteringToggle.hidden=false;
+      if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
+      nums=issue.text.map((_,n)=>n);
+      setSteps();
+      open(resumeOther&&!otherResume.hidden?saved:1);
+      resumeOther=false;
+    }else if(historyMode){
       issue=historyComic;
       lastPage=issue.length;
       storageKey='forthura.comic.tortenelem';
@@ -320,7 +352,7 @@ function render(n,animate=false){
   if(b<lastPage){
     const img=new Image();
     img.src=imagePath(b+1);
-  }else if(lastPage>0){
+  }else if(lastPage>0&&issue!==menedekComic){
     const finalImage=papers.lastElementChild.querySelector('img');
     const completedIssue=issue.id;
     const notify=()=>{
@@ -348,6 +380,11 @@ $('#comic-back').onclick=()=>{
   $('header').hidden=$('main').hidden=false;
   document.body.classList.remove('cinema');
   papers.replaceChildren();
+  if(issue===menedekComic){
+    if(location.hash===otherChapter)location.hash=otherBase;
+    if(location.hash===otherBase)$('.story-chapters .other-book').focus({preventScroll:true});
+    return;
+  }
   if(issue===historyComic){
     if(location.hash==='#tortenelem/'+cursor)location.hash='#kepregeny';
     return;

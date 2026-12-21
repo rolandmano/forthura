@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="worlds.css">
   <link rel="stylesheet" href="tortenelem.css?v=8">
   <link rel="stylesheet" href="bestarium.css?v=2">
+  <link rel="stylesheet" href="mas-tortenetek.css?v=1">
   <link rel="preload" href="shelf-landscape.svg" as="image">
   <script defer src="story.js?v=70"></script>
   <script defer src="chronicle-data.js?v=1"></script>
@@ -92,7 +93,8 @@
   <script defer src="tortenelem-adatok.js?v=3"></script>
   <script defer src="tortenelem-kockak.js?v=8"></script>
   <script defer src="tortenelem.js?v=8"></script>
-  <script defer src="comic.js?v=93"></script>
+  <script defer src="comic/menedek/dialogue.js?v=1"></script>
+  <script defer src="comic.js?v=94"></script>
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
@@ -111,6 +113,7 @@
       <a href="#tortenelem"><i data-icon="book"></i>Történelem</a>
       <a href="#terkep"><i data-icon="map"></i>Térkép</a>
       <a href="#bestarium"><i data-icon="paw"></i>Bestárium</a>
+      <a href="#mas-tortenetek"><i data-icon="book"></i>Más történetek</a>
     </nav>
     <div class="tools">
       <span id="online-count" title="Az elmúlt 90 másodpercben aktív böngészők">Online: –</span>
@@ -343,6 +346,34 @@
           <button aria-label="Következő bejegyzés"><i data-icon="right"></i></button>
         </div>
       </dialog>
+    </section>
+    <section id="other-stories" hidden aria-label="Más történetek">
+      <div class="story-library">
+        <div class="story-heading"><small>Madarász Roland</small><h1>Más történetek</h1></div>
+        <a class="other-book" href="#mas-tortenetek/az-utolso-menedek" aria-label="Az Utolsó Menedék: Tisztítás – fejezetek">
+          <span class="book">
+            <span class="book-cover"><img loading="lazy" src="comic/menedek/series.webp" alt="Az Utolsó Menedék: Tisztítás"></span>
+            <span class="spine"></span><span class="pages"></span><span class="foot"></span>
+          </span>
+          <span class="story-caption"><strong>Az Utolsó Menedék:<br>Tisztítás</strong><i data-icon="right"></i></span>
+          <small>Posztapokaliptikus dráma</small>
+        </a>
+      </div>
+      <div class="story-chapters" hidden>
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="comic/menedek/glimmer-allo.svg">
+          <img loading="lazy" alt="" src="comic/menedek/glimmer.svg">
+        </picture>
+        <div class="story-top"><a href="#mas-tortenetek"><i data-icon="left"></i>Más történetek</a><h1>Az Utolsó Menedék: Tisztítás</h1></div>
+        <a class="other-book" href="#mas-tortenetek/az-utolso-menedek/1" aria-label="I. rész · 1. fejezet – Tisztítás olvasása">
+          <span class="book">
+            <span class="book-cover"><img loading="lazy" src="comic/menedek/cover.webp" alt="Tisztítás"></span>
+            <span class="spine"></span><span class="pages"></span><span class="foot"></span>
+          </span>
+          <span class="story-caption"><b>I. rész</b><strong>1. fejezet</strong><i data-icon="right"></i></span>
+        </a>
+        <button id="other-resume" hidden></button>
+      </div>
     </section>
   </main>
   <section id="comic-reader" hidden aria-label="Prológus – képregényolvasó">
