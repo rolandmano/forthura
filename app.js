@@ -1,6 +1,7 @@
 'use strict';
 const $ = s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
 const paths={
+  paw:'M7 14c2-2 2-4 5-4s3 2 5 4c4 4 2 8-2 7l-3-1-3 1c-4 1-6-3-2-7ZM10 5c.6 4-3 5-4 1s3-5 4-1Zm4 0c-.6 4 3 5 4 1s-3-5-4-1ZM5 11c1 3-2 4-3 1s2-4 3-1Zm14 0c-1 3 2 4 3 1s-2-4-3-1Z',
   reset:'M4 10A8.5 8.5 0 1 1 5 17M4 4v6h6',
   search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',
   map:'M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17',
@@ -45,7 +46,8 @@ const castFilters=all('.filters button');
 const issueLabel=i=>castFilters[i+1].textContent;
 const laterIssues={
   ivan:[44],
-  pitwolf:[43],
+  helas:[47],
+  pitwolf:[43,47],
   nestshadows:[42],
   woundedleaf:[41,43,45],
   gidion:[41],
@@ -113,8 +115,8 @@ const laterIssues={
   anhurt:[21],
   berington:[21,25,26,31,32,38],
   joko:[20],
-  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44],
-  liona:[5,9,12,15,17,18,20,24,27,33,36,40,43,44],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
+  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43,47],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44,47],
+  liona:[5,9,12,15,17,18,20,24,27,33,36,40,43,44,47],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
   lilly:[8,12,13,15,17,18,27,40,41,44,45],mangus:[8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
   prixy:[6,10,14,19,30,32,37,42,46],ahel:[6,10,19,30,32,37],rohendar:[6,10],florentos:[6,10,19,30],
   divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46],noel:[10,32],eagleriders:[10,12,14,30,31],meredy:[10,13,14,16,21,24,34,40],dolor:[10,14,32],
@@ -122,13 +124,17 @@ const laterIssues={
   julianna:[12,14,18,21,25,31,38,40,44],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
   aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
   silverfour:[14,21],assassin:[14],mages:[14],
-  tavernguards:[15],leva:[15,21,34,43],
+  tavernguards:[15],leva:[15,21,34,43,47],
   thoros:[16,22,26,32,41,43,45],daran:[16,22,32],phoenixqueens:[16,18,23,29],champions:[16,34],
-  joben:[17,39,40,45],nanny:[17],volumber:[17,24,27,33,36],paulina:[17,24,27,33],harparia:[17,20,24,41],iceking:[17],
+  joben:[17,39,40,45],nanny:[17],volumber:[17,24,27,33,36],paulina:[17,24,27,33],harparia:[17,20,24,41,47],iceking:[17],
   witness:[18],sebastian:[18],colt:[18],rodwife:[18,21,38],oldking:[18],elizabeth:[18]
 };
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter){
+  if(filter===48){
+    if(['danzoo','liona','helas','pitwolf'].includes(id))return 'cast/'+id+'-48.webp';
+    if(id==='ginerva')return portraitPath(id,37);
+  }
   if(filter===47&&['prixy','divine'].includes(id))return 'cast/'+id+'-47.webp';
   if(filter===46&&['thoros','woundedleaf','lilly','pirter'].includes(id))return 'cast/'+id+'-46.webp';
   if(filter===46&&id==='rod')return portraitPath(id,26);
@@ -189,7 +195,7 @@ function portraitPath(id,filter){
   if((filter===7||filter===11)&&(id==='prixy'||id==='ahel'))return `cast/${id}-${filter}.webp`;
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
-const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles};
+const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles};
 const castById=new Map(cast.map(profile=>[profile[1],profile]));
 function showCast(filter){
   castFilters.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===filter));

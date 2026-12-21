@@ -98,7 +98,9 @@ const issues=[
   {id:'thoros7', title:'Téged vártalak', dir:'comic/thoros7', revision:'?v=4', fullCover:true, text:thoros7Lettering, alt:thoros7Alt,
     lead:'Joben csak egy pillanatra nézett a szemembe. Aztán szó nélkül megmérte a vállamat. Mire elkészült a ruhám, Lilly úrnő már kétszer megkérdezte, ki az a sárga szemű katona.'},
   {id:'prixy8', title:'A rács túlsó oldalán', dir:'comic/prixy8', inserts:[{at:22, files:['promise']},{at:29, files:['recognition']}], revision:'?v=5', fullCover:true, text:prixy8Lettering, alt:prixy8Alt,
-    lead:'Először a levest hozták. Aztán egy ágyat, tiszta ruhát, még a sasnak is külön tálat. Napok óta azon töröm a fejem, ki akarja ennyire, hogy erőre kapjak.'}
+    lead:'Először a levest hozták. Aztán egy ágyat, tiszta ruhát, még a sasnak is külön tálat. Napok óta azon töröm a fejem, ki akarja ennyire, hogy erőre kapjak.'},
+  {id:'danzoo7', title:'Messzebb innen', dir:'comic/danzoo7', revision:'?v=2', fullCover:true, text:danzoo7Lettering, alt:danzoo7Alt,
+    lead:'Legutóbb apa zárt be ide a farkassal. Most én fordítottam el a kulcsot. Mire a fenti résen besüt a nap, ki kell találnom, hová mehetnénk Lionával.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -252,7 +254,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7','prixy8'].includes(issue.id);
+  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

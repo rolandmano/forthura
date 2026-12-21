@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-200 -200 400 400" fill="none" stroke="#975a21" stroke-width=".9">
+  <defs>
+    <g id="axis">
+      <path d="M0-94V-199M-6-151 0-168 6-151 0-134Z"/>
+      <path d="M0-163 3-151 0-139-3-151Z" fill="#aa702d"/>
+      <circle cy="-151" r="13"/>
+      <circle cy="-151" r="18" stroke-width=".5"/>
+      <circle cy="-182" r="2" fill="#975a21"/>
+      <path d="M-50-116 0-151 50-116M-30-123 0-144 30-123"/>
+    </g>
+    <g id="runes" stroke-width="1.5">
+      <path d="M-3-140 0-144 3-140 0-136Z M0-148v16" transform="rotate(12)"/>
+      <path d="M-4-143 0-139 4-143M0-146v12m-4-4 4 4 4-4" transform="rotate(22.5)"/>
+      <path d="M-3-134v-12l6 6-6 3M0-144l4-1" transform="rotate(33)"/>
+    </g>
+    <g id="quarter">
+      <use href="#axis"/>
+      <use href="#axis" transform="rotate(45)"/>
+      <use href="#runes"/>
+      <use href="#runes" transform="rotate(45)"/>
+      <path d="M-65-156Q0-175 65-156M-65-154Q0-171 65-154" stroke-width=".5"/>
+      <path d="M0-125 88 88-125 0 88-88 0 125" opacity=".48" stroke-width=".6"/>
+    </g>
+  </defs>
+  <circle r="182" stroke-width=".6"/>
+  <circle r="174" stroke-dasharray="1 9.12" stroke-width="5"/>
+  <circle r="157" stroke-width="1.5"/>
+  <circle r="151"/>
+  <circle r="130"/>
+  <circle r="126" stroke-width="2"/>
+  <circle r="116" stroke-dasharray="1 4"/>
+  <circle r="90" stroke-width=".5"/>
+  <use href="#quarter"/>
+  <use href="#quarter" transform="rotate(90)"/>
+  <use href="#quarter" transform="rotate(180)"/>
+  <use href="#quarter" transform="rotate(270)"/>
+</svg>

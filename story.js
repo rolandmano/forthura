@@ -417,6 +417,37 @@ const lilly6Profiles={
     "bio": "A poharában alig maradt bor, mire eljutott a történetben a Valkűrök bukásáig. Lillynek arra is volt ideje, hogy Rod felől kérdezze."
   }
 };
+const danzoo7Profiles={
+  danzoo: {
+    role: "Liona ikeröccse",
+    bio: "A ketrec kulcsa ott lapul a jobb zsebében. Mióta elfordította a zárban, azon töri a fejét, hová vihetné a nővérét, ha megvirrad."
+  },
+  liona: {
+    role: "Limpia hercegnője",
+    bio: "Fekete körme beleakadt Serila kendőjébe. Egyesével húzza ki a gyapjúszálakat, közben sorra veszi mindazokat, akikhez az öccsével bekopoghatnának."
+  },
+  pitwolf: {
+    name: "A fehér óriásfarkas",
+    role: "A verem őre",
+    bio: "A kapuhoz fekszik, ahogy Danzoo kérte. A fülét a folyosó felé fordítja, a szemét a fiún tartja."
+  },
+  helas: {
+    role: "A Titkok Mestere",
+    bio: "A köpenye szegélye még a füstöt sem súrolja. Úgy szólítja meg Danzoot, ahogy eddig csak az apját hallotta szólítani a fiú."
+  },
+  ginerva: {
+    role: "Az ikrek édesanyja",
+    bio: "Frostában van Martinnal. Danzoo mégis tisztán hallja a hangját. Újra ott állnak a kék folyosón, Uther képmása előtt. A fiú akkor még azt hitte, kimaradhat a játékból."
+  },
+  leva: {
+    role: "A Fellegvár őrei",
+    bio: "A sötétben csak a jégkék szemük villan a tornyok alatt. Amint kivilágosodik, a lebegő kövek között alig akad hely, ahol egy óriásfarkas elbújhat előlük."
+  },
+  harparia: {
+    role: "Az égi járőrök hátasai",
+    bio: "A szikla alól Danzoo a szárnyukat figyeli. Már odébb kúszott a napfény a füvön, de a járőrök még mindig a hegy fölött köröznek."
+  }
+};
 const danzoo6Profiles={
   "danzoo": {
     "role": "Liona ikeröccse",
