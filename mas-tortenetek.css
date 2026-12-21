@@ -34,7 +34,65 @@ body>header nav a{white-space:nowrap}
   position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;justify-content:center;
   min-height:calc(100svh - var(--head));text-align:center;overflow:hidden;padding:3svh 4vw 5svh
 }
-.story-library{background:linear-gradient(#050f29b0,#09193860 38%,#070d1cf5 97%),url(comic/menedek/skyline.webp) center/cover}
+.story-library{
+  background:radial-gradient(ellipse 52% 43% at 20% 51%,#ffb355 0%,#ff9266c4 28%,transparent 73%),
+    linear-gradient(#060e25,#15365e 20%,#65558b 35%,#e78a84 48%,#151b39 66%)
+}
+.story-night{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.story-night:before,.story-night:after,.story-moon:before,.story-moon:after,.story-clouds:before{content:'';position:absolute}
+.story-night:before{
+  inset:-4% -4% 52%;background:url(shelf-starlight.svg) center/100% 100%;
+  mask-image:linear-gradient(black 55%,transparent)
+}
+.story-moon{
+  position:absolute;left:18%;top:24%;height:15%;aspect-ratio:1;translate:-50% -50%;
+  border-radius:50%;background:linear-gradient(150deg,#fffde4,#ffe5a7 60%,#ffb974)
+}
+.story-moon:before{
+  inset:-170%;background:radial-gradient(closest-side,#ffeb9d 6%,#ffc67785 23%,#ffc47125 48%,transparent)
+}
+.story-moon:after{inset:-55%;background:url(shelf-dial.svg) center/contain;opacity:.82}
+.story-clouds{position:absolute;inset:11% -12% 51%;background:url(story-clouds.svg) center/100% 100%}
+.story-clouds:before{
+  left:77%;top:-19%;width:10%;height:2px;opacity:0;rotate:-24deg;
+  background:linear-gradient(90deg,#fffae4,#ffde9980 15%,transparent);border-radius:100%
+}
+.story-city{
+  position:absolute;bottom:0;left:82%;translate:-82% 0;height:100%;aspect-ratio:2;
+  min-width:100%;background:url(story-city.svg) center/100% 100%
+}
+/* A sín a város 960 egység magas rajzán a 650. sornál fut. */
+.story-train{
+  position:absolute;bottom:32.29%;height:8%;aspect-ratio:6;left:8%;
+  background:url(story-train.svg) center/contain no-repeat
+}
+.story-night:after{
+  inset:0;background:linear-gradient(90deg,transparent 25%,#070e2466 46% 54%,transparent 75%),
+    linear-gradient(transparent 62%,#060a1ade 98%)
+}
+@media(max-aspect-ratio:6/5){
+  .story-moon{left:11%;top:26%;height:min(12%,15vw)}
+  .story-city{left:90%}
+  .story-clouds{inset-inline:-44%}
+  .story-clouds:before{left:66%}
+  .story-night:after{background:linear-gradient(transparent 23%,#060c2426 45%,#060a1aeb 96%)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .story-night:before{animation:story-stars 6s ease-in-out infinite alternate}
+  .story-moon:after{animation:story-orbit 105s linear infinite}
+  .story-clouds{animation:story-wind 34s ease-in-out -13s infinite alternate}
+  .story-clouds:before{animation:story-meteor 14s linear -11s infinite}
+  .story-train{animation:story-rail 24s linear -6s infinite}
+  @keyframes story-stars{from{opacity:.42;transform:translateY(-2%)}to{opacity:1;transform:translateY(1%)}}
+  @keyframes story-orbit{to{transform:rotate(1turn)}}
+  @keyframes story-wind{from{transform:translateX(-9%)}to{transform:translateX(9%)}}
+  @keyframes story-meteor{
+    0%{opacity:0;transform:translateX(30%)}
+    2%{opacity:1}
+    9%,100%{opacity:0;transform:translateX(-155%)}
+  }
+  @keyframes story-rail{from{transform:translateX(calc(-8vw - 100%))}to{transform:translateX(92vw)}}
+}
 .story-heading{margin-bottom:clamp(24px,4svh,64px)}
 .story-heading small,.other-book small{display:flex;align-items:center;justify-content:center;gap:1em;font-size:clamp(10px,1.5svh,17px);letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:#ffdd93}
 .story-heading small:before,.story-heading small:after{content:'';height:1px;width:clamp(32px,6vw,120px);background:linear-gradient(90deg,transparent,#ffda85)}

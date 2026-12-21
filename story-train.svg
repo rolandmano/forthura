@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 80">
+  <defs>
+    <radialGradient id="lamp">
+      <stop stop-color="#fffece"/><stop offset=".2" stop-color="#ffcc5e" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#ff9849" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#fff5a9" stop-opacity=".8"/><stop offset="1" stop-color="#ffbb65" stop-opacity="0"/>
+    </linearGradient>
+    <g id="car">
+      <path fill="#0b112a" d="M0 77V64l5-4h69l5 4v13z"/>
+      <path stroke="#de895b" d="M4 61h71M0 74h79"/>
+      <path stroke="#ffcd75" stroke-width="6" stroke-dasharray="7 3" d="M6 68h68"/>
+    </g>
+  </defs>
+  <path stroke="#070a18" stroke-width="4" d="M5 78h385"/>
+  <use href="#car"/><use href="#car" x="81"/><use href="#car" x="162"/><use href="#car" x="243"/>
+  <path fill="#0b1021" d="M326 79V59h-3v-4h31v4h-3v4h6v-5h7v5h10v-8l-3-5h13l-3 5v8h6l6 9 5 7Z"/>
+  <path fill="#ffe397" d="M330 59h6v7h-6zm9 0h6v7h-6zM354 66h32v2h-32zM371 50h13v2h-13z"/>
+  <path fill="url(#beam)" d="M391 70l89-19v29h-58z"/>
+  <ellipse cx="392" cy="70" rx="28" ry="15" fill="url(#lamp)"/>
+  <circle cx="392" cy="70" r="3" fill="#ffffcf"/>
+  <path fill="#b7c8e8" opacity=".24" d="M377 49q-8-10-25-10-11 0-19-7-11 3-32-3-14 3-33-4-44 1-66-13 9-9 32-6 17-11 37 2 17-5 30 5 22-4 36 8 21-1 27 9 19 1 13 19"/>
+</svg>

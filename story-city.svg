@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 960" preserveAspectRatio="none">
+  <title>Glimmer éjszakai gyorsvonala</title>
+  <defs>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#343559"/><stop offset="1" stop-color="#111a33"/>
+    </linearGradient>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#986d93" stop-opacity="0"/><stop offset="1" stop-color="#cf8c83" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#273052"/><stop offset="1" stop-color="#0b1329"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5c3"/><stop offset=".18" stop-color="#ffb24c" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#fb7050" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="windows" width="71" height="62" patternUnits="userSpaceOnUse">
+      <path stroke="#ffb270" opacity=".8" stroke-width="4" stroke-dasharray="3 5 3 13 3 5 3 21" d="M0 5H71M8 16h51M32 46h37M18 56h45"/>
+      <path stroke="#ffe494" stroke-width="4" stroke-dasharray="3 13 3 5 3 21" d="M16 26H64M0 36h48M0 46h27M55 16h14M0 56h17"/>
+      <path stroke="#ade7fd" stroke-width="3" d="M40 26h3M24 36h3M0 16h3M48 5h3M64 56h3"/>
+    </pattern>
+    <path id="block" d="M0 210V54h16V38h21v6h6v26h14V21h9V11h6v10h15V0h24v7h6v35h9V31h30v18h9v39h10V67l12-10h20v-9h8v9h5v80h8V30h12V20h9v10h6v-8h8V9h5v13h19v51h7V46h21v10h10v154Z"/>
+    <g id="district">
+      <use href="#block"/>
+      <use href="#block" fill="url(#windows)" opacity=".8"/>
+      <path fill="#10132b" opacity=".55" d="M37 38v172h13V70h-7V44h-6zM108 0v210h11V42h-2V7h-6V0zM156 31v179h15V88h-6V49h-9zM207 57v153h17v-73h-4V57zM281 22v188h13V73h-7V22Z"/>
+    </g>
+    <g id="spire">
+      <path fill="#242542" d="M-23 200V98h-6l12-12V59h-5l11-12L0-33l11 80 11 12h-5v27l12 12h-6v102Z"/>
+      <path fill="#534059" d="M0-33l-11 80-11 12h5v27l-12 12h6v102h9V97l5-11V57l4-9Z"/>
+      <path stroke="#ffcf83" stroke-width="3" d="M-10 64v17M-3 64v17M4 64v17M11 64v17M-16 106v31M-8 106v31M0 106v31M8 106v31M16 106v31"/>
+      <path stroke="#ffb36b" d="M0-26v-31M-21 59h42M-25 95h50M-24 146h48"/>
+      <circle cy="-57" r="10" fill="url(#glow)"/><circle cy="-57" r="2" fill="#fffab4"/>
+    </g>
+    <g id="clock">
+      <use href="#spire" transform="translate(-60 49) scale(.67 1.18)"/>
+      <use href="#spire" transform="translate(60 49) scale(.67 1.18)"/>
+      <path fill="#111934" d="M-54 310V80l14-16V-42l-6-4 18-21 15-65 13-84 13 84 15 65 18 21-6 4V64l14 16v230Z"/>
+      <path fill="#414569" d="M0-216l-13 84-15 65-18 21 6 4V64l-14 16v230h17V78l9-15V-43l14-20Z"/>
+      <path stroke="#f6af65" stroke-width="2" fill="none" d="M0-205v-40M-44-44h88M-38-38h76M-44 66h88M-54 80h108M-52 142h104M-31-65h62M-19-104h38"/>
+      <path stroke="#ffcd84" stroke-width="5" d="M-29 89v42M-18 89v42M-7 89v42M7 89v42M18 89v42M29 89v42M-7-94v21M7-94v21"/>
+      <circle cy="-244" r="22" fill="url(#glow)"/><circle cy="-244" r="3" fill="#fff7a4"/>
+      <circle r="60" fill="url(#glow)" opacity=".55"/>
+      <circle r="31" fill="#ffbf69" stroke="#f99351" stroke-width="2"/>
+      <circle r="26" fill="#ffe2a1" stroke="#5d3942" stroke-width="5" stroke-dasharray="2 11.61"/>
+      <path fill="none" stroke="#482941" stroke-width="3" d="M-12-10L0 0l11-20"/>
+      <circle r="3" fill="#482941"/>
+      <path fill="#942e43" d="M-14 36h28v86L0 108l-14 14Z"/>
+      <path fill="none" stroke="#ffb366" d="M0 46l7 10-7 10-7-10Z"/>
+    </g>
+    <g id="stack">
+      <path fill="#121a31" d="M-19 215l9-188h-4V18h4V6h-6V0h32v6h-6v12h4v9h-4l9 188Z"/>
+      <path stroke="#60405a" stroke-width="4" d="M-6 25l-8 190"/>
+      <path stroke="#ef9b6f" stroke-width="2" d="M-14 3h26M-12 24h24M-10 65h20M-12 110h24"/>
+    </g>
+    <pattern id="arches" width="160" height="310" patternUnits="userSpaceOnUse" y="650">
+      <path fill="#101830" d="M0 0h160v310h-26V105a54 54 0 0 0-108 0v205H0Z"/>
+      <path fill="none" stroke="#343756" stroke-width="5" d="M22 310V104a58 58 0 0 1 116 0v206"/>
+      <path fill="#232842" d="M0 35h9v275H0zM151 35h9v275h-9z"/>
+      <path fill="#923243" d="M-12 35h24v74L0 98l-12 11zM148 35h24v74l-12-11-12 11z"/>
+      <path fill="none" stroke="#fdbd68" d="M0 45l7 10-7 10-7-10ZM160 45l7 10-7 10-7-10Z"/>
+      <path stroke="#ffc669" stroke-width="4" stroke-dasharray="5 6" d="M13 18h137"/>
+      <circle cx="80" cy="34" r="23" fill="url(#glow)"/>
+      <circle cx="80" cy="34" r="3" fill="#ffeb94"/>
+    </pattern>
+  </defs>
+  <!-- A távoli hegygerincek és a külső kerületek -->
+  <path fill="#695074" opacity=".62" d="M0 310l65 43 41-8 114 72 51-19 59 20 95-59 31 7 110-76 21 19 23-3 84 72 51-5 94 52 228-24 124-82 31 6 55-51 88 71 24-7 69 60 196-42 97-67 58 35 89-79 22 12v371H0Z"/>
+  <path fill="#483f64" d="M0 375l59 10 58 43 61-19 140 65 68-48 38 6 79-46 52-55 86 83 63-28 55 38 229 32 152-74 17 10 92-41 77 59 118-76 88 73 49-7 48 10 72-36 43 3 75-62 51 24 50-37v376H0Z"/>
+  <g fill="#383557" opacity=".85">
+    <use href="#district" transform="translate(0 416) scale(.75 .9)"/>
+    <use href="#district" transform="translate(240 447) scale(.75 .9)"/>
+    <use href="#district" transform="translate(480 403) scale(.75 .9)"/>
+    <use href="#district" transform="translate(720 459) scale(.75 .9)"/>
+    <use href="#district" transform="translate(960 402) scale(.75 .9)"/>
+    <use href="#district" transform="translate(1200 428) scale(.75 .9)"/>
+    <use href="#district" transform="translate(1440 381) scale(.75 .9)"/>
+    <use href="#district" transform="translate(1680 408) scale(.75 .9)"/>
+  </g>
+  <use href="#spire" transform="translate(403 416) scale(.7)"/>
+  <use href="#spire" transform="translate(1310 382) scale(.68)"/>
+  <use href="#spire" transform="translate(1832 349) scale(.85)"/>
+  <path fill="url(#mist)" d="M0 344h1920v207H0z"/>
+  <path fill="url(#stone)" d="M0 445Q960 652 1920 445V960H0Z"/>
+  <path fill="none" stroke="#ffbc78" stroke-width="4" d="M0 445Q960 652 1920 445"/>
+  <path fill="none" stroke="#121932" stroke-width="92" stroke-dasharray="8 54" d="M0 494Q960 701 1920 494"/>
+  <use href="#spire" transform="translate(203 352) scale(.9 1.25)"/>
+  <use href="#spire" transform="translate(128 413) scale(.7 .94)"/>
+  <use href="#spire" transform="translate(273 411) scale(.8)"/>
+  <use href="#clock" transform="translate(1574 351)"/>
+  <use href="#spire" transform="translate(541 400) scale(1.05)"/>
+  <use href="#spire" transform="translate(583 444) scale(.65)"/>
+  <use href="#spire" transform="translate(1400 425)"/>
+  <use href="#stack" transform="translate(51 325) scale(1.4 1.6)"/>
+  <use href="#stack" transform="translate(94 410) scale(.83 1.3)"/>
+  <use href="#stack" transform="translate(1720 409) scale(.94 1.32)"/>
+  <use href="#stack" transform="translate(1766 375) scale(1.2 1.5)"/>
+  <use href="#stack" transform="translate(1909 325) scale(1.5 1.8)"/>
+  <g fill="url(#wall)">
+    <use href="#district" transform="translate(0 484) scale(1.15 1.2)"/>
+    <use href="#district" transform="translate(361 510) scale(.95 1.13)"/>
+    <use href="#district" x="660" y="543"/>
+    <use href="#district" x="973" y="558"/>
+    <use href="#district" transform="translate(1280 487) scale(1.07 1.28)"/>
+    <use href="#district" transform="translate(1610 474) scale(1 1.35)"/>
+  </g>
+  <path fill="url(#mist)" d="M0 492h1920v293H0z"/>
+  <g fill="#151d36">
+    <use href="#district" transform="translate(-48 590) scale(1.55 1.7)"/>
+    <use href="#district" transform="translate(435 632) scale(1.55 1.7)"/>
+    <use href="#district" transform="translate(918 616) scale(1.55 1.7)"/>
+    <use href="#district" transform="translate(1401 598) scale(1.65 1.75)"/>
+  </g>
+  <path fill="url(#arches)" d="M0 650h1920v310H0z"/>
+  <path stroke="#e29859" stroke-width="3" d="M0 650h1920"/>
+  <path stroke="#51405a" stroke-width="4" d="M0 678h1920"/>
+  <path fill="#080f24" d="M0 700l54 34v-17h19v31l63 42v19h61v-27h23v27h26v59l129-56 58 28v-25h20v34l86 46 421-27 259 36 198-50v-16h15v14l79-27 68 39 92-70v-46h22v28l32-25 88 58v-68h28v37l79-106V960H0Z"/>
+</svg>
