@@ -3,7 +3,7 @@ const menedekComic = {
   "title": "Tisztítás",
   "dir": "comic/menedek",
   "fullCover": true,
-  "revision": "?v=1",
+  "revision": "?v=2",
   "alt": [
     "Az Utolsó Menedék: Tisztítás · I. rész, 1. fejezet",
     "A bírói emelvény előtt Franek összekulcsolja megbilincselt kezét.",

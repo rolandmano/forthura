@@ -3,7 +3,7 @@ const menedek2Comic = {
   "title": "Kedves Idegen",
   "dir": "comic/menedek/02",
   "fullCover": true,
-  "revision": "?v=1",
+  "revision": "?v=2",
   "alt": [
     "Az Utolsó Menedék: Tisztítás · I. rész, 2. fejezet – Kedves Idegen",
     "Franek a karcos tükörbe néz. Az álláról legördül egy könnycsepp. A napfényben egy fekete kiskutya billenti félre a fejét.",
