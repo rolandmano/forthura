@@ -148,6 +148,10 @@ body>header nav a{white-space:nowrap}
 .chapter-title{font-size:clamp(13px,1.7vw,16px);font-weight:750;margin-top:3px;text-shadow:0 2px 6px #000}
 .chapter-card .chapter-resume{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(11px,3vw,14px)}
 @media(max-width:740px){.story-chapters{--chapter-width:min(65vw,37svh,260px);padding-block:58px 25px}}
+@media(max-width:640px){
+  .chapter-dots{display:grid;grid-template-columns:repeat(8,auto)}
+  .chapter-dots button{width:clamp(22px,6.25vw,32px);height:32px}
+}
 @media(max-width:559px){
   .story-chapters .story-caption{gap:.27em}
   .story-chapters .story-caption b{font-size:.55em}

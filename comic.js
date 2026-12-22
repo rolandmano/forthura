@@ -211,23 +211,27 @@ const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label
 const otherBase='#mas-tortenetek/az-utolso-menedek';
 const otherChapters=[
   menedekComic,menedek2Comic,menedek3Comic,menedek4Comic,menedek5Comic,
-  menedek6Comic,menedek7Comic,menedek8Comic,menedek9Comic,menedek10Comic
+  menedek6Comic,menedek7Comic,menedek8Comic,menedek9Comic,menedek10Comic,
+  menedek11Comic,menedek12Comic,menedek13Comic,menedek14Comic,menedek15Comic,menedek16Comic
 ];
 const otherHash=book=>otherBase+'/'+(otherChapters.indexOf(book)+1);
 const otherKey=book=>'forthura.comic.'+book.id;
 let resumeOther=null,returnChapter=null;
 const chapterShelf=$('#chapter-shelf');
-chapterShelf.innerHTML=otherChapters.map((book,i)=>`<div class="chapter-card">
-  <a class="other-book" href="${otherHash(book)}" aria-label="I. rész · ${i+1}. fejezet – ${book.title} olvasása">
+chapterShelf.innerHTML=otherChapters.map((book,i)=>{
+  const part=book.part||'I. rész';
+  return `<div class="chapter-card">
+  <a class="other-book" href="${otherHash(book)}" aria-label="${part} · ${i+1}. fejezet – ${book.title} olvasása">
     <span class="book">
       <span class="book-cover"><img loading="lazy" src="${coverPath(book)}" alt=""></span>
       <span class="spine"></span><span class="pages"></span><span class="foot"></span>
     </span>
-    <span class="story-caption"><b>I. rész</b><strong>${i+1}. fejezet</strong>${icon('right')}</span>
+    <span class="story-caption"><b>${part.split(' · ')[0]}</b><strong>${i+1}. fejezet</strong>${icon('right')}</span>
     <span class="chapter-title">${book.title}</span>
   </a>
   <button type="button" class="chapter-resume" hidden></button>
-</div>`).join('');
+</div>`;
+}).join('');
 const chapterCards=Array.from(chapterShelf.children);
 const chapterPrev=$('#chapter-prev'),chapterNext=$('#chapter-next');
 const chapterDots=otherChapters.map((book,i)=>{
