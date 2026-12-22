@@ -200,19 +200,43 @@ track.addEventListener('click',e=>{if(dragged&&e.detail)e.preventDefault()});
 function paper(n){
   if(issue===historyComic)return historyComic.paper(n);
   const coverTitle=issue.fullCover?'':`<span class="masthead"><span>Madarász Roland</span><strong>Forthura</strong><span>Az Ezüst Tőr</span></span><span class="cover-title"><img src="${issue.dir}/title.webp${issue.revision||''}" alt="${issue.title}"></span>`;
+  const isOther=otherChapters.includes(issue);
   const words=issue.text[n].map(([type,x,y,w,text,angle=0])=>
-    `<span class="letter ${type}" style="left:${x}%;${otherChapters.includes(issue)&&y<0?'bottom':'top'}:${otherChapters.includes(issue)?Math.abs(y):y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
-  return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?words:coverTitle}</span>`;
+    `<span class="letter ${type}" style="left:${x}%;${isOther&&y<0?'bottom':'top'}:${isOther?Math.abs(y):y}%;width:${w}%;transform:rotate(${angle}deg)">${text}</span>`).join('');
+  const memory=issue.memoryInsets?.[n];
+  const inset=memory?`<span aria-hidden="true" class="memory-inset" style="background-image:url(${memory.src});background-size:${memory.crop};background-position:${memory.position}"></span>`:'';
+  return `<span class="paper" data-sheet="${n}"><img draggable="false" alt="${pageName(n)} – ${issue.alt[n]}" src="${imagePath(n)}">${n?inset+words:coverTitle}</span>`;
 }
 const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
 const otherBase='#mas-tortenetek/az-utolso-menedek';
-const otherChapters=[menedekComic,menedek2Comic];
-const chapterCards=all('.story-chapters .chapter-card');
+const otherChapters=[menedekComic,menedek2Comic,menedek3Comic,menedek4Comic,menedek5Comic,menedek6Comic,menedek7Comic];
 const otherHash=book=>otherBase+'/'+(otherChapters.indexOf(book)+1);
 const otherKey=book=>'forthura.comic.'+book.id;
 let resumeOther=null;
+$('.chapter-scenery').innerHTML=otherChapters.map((book,i)=>{
+  const background=book.background??['glimmer.svg','alagut.svg'][i];
+  const still=book.still??['glimmer-allo.svg','alagut-allo.svg'][i];
+  return `<picture class="${i===0?'active':''}">
+    ${still?`<source media="(prefers-reduced-motion: reduce)" srcset="${book.dir}/${still}">`:''}
+    <img loading="lazy" alt="" src="${book.dir}/${background}">
+  </picture>`;
+}).join('');
+$('.chapter-shelf').innerHTML=otherChapters.map((book,i)=>`<div class="chapter-card">
+  <a class="other-book" href="${otherHash(book)}" aria-label="I. rész · ${i+1}. fejezet – ${book.title} olvasása">
+    <span class="book">
+      <span class="book-cover"><img loading="lazy" src="${coverPath(book)}" alt=""></span>
+      <span class="spine"></span><span class="pages"></span><span class="foot"></span>
+    </span>
+    <span class="story-caption"><b>I. rész</b><strong>${i+1}. fejezet</strong>${icon('right')}</span>
+    <span class="chapter-title">${book.title}</span>
+  </a>
+  <button type="button" class="chapter-resume" hidden></button>
+</div>`).join('');
+const chapterCards=all('.chapter-card');
+const chapterScenery=all('.chapter-scenery picture');
 function selectScenery(book){
-  $('.story-chapters').dataset.scenery=book.id;
+  const index=otherChapters.indexOf(book);
+  chapterScenery.forEach((scene,i)=>scene.classList.toggle('active',i===index));
 }
 chapterCards.forEach((card,i)=>{
   const book=otherChapters[i];
@@ -354,13 +378,13 @@ function render(n,animate=false){
   if(issue===historyComic)issue.update(cursor,indices);
   view.scrollTo(0,0);
   if(animate&&a!==old&&!reduced.matches){
-    const forward=a>old;
-    const node=forward?papers.lastElementChild:papers.firstElementChild;
-    node.animate([
-      {transform:`perspective(1300px) rotateY(${forward?-65:65}deg)`,filter:'brightness(.52)'},
-      {transform:'perspective(1300px) rotateY(0deg)',filter:'brightness(1)'}
-    ],{duration:380,easing:'cubic-bezier(.15,.75,.3,1)'});
-    node.style.transformOrigin=forward?'left':'right';
+    const offset=a>old?-8:8;
+    for(const page of papers.children){
+      page.animate([
+        {transform:`translateX(${offset}%)`,filter:'brightness(.52)'},
+        {transform:'translateX(0)',filter:'brightness(1)'}
+      ],{duration:380,easing:'cubic-bezier(.15,.75,.3,1)'});
+    }
   }
   $('#folio').textContent=a?indices.join('–')+' / '+lastPage:'Borító';
   all('#page-steps [data-step]').forEach(btn=>btn.setAttribute('aria-current',indices.includes(+btn.dataset.step)?'page':'false'));
@@ -451,8 +475,9 @@ view.addEventListener('touchend',e=>{
   if(!touch)return;
   const dx=e.changedTouches[0].clientX-touch.clientX,dy=e.changedTouches[0].clientY-touch.clientY;
   touch=null;
-  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.3))(dx>0?prev:next).click();
+  if(Math.abs(dx)>Math.max(45,Math.abs(dy)*1.3))(dx>0?next:prev).click();
 },{passive:true});
+view.addEventListener('touchcancel',()=>{touch=null},{passive:true});
 papers.onclick=e=>{
   const sheet=e.target.closest('.paper');
   if(issue===historyComic&&sheet&&issue.action(e.target,+sheet.dataset.sheet))return;

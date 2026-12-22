@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="worlds.css">
   <link rel="stylesheet" href="tortenelem.css?v=8">
   <link rel="stylesheet" href="bestarium.css?v=2">
-  <link rel="stylesheet" href="mas-tortenetek.css?v=3">
+  <link rel="stylesheet" href="mas-tortenetek.css?v=4">
   <link rel="preload" href="shelf-landscape.svg" as="image">
   <script defer src="story.js?v=70"></script>
   <script defer src="chronicle-data.js?v=1"></script>
@@ -95,7 +95,12 @@
   <script defer src="tortenelem.js?v=8"></script>
   <script defer src="comic/menedek/dialogue.js?v=1"></script>
   <script defer src="comic/menedek/02/dialogue.js?v=1"></script>
-  <script defer src="comic.js?v=95"></script>
+  <script defer src="comic/menedek/03/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/04/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/05/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/06/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/07/dialogue.js?v=1"></script>
+  <script defer src="comic.js?v=96"></script>
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
@@ -367,35 +372,9 @@
         </a>
       </div>
       <div class="story-chapters" hidden>
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="comic/menedek/glimmer-allo.svg">
-          <img loading="lazy" alt="" src="comic/menedek/glimmer.svg">
-        </picture>
+        <div class="chapter-scenery" aria-hidden="true"></div>
         <div class="story-top"><a href="#mas-tortenetek"><i data-icon="left"></i>Más történetek</a><h1>Az Utolsó Menedék: Tisztítás</h1></div>
-        <picture class="tunnel">
-          <source media="(prefers-reduced-motion: reduce)" srcset="comic/menedek/02/alagut-allo.svg">
-          <img loading="lazy" alt="" src="comic/menedek/02/alagut.svg">
-        </picture>
-        <div class="chapter-card">
-          <a class="other-book" href="#mas-tortenetek/az-utolso-menedek/1" aria-label="I. rész · 1. fejezet – Tisztítás olvasása">
-            <span class="book">
-              <span class="book-cover"><img loading="lazy" src="comic/menedek/cover.webp" alt="Tisztítás"></span>
-              <span class="spine"></span><span class="pages"></span><span class="foot"></span>
-            </span>
-            <span class="story-caption"><b>I. rész</b><strong>1. fejezet</strong><i data-icon="right"></i></span>
-          </a>
-          <button class="chapter-resume" id="other-resume" hidden></button>
-        </div>
-        <div class="chapter-card">
-          <a class="other-book" href="#mas-tortenetek/az-utolso-menedek/2" aria-label="I. rész · 2. fejezet – Kedves Idegen olvasása">
-            <span class="book">
-              <span class="book-cover"><img loading="lazy" src="comic/menedek/02/cover.webp" alt="Kedves Idegen"></span>
-              <span class="spine"></span><span class="pages"></span><span class="foot"></span>
-            </span>
-            <span class="story-caption"><b>I. rész</b><strong>2. fejezet</strong><i data-icon="right"></i></span>
-          </a>
-          <button class="chapter-resume" hidden></button>
-        </div>
+        <div class="chapter-shelf"></div>
       </div>
     </section>
   </main>
