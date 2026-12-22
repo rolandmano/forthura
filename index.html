@@ -31,7 +31,7 @@
   <link rel="stylesheet" href="worlds.css">
   <link rel="stylesheet" href="tortenelem.css?v=8">
   <link rel="stylesheet" href="bestarium.css?v=2">
-  <link rel="stylesheet" href="mas-tortenetek.css?v=4">
+  <link rel="stylesheet" href="mas-tortenetek.css?v=5">
   <link rel="preload" href="shelf-landscape.svg" as="image">
   <script defer src="story.js?v=70"></script>
   <script defer src="chronicle-data.js?v=1"></script>
@@ -100,7 +100,10 @@
   <script defer src="comic/menedek/05/dialogue.js?v=1"></script>
   <script defer src="comic/menedek/06/dialogue.js?v=1"></script>
   <script defer src="comic/menedek/07/dialogue.js?v=1"></script>
-  <script defer src="comic.js?v=96"></script>
+  <script defer src="comic/menedek/08/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/09/dialogue.js?v=1"></script>
+  <script defer src="comic/menedek/10/dialogue.js?v=1"></script>
+  <script defer src="comic.js?v=97"></script>
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
@@ -372,9 +375,17 @@
         </a>
       </div>
       <div class="story-chapters" hidden>
-        <div class="chapter-scenery" aria-hidden="true"></div>
+        <picture class="chapter-scenery" aria-hidden="true">
+          <source media="(prefers-reduced-motion: reduce)" srcset="comic/menedek/glimmer-allo.svg">
+          <img loading="lazy" alt="" src="comic/menedek/glimmer.svg">
+        </picture>
         <div class="story-top"><a href="#mas-tortenetek"><i data-icon="left"></i>Más történetek</a><h1>Az Utolsó Menedék: Tisztítás</h1></div>
-        <div class="chapter-shelf"></div>
+        <div class="chapter-shelf" id="chapter-shelf" role="region" aria-label="Fejezetek" tabindex="0"></div>
+        <div class="chapter-controls" role="group" aria-label="Fejezetválasztó">
+          <button type="button" class="round" id="chapter-prev" aria-controls="chapter-shelf" aria-label="Előző fejezet" disabled><i data-icon="left"></i></button>
+          <div class="chapter-dots"></div>
+          <button type="button" class="round" id="chapter-next" aria-controls="chapter-shelf" aria-label="Következő fejezet"><i data-icon="right"></i></button>
+        </div>
       </div>
     </section>
   </main>

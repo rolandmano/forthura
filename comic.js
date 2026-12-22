@@ -209,19 +209,15 @@ function paper(n){
 }
 const thumb=n=>`<button data-sheet-link="${n}" title="${pageName(n)}" aria-label="${pageName(n)}"><img src="${issue.dir}/thumb-${insertedPageFile(n)}.webp${issue.revision||'?v=2'}" alt=""><span>${n||'Borító'}</span></button>`;
 const otherBase='#mas-tortenetek/az-utolso-menedek';
-const otherChapters=[menedekComic,menedek2Comic,menedek3Comic,menedek4Comic,menedek5Comic,menedek6Comic,menedek7Comic];
+const otherChapters=[
+  menedekComic,menedek2Comic,menedek3Comic,menedek4Comic,menedek5Comic,
+  menedek6Comic,menedek7Comic,menedek8Comic,menedek9Comic,menedek10Comic
+];
 const otherHash=book=>otherBase+'/'+(otherChapters.indexOf(book)+1);
 const otherKey=book=>'forthura.comic.'+book.id;
-let resumeOther=null;
-$('.chapter-scenery').innerHTML=otherChapters.map((book,i)=>{
-  const background=book.background??['glimmer.svg','alagut.svg'][i];
-  const still=book.still??['glimmer-allo.svg','alagut-allo.svg'][i];
-  return `<picture class="${i===0?'active':''}">
-    ${still?`<source media="(prefers-reduced-motion: reduce)" srcset="${book.dir}/${still}">`:''}
-    <img loading="lazy" alt="" src="${book.dir}/${background}">
-  </picture>`;
-}).join('');
-$('.chapter-shelf').innerHTML=otherChapters.map((book,i)=>`<div class="chapter-card">
+let resumeOther=null,returnChapter=null;
+const chapterShelf=$('#chapter-shelf');
+chapterShelf.innerHTML=otherChapters.map((book,i)=>`<div class="chapter-card">
   <a class="other-book" href="${otherHash(book)}" aria-label="I. rész · ${i+1}. fejezet – ${book.title} olvasása">
     <span class="book">
       <span class="book-cover"><img loading="lazy" src="${coverPath(book)}" alt=""></span>
@@ -232,15 +228,49 @@ $('.chapter-shelf').innerHTML=otherChapters.map((book,i)=>`<div class="chapter-c
   </a>
   <button type="button" class="chapter-resume" hidden></button>
 </div>`).join('');
-const chapterCards=all('.chapter-card');
-const chapterScenery=all('.chapter-scenery picture');
-function selectScenery(book){
-  const index=otherChapters.indexOf(book);
-  chapterScenery.forEach((scene,i)=>scene.classList.toggle('active',i===index));
+const chapterCards=Array.from(chapterShelf.children);
+const chapterPrev=$('#chapter-prev'),chapterNext=$('#chapter-next');
+const chapterDots=otherChapters.map((book,i)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.title=`${i+1}. fejezet · ${book.title}`;
+  button.setAttribute('aria-label',button.title);
+  button.onclick=()=>selectChapter(i);
+  $('.chapter-dots').append(button);
+  return button;
+});
+let centeredChapter=-1;
+const chapterIndex=index=>Math.max(0,Math.min(chapterCards.length-1,index));
+function selectChapter(index,behavior=reduced.matches?'instant':'smooth'){
+  const card=chapterCards[chapterIndex(index)];
+  chapterShelf.scrollTo({left:card.offsetLeft-chapterCards[0].offsetLeft,behavior});
 }
+function updateChapterControls(){
+  const step=chapterCards[1].offsetLeft-chapterCards[0].offsetLeft;
+  if(!step)return;
+  const index=chapterIndex(Math.round(chapterShelf.scrollLeft/step));
+  if(index===centeredChapter)return;
+  centeredChapter=index;
+  chapterPrev.disabled=index===0;
+  chapterNext.disabled=index===chapterCards.length-1;
+  chapterDots.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+}
+chapterPrev.onclick=()=>selectChapter(centeredChapter-1);
+chapterNext.onclick=()=>selectChapter(centeredChapter+1);
+chapterShelf.addEventListener('scroll',updateChapterControls,{passive:true});
+new ResizeObserver(updateChapterControls).observe(chapterShelf);
+chapterShelf.addEventListener('keydown',event=>{
+  if(event.altKey||event.ctrlKey||event.metaKey)return;
+  const focused=chapterCards.indexOf(event.target.closest('.chapter-card'));
+  const current=focused<0?centeredChapter:focused;
+  const index={ArrowLeft:current-1,ArrowRight:current+1,Home:0,End:chapterCards.length-1}[event.key];
+  if(typeof index!=='number')return;
+  event.preventDefault();
+  chapterCards[chapterIndex(index)].querySelector('a').focus({preventScroll:true});
+  selectChapter(index);
+});
 chapterCards.forEach((card,i)=>{
   const book=otherChapters[i];
-  for(const event of ['pointerenter','focusin'])card.addEventListener(event,()=>selectScenery(book));
   card.querySelector('button').onclick=()=>{
     resumeOther=book;
     location.hash=otherHash(book);
@@ -253,6 +283,13 @@ function otherStories(){
   $('.story-library').hidden=chapters;
   $('.story-chapters').hidden=!chapters;
   if(!chapters)return;
+  if(!chapter&&returnChapter){
+    const index=otherChapters.indexOf(returnChapter);
+    selectChapter(index,'instant');
+    chapterCards[index].querySelector('a').focus({preventScroll:true});
+    returnChapter=null;
+  }
+  updateChapterControls();
   otherChapters.forEach((book,i)=>{
     const button=chapterCards[i].querySelector('button');
     let marker=0;
@@ -264,7 +301,6 @@ function otherStories(){
       storageKey=otherKey(book);
       lastPage=book.text.length-1;
       saved=button.hidden?0:marker;
-      selectScenery(book);
     }
   });
   return chapter;
@@ -428,8 +464,9 @@ $('#comic-back').onclick=()=>{
   document.body.classList.remove('cinema');
   papers.replaceChildren();
   if(otherChapters.includes(issue)){
-    if(location.hash===otherHash(issue))location.hash=otherBase;
-    if(location.hash===otherBase)chapterCards[otherChapters.indexOf(issue)].querySelector('a').focus({preventScroll:true});
+    const current=otherHash(issue);
+    if(location.hash===current||location.hash===otherBase)returnChapter=issue;
+    if(location.hash===current)location.hash=otherBase;
     return;
   }
   if(issue===historyComic){
