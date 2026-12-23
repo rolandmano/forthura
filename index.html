@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="style.css?v=45">
   <link rel="stylesheet" href="chronicle.css?v=1">
   <link rel="stylesheet" href="family-trees.css?v=2">
-  <link rel="stylesheet" href="comic.css?v=54">
+  <link rel="stylesheet" href="comic.css?v=55">
   <link rel="stylesheet" href="community.css?v=2">
   <meta name="forthura-api" content="/api">
   <meta name="forthura-supabase-url" content="https://bqunoevdqtgvubkhkgrm.supabase.co">
@@ -33,11 +33,11 @@
   <link rel="stylesheet" href="bestarium.css?v=2">
   <link rel="stylesheet" href="mas-tortenetek.css?v=6">
   <link rel="preload" href="shelf-landscape.svg" as="image">
-  <script defer src="story.js?v=70"></script>
+  <script defer src="story.js?v=71"></script>
   <script defer src="chronicle-data.js?v=1"></script>
   <script defer src="family-trees.js?v=3"></script>
   <script defer src="family-records.js?v=1"></script>
-  <script defer src="app.js?v=70"></script>
+  <script defer src="app.js?v=71"></script>
   <script defer src="bestarium-adatok.js?v=1"></script>
   <script defer src="bestarium.js?v=2"></script>
   <script defer src="chronicle.js?v=1"></script>
@@ -90,6 +90,7 @@
   <script defer src="comic/thoros7/dialogue.js?v=4"></script>
   <script defer src="comic/prixy8/dialogue.js?v=5"></script>
   <script defer src="comic/danzoo7/dialogue.js?v=3"></script>
+  <script defer src="comic/ahel/dialogue.js?v=3"></script>
   <script defer src="tortenelem-adatok.js?v=3"></script>
   <script defer src="tortenelem-kockak.js?v=8"></script>
   <script defer src="tortenelem.js?v=8"></script>
@@ -109,7 +110,7 @@
   <script defer src="comic/menedek/14/dialogue.js?v=1"></script>
   <script defer src="comic/menedek/15/dialogue.js?v=1"></script>
   <script defer src="comic/menedek/16/dialogue.js?v=1"></script>
-  <script defer src="comic.js?v=98"></script>
+  <script defer src="comic.js?v=99"></script>
   <script defer src="community.js?v=2"></script>
   <script defer src="atlas-data.js?v=2"></script>
   <script defer src="crests.js"></script>
@@ -215,6 +216,7 @@
           <a href="#kepregeny/thoros7"></a>
           <a href="#kepregeny/prixy8"></a>
           <a href="#kepregeny/danzoo7"></a>
+          <a href="#kepregeny/ahel"></a>
         </div>
         <div class="shelf-controls">
           <button class="round" id="shelf-prev" aria-controls="issues" aria-label="Előző képregény"><i data-icon="left"></i></button>
@@ -233,7 +235,7 @@
         <a href="#szereplok/csaladfak">Családfák</a>
       </div>
       <div id="cast-profiles">
-      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button><button>Lilly V.</button><button>Thoros VI.</button><button>Prixy VII.</button><button>Danzoo VI.</button><button>Lilly VI.</button><button>Thoros VII.</button><button>Prixy VIII.</button><button>Danzoo VII.</button></div>
+      <div class="filters"><button>Mind</button><button>Prológus</button><button>Thomas</button><button>Danzoo I.</button><button>Prixy I.</button><button>Lilly I.</button><button>Ginerva</button><button>Prixy II.</button><button>Rod</button><button>Lilly II.</button><button>Danzoo II.</button><button>Prixy III.</button><button>Thoros I.</button><button>Ginerva II.</button><button>Lilly III.</button><button>Rod II.</button><button>Danzoo III.</button><button>Thoros II.</button><button>Ginerva III.</button><button>Lilly IV.</button><button>Prixy IV.</button><button>Danzoo IV.</button><button>Rod III.</button><button>Thoros III.</button><button>Lorena I.</button><button>Ginerva IV.</button><button>Rod IV.</button><button>Thoros IV.</button><button>Ginerva V.</button><button>Marco I.</button><button>Lorena II.</button><button>Prixy V.</button><button>Rod V.</button><button>Thoros V.</button><button>Ginerva VI.</button><button>Marco II.</button><button>Lorena III.</button><button>Ginerva VII.</button><button>Prixy VI.</button><button>Rod VI.</button><button>Danzoo V.</button><button>Lilly V.</button><button>Thoros VI.</button><button>Prixy VII.</button><button>Danzoo VI.</button><button>Lilly VI.</button><button>Thoros VII.</button><button>Prixy VIII.</button><button>Danzoo VII.</button><button>Ahel I.</button></div>
       <div id="portraits"></div>
       </div>
       <div id="family-trees" hidden>

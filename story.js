@@ -319,8 +319,20 @@ const cast = [
   [46,"frontcadet","A sorasi kadét","Gyógyító a keleti frontról","A csizmáján még ott a limpiai agyag. Mire Prixy megkérdezi, hol tanult ilyen gyorsan kötést cserélni, a fiú már a vászon végét igazítja az ujjai közé."],
   [46,"avianmedic","Az animorf orvos","A fióka gyógyítója","A hajából fakó tollak merednek elő. Mielőtt a kék fiókához érne, az anyjától kér egy tenyérnyi helyet."],
   [46,"keyguard","A kulcsos őr","Őrségben Prixy cellájánál","A lámpása mellett tartja a kulcsait. Amikor meghallja, mi baja a fiókának, egy pillanatra elgondolkodik. Aztán föláll, és ő maga is benéz a rácson."],
-  [46,"towerprisoners","A többi fogoly","Égtorony rabjai","A szomszédos cellákban még mindig a szalmán alszanak. Egyikük fölül a kövön csikorduló acél hangjára."]
+  [46,"towerprisoners","A többi fogoly","Égtorony rabjai","A szomszédos cellákban még mindig a szalmán alszanak. Egyikük fölül a kövön csikorduló acél hangjára."],
+  [48,"sofler","Sofler","A főház tanácsosa","Soflerre maradt, hogy jelentse az ötezer lila köpenyes elmaradását. Mielőtt Ahel elé lépett, a hadvezérekkel is beszélt. Mind ugyanazt tanácsolták neki."],
+  [48,"boldazar","Boldazar","A Mágus Tanács hadtestének harmadik parancsnoka","A kísérői fekete hollót viselnek, az övét arannyal hímezték. Két lovassal jött Rhéna alá. Amikor leszáll a nyeregből, még csak hátra sem néz, követik-e."]
 ];
+const ahelProfiles={
+  dolor:{role:"Az Ezüst Rend főbírója",bio:"Öt apró lila zászlót tűzött a térképre. Ahel még arra is emlékszik, hogyan igazította meg Dolor az utolsót, mielőtt a szavát adta."},
+  eagleriders:{role:"Soras saslovasai",bio:"Amikor Vermer védői a hídra szorították az ezüstvérteseket, a saslovasok a fal fölött kerültek a hátukba. Egyiküknek sikerült bejutnia a kapuházba."},
+  antleredeagle:{name:"A királysas",role:"Agancsos óriás aranysas",bio:"Peris Kékszárny szerint ő Soras legszentebb lénye. Egyetlen gazdája és ura van, maga Rohan király. Amikor a viharban kitárja a szárnyát, aranyfény csillan az esőcseppeken."},
+  ahel:{role:"Az Ezüst Rend főháza",bio:"Gyerekként a húga mellett várta, kinek a fejére kerül a korona. Vermer falainál már pontosan tudta, melyik koronát akarja helyette."},
+  rohan:{role:"Soras királya",bio:"Flora nevénél megállt az olvasásban. Mire Ahel megtalálta a levelet, a király már mindkét fiával úton volt."},
+  peris:{role:"Rohan fia",bio:"A király hangjára elsőként ér a sasokhoz. A védőszemüvegét is a nyakában hagyja."},
+  noel:{role:"Soras hadvezére",bio:"Vermer ostrománál még Ahellel együtt vezette a sereget. Húga halálhírére az apjával és Perisszel azonnal elhagyja a tábort."},
+  prixy:{role:"Ahel húga",bio:"Ahel az ő kezét sejti a levél mögött. Bizonyítéka nincs rá, de egyetlen másik nefilinről sem tudja elképzelni, hogy így túljárjon az eszén."}
+};
 const prixy8Profiles={
   "prixy": {
     "role": "A rács innenső oldalán",
