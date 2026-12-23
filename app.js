@@ -129,8 +129,15 @@ const laterIssues={
   joben:[17,39,40,45],nanny:[17],volumber:[17,24,27,33,36],paulina:[17,24,27,33],harparia:[17,20,24,41,47],iceking:[17],
   witness:[18],sebastian:[18],colt:[18],rodwife:[18,21,38],oldking:[18],elizabeth:[18]
 };
+for(const id of Object.keys(lilly7Profiles)) (laterIssues[id]??=[]).push(49);
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter){
+  if(filter===50){
+    if(id==='lilly'||id==='pirter')return portraitPath(id,46);
+    if(id==='julianna')return 'cast/julianna-22.webp';
+    if(id==='helas')return portraitPath(id,48);
+    if(['christen','peris','mages','zakura'].includes(id))return 'cast/'+id+'-50.webp';
+  }
   if(filter===49&&id==='ahel')return 'cast/ahel-49.webp';
   if(filter===49&&id==='prixy')return 'cast/prixy-7.webp';
   if(filter===48){
@@ -197,7 +204,7 @@ function portraitPath(id,filter){
   if((filter===7||filter===11)&&(id==='prixy'||id==='ahel'))return `cast/${id}-${filter}.webp`;
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
-const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles};
+const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles};
 const castById=new Map(cast.map(profile=>[profile[1],profile]));
 function showCast(filter){
   castFilters.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===filter));

@@ -102,7 +102,9 @@ const issues=[
   {id:'danzoo7', title:'Messzebb innen', dir:'comic/danzoo7', revision:'?v=2', fullCover:true, text:danzoo7Lettering, alt:danzoo7Alt,
     lead:'Legutóbb apa zárt be ide a farkassal. Most én fordítottam el a kulcsot. Mire a fenti résen besüt a nap, ki kell találnom, hová mehetnénk Lionával.'},
   {id:'ahel', title:'A hollók zászlaja', dir:'comic/ahel', revision:'?v=3', fullCover:true, text:ahelLettering, alt:ahelAlt,
-    lead:'Amikor megláttam a porfelhőt, riadót fújattam. Három lovasért. Aztán kibomlott a zászlójuk, és már azt kívántam, bárcsak egy egész sereg jött volna helyettük.'}
+    lead:'Amikor megláttam a porfelhőt, riadót fújattam. Három lovasért. Aztán kibomlott a zászlójuk, és már azt kívántam, bárcsak egy egész sereg jött volna helyettük.'},
+  {id:'lilly7', title:'A vég kezdete', dir:'comic/lilly7', revision:'?v=2', fullCover:true, text:lilly7Lettering, alt:lilly7Alt,
+    lead:'Azt hittem, ezen az ülésen egyedül én tudok olyasmit, amit a király szívesen elhallgatna. Aztán megcsörrent a lánc, és Johanna egyenesen rám nézett.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -373,7 +375,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel'].includes(issue.id);
+  letteringToggle.hidden=!['lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

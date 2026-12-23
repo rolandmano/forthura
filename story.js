@@ -321,8 +321,29 @@ const cast = [
   [46,"keyguard","A kulcsos őr","Őrségben Prixy cellájánál","A lámpása mellett tartja a kulcsait. Amikor meghallja, mi baja a fiókának, egy pillanatra elgondolkodik. Aztán föláll, és ő maga is benéz a rácson."],
   [46,"towerprisoners","A többi fogoly","Égtorony rabjai","A szomszédos cellákban még mindig a szalmán alszanak. Egyikük fölül a kövön csikorduló acél hangjára."],
   [48,"sofler","Sofler","A főház tanácsosa","Soflerre maradt, hogy jelentse az ötezer lila köpenyes elmaradását. Mielőtt Ahel elé lépett, a hadvezérekkel is beszélt. Mind ugyanazt tanácsolták neki."],
-  [48,"boldazar","Boldazar","A Mágus Tanács hadtestének harmadik parancsnoka","A kísérői fekete hollót viselnek, az övét arannyal hímezték. Két lovassal jött Rhéna alá. Amikor leszáll a nyeregből, még csak hátra sem néz, követik-e."]
+  [48,"boldazar","Boldazar","A Mágus Tanács hadtestének harmadik parancsnoka","A kísérői fekete hollót viselnek, az övét arannyal hímezték. Két lovassal jött Rhéna alá. Amikor leszáll a nyeregből, még csak hátra sem néz, követik-e."],
+  [49,"ravenwardens","A hollós őrök","A Mágus Tanács katonái","Ketten kísérik Soras követét a tanácsterembe. Mikor a király int, mindketten otthagyják a foglyot, és elindulnak a padsorok felé."],
+  [49,"zork","Lord Zork","Arkanória letaszított ura","Zikka és Zakura apja. Madam Rohendar szerint az egykori diktátor most egy sötét cellában tölti a napjait."],
+  [49,"omega","Lord Omega","Arkanória új vezetője","Lilly arra kíváncsi, hogyan fogadná egy távoli birodalom Ezüst Város pusztulását. Rohendar úgy ismeri Omegát, mint a béke és a józan ész hívét."]
 ];
+const lilly7Profiles={
+ lilly:{role:"A Büszkeségek Völgyének helytartója",bio:"Már az ülés előtt végigméri a mestereket. Úgy hiszi, ismeri mindegyikük gyenge pontját. Az ajtó felől megszólaló lánccsörgésre mégis ő kezdi tördelni az ujjait."},
+ christen:{role:"Az oktatás mestere",bio:"Hosszú hetek óta orvos jár hozzá. Gidiont még sikerül visszatartania. Amikor meghallja, hány életről dönt ma a Tanács, már ő sem tud csendben maradni."},
+ gidion:{role:"Az építészet mestere",bio:"A hajó készen áll, de mielőtt elhagyná a fővárost, még feleletet vár egykori tanítványától. Aztán a felső padsorokra néz."},
+ gidionwife:{role:"Gidion félnefilin felesége",bio:"Lilly úgy tudja, hogy egyedül vele tettek kivételt. Férjével a homoktengeren át készülnek elhagyni a vidéket."},
+ uther:{role:"Valestera királya",bio:"Az emelvényről egyetlen biccentéssel ad szót a fogolynak. A gyermekeit még mindig keresik, de az ülésen egy másik család eltűnt örököseiről esik szó."},
+ julianna:{name:"Johanna Thodor",role:"Rod lánya",bio:"A királyi emelvény közeléből figyeli Lillyt. Amikor bevezetik Perist, már pontosan tudja, merre kell néznie."},
+ pirter:{role:"A Háború új mestere",bio:"Ashayban Lord Dént tartotta féken. A trón mellől ő számol be Zork gyermekeinek eltűnéséről és a puccs híréről."},
+ boldazar:{role:"A Mágus Tanács hadtestének harmadik parancsnoka",bio:"Miközben Uther a feltételeket ismerteti, az aranyhollós parancsnok már Ahel felé vágtat. Nyergéhez erősítve viszi a király által aláírt békeegyezményt."},
+ ladvig:{role:"A kincstárnok",bio:"Az ülés előtt egy kézitükör köti le. Perisnek még az első mondatát sem engedné végigmondani."},
+ peris:{role:"Soras politikai foglya",bio:"Rohan fia önként érkezett. Azt már két fegyveres őr biztosítja, hogy egyelőre ne is térhessen haza."},
+ rohendar:{role:"A Mágus Tanács tisztviselője",bio:"Egyetlen biccentésére fegyveresek nyitják ki az ajtót. Amikor Christen visszakérdez, egy pillanatra a botján forgó fényre süti a szemét."},
+ mages:{role:"A Mágus Tanács küldöttsége",bio:"Fehér palástjukon fekete holló. A szemközti padsorban foglalnak helyet. A legfiatalabb is éppen olyan komoly, mint a legöregebb."},
+ helas:{role:"A Titkok Mestere",bio:"Gidion hiába várja a hangját. Aztán a magasból ibolyaszín köd ereszkedik végig a lépcsőkön."},
+ pirate:{role:"Lilly egykori férje",bio:"Egy pillanatra ismét érzi Lilly, milyen volt, amikor még fogta a kezét a hajón."},
+ zikka:{role:"Zork fia",bio:"Pirter értesülései szerint a herceg eltűnt. A tanácsteremben senki sem mondja meg, hol keressék."},
+ zakura:{role:"Zork lánya",bio:"Pirter a hercegnő nevéhez köti a Rend nevű szektát. A testvérek készülő puccsáról a Háború mestere is csak híreket hallott."}
+};
 const ahelProfiles={
   dolor:{role:"Az Ezüst Rend főbírója",bio:"Öt apró lila zászlót tűzött a térképre. Ahel még arra is emlékszik, hogyan igazította meg Dolor az utolsót, mielőtt a szavát adta."},
   eagleriders:{role:"Soras saslovasai",bio:"Amikor Vermer védői a hídra szorították az ezüstvérteseket, a saslovasok a fal fölött kerültek a hátukba. Egyiküknek sikerült bejutnia a kapuházba."},
