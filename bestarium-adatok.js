@@ -34,9 +34,9 @@ const bestarium = [
   },
   {
     id:'varazsszor', name:'Varázsszőr', group:'beast', kind:'Az uralkodók hátasa',
-    gift:'Az aranykor előjele',
+    gift:'Két ívelt szarv',
     text:'A kihaltnak hitt hátas hófehér bundáján ezüstfény fut végig. Szeme halványkéken izzik, fejét két ívelt, elefántcsontszínű szarv koronázza.',
-    note:'A legenda szerint egy évszázadban csupán egyszer mutatkozik halandók előtt. Aki megpillantja, béke és addig sosem látott jólét közeledtére számíthat.'
+    note:'Egykor uralkodók és nagy mágusok lovagoltak rajtuk. A vadászatok és a háborúk miatt alig maradt belőlük. Thomas az Erdőségből hozta el a hátasát.'
   },
   {
     id:'varnisz', name:'Varnisz', group:'mage', kind:'Észak jégmágusa',

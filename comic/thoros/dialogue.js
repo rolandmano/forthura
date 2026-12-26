@@ -1,6 +1,6 @@
 // A buborékok helye és szélessége az oldal százalékában.
 const thorosAlt = [
-  "Thoros a lebegő palotára néz. Két aranytallér lebeg a tenyere fölött.",
+  "Thoros az ablaküveghez hajol. Az üvegben a lebegő palota tükröződik. A párkányon két tallér és egy búzakalász.",
   "A Völgy háztetői fölött fénylik az Isteni Birodalom. Egy padlásszobában lovagi kesztyű, bor és vörös szivacs hever a mosdótálnál.",
   "A dézsában ülő Dandarion borral a kezében nevet. A karcsú, félmeztelen Thoros vörös szivaccsal mossa a vállát, majd csendre inti.",
   "Pofa tallérokat számol. Thoros emlékeiben a félszemű Edmund kenyeret nyújt felé a hóban, majd kezet ráz a bíbor kabátos, tollas kalapú Patkánnyal.",

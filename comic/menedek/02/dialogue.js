@@ -1,4 +1,6 @@
 const menedek2Comic = {
+  background: "comic/menedek/02/alagut.svg",
+  still: "comic/menedek/02/alagut-allo.svg",
   "id": "menedek2",
   "title": "Kedves Idegen",
   "dir": "comic/menedek/02",

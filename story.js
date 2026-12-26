@@ -1,14 +1,14 @@
 'use strict';
 const cast = [
   [0,'julia','Julia Heart','Lavos királynője','A Heart család női ágán öröklődő főnixtűz hordozója. Lávakő ostromakor a palota erkélyéről figyeli, ahogy a város, amelyet rábíztak, darabjaira hullik.'],
-  [0,'amanda','Amanda','Julia nővére','Elsőszülöttként egykor őt illette volna a trón. Anyja más utat választott neki. A végső órában húga a legdrágább kincsét bízza rá.'],
+  [0,'amanda','Amanda','Julia nővére','Elsőszülöttként őt illette volna a trón, de anyjuk más sorsot szánt neki. Amikor Julia megkéri, hogy vigye Lorenát a menedékbe, Amanda még bízik benne, hogy húga a Főnix erejével megfordíthatja a csatát.'],
   [0,'lorena','Lorena','A legkisebb hercegnő','Ötévesen is megérzi az elhallgatott félelmet és a közelgő veszélyt. A lángoló város képét és anyja főnixét együtt kell magával vinnie.'],
-  [0,'soldier','A hírnök','A palota katonája','A déli kaputól érkezik a toronyba. Egy ezüst pecsétgyűrűvel hozza meg a hírt, amit képtelen szavakba önteni.'],
+  [0,'soldier','A hírnök','A palota katonája','A déli kapunál még látta a hercegnőket. Sáros vértben kapaszkodik fel a toronyba. Az ezüst pecsétgyűrű elárulja, amit képtelen kimondani.'],
   [0,'escape','A dajkák és a mesterek','A királyi kíséret','Két dajka próbálja megnyugtatni Lorenát. Két mesterrel együtt várják Julia döntését, miközben a csata zaja már a folyosókról hallatszik.'],
   [0,'frost','A jégmágus','Az alak a hegyek fölött','A krónikák szerint az ősi rúnák titkát ismeri. Lorena csak egy mozdulatlan, fekete alakot lát, mielőtt a hegyeken megindul a fagy.'],
-  [1,'thomas','Thomas Lurthea','Limpia trónörököse','Húszéves, négy évet töltött a Kolosszus katonai akadémiáján. Utolsó küldetése után apja Holdja lehet. Abban már kevésbé biztos, hogy erre vágyik.'],
-  [1,'spancer','Spancer','Az Aranyhadsereg kadétja','Egyedül ő szólíthatja a nevén a herceget. A csípős válaszokban verhetetlen, a nyeregben már korántsem ilyen magabiztos.'],
-  [1,'lender','Lender','A mágusosztag kadétja','Kétszer bukott meg a záróvizsgán. Fekete haja mögé rejti az arcát, és hallgat, ha az akadémiára kerüléséről faggatják.'],
+  [1,'thomas','Thomas Lurthea','Limpia trónörököse','Épp húszéves, négy évet töltött a Kolosszus katonai akadémiáján. Az Ezüst Erdőben két kadét parancsnoka. Ha sikerrel járnak, apja Holdja lesz. Attól fél, hogy ezzel évtizedekre megpecsételi a sorsát.'],
+  [1,'spancer','Spancer','Az Aranyhadsereg kadétja','Egyedül ő szólíthatja a nevén a herceget. A nyeregben bizonytalan, de amikor kardot kell rántani, Thomas mindig számíthatott rá.'],
+  [1,'lender','Lender','A mágusosztag kadétja','Két egymást követő évben bukott meg a záróvizsgán. Az erdőben ő figyelmezteti először a többieket, hogy talán körbejárnak. Fekete haja mögé rejti az arcát, és hallgat, ha az akadémiára kerüléséről faggatják.'],
   [1,'forest','Varázsszőr','Thomas hátasa','Hófehér, két ívelt, elefántcsontszínű szarvval. Egykor királyok és nagy mágusok hátasa volt. A vadászatok és a háborúk után alig maradt belőlük.'],
   [1,'eagle','Az arany sas','Az uralkodók madara','Lender szerint százévente egyszer kerül halandó szeme elé. A hagyomány békét és jólétet ígér annak a kornak, amelyben feltűnik.'],
   [1,'ravens','A hollók','Az Ezüst Erdő raja','A lombok közt várakozó madarak egyszerre mozdulnak. Spancer egyetlen családról tud, amely képes parancsolni nekik.'],
@@ -28,6 +28,9 @@ const cast = [
   [2,"rose","Rózsa","Az utolsó bajnok","Az égiek közül ő távozott utolsóként. Ginerva abban reménykedik, hogy az Anyák meg tudják idézni fia temetésére."],
   [2,"oldking","Danzoo Valkűr","Limpia tizenötödik uralkodója","A király, akiről Uther a második fiát elnevezte. Kimondta, hogy ha van fiúörökös, őt illeti a trón, akkor is, ha a nővérei előbb születtek."],
   [2,"leila","Leila Thodor","Danzoo Valkűr királynéja","Négy lány után fiút szült. Férje ekkor írta át az öröklés rendjét. Évszázadokkal később ezzel a törvénnyel dől el az ikrek sorsa."],
+  [2,"twintutor","Az ikrek nevelőnője","Danzoo és Liona nevelője","Reggelente az ikrek még el tudják rejteni az ételt. Ebédnél már a nevelőnő figyeli őket. Ha nem esznek, szól a királynak."],
+  [2,"elyra","Elyra","Az égi bajnokok egyike","Egy halandót választott társául. A férfi, akire isteni erejét hagyta, Limpia első emberi királya lett."],
+  [2,"ranekton","I. Ranekton Valkűr","Limpia első emberi királya","Rioderos Valkűr volt a neve, amikor beleszeretett Elyrába. A bajnok ráruházta az erejét. A trónra már I. Ranekton néven lépett."],
   [2,"champions","Az égi bajnokok","A lebegő város építői","Joko professzor szerint az istenek csatája után tizenkét égi katona maradt a földön. A magasba emelték a várost, hogy közelebb lehessenek elveszett otthonukhoz."],
   [2,"leva","A lévák","A lebegő város őrei","A bajnokok mágiája tartja egyben ezeket az ősi kőgólemeket. Hangtalanul siklanak a palota tornyai között. Jégkék szemük minden mozdulatot követ, de az arcuk rezzenéstelen marad."],
   [2,"harparia","A Harpariák","Szárnyas hátasok","Vékony vörös csőrük kattogásától Danzoo hátán feláll a szőr. Repülés közben kedvük szerint változtatják a súlyukat. Ők kötik össze a Völgyet a fellegvárral."],
@@ -64,6 +67,8 @@ const cast = [
   [6,"assassin","A merénylő","Az ismeretlen nefilin","Rongyokba öltözött, zöld bőrű öregember. Úgy tör át a katonák sorfalán, hogy alig jut idő közbelépni. Prixynek csak később jut eszébe, milyen drága lehetett a tőre."],
   [6,"violetguard","A lila vértes","A bírák testőre","Négyen kísérik a bírákat az ünnepen. Amikor a sorfal szétnyílik, egyikük még Divine-nál is hamarabb ránt kardot."],
   [6,"silverguard","Az ezüstlovasok","A Főház védelmezői","Heten indulnak útnak ezüstszőrű lovakon. A templomban elég egy fenyegető mozdulat, és máris kivont pengékkel védik a Florento testvéreket."],
+  [6,"silvermounts","Az ezüstszőrű lovak","A Főház hét hátasa","A menetben hét lovas kíséri a Főházat. Amikor a hetedik ló Prixy mellé ér, Divine jelenti, hogy a papok készen állnak."],
+  [6,"festivalreptile","A megvadult hüllő","Egy régi ünnep emléke","Az óházi nemes azzal próbálja csitítani Dolort, hogy máskor is történt baj. Egyszer egy megvadult hüllőt szabadítottak a tömegre."],
   [6,"grandma","Prixy nagymamája","A fésű hangja","Amikor Prixy egy régi délutánt idéz fel, először a fésű puha sercegését hallja. Aztán meglátja a nagymamáját, amint sötét haját fésüli."],
   [6,"friend","A gyerekkori barátnő","Az erdőszéli emlék","A fűben heverve addig nevettek, amíg az erdő széle is visszhangzott tőlük. Prixy egy apró, szivárványszínű buborékban látja viszont."],
   [6,"sailor","A hajósfiú","Prixy első szerelme","Idegen földről érkezett. Az ünnep estéjén a félénk csókja is visszatér Prixy emlékeiben."],
@@ -89,6 +94,7 @@ const cast = [
   [8,"tavernguards","A két katona","Mangus asztaltársai","A kocsmában füttyel kísérik az udvarhölgy táncát. Mire észreveszik az ajtóban álló asszonyt, már késő."],
   [8,"serpents","Az északi kígyónép","A Lurtheák régi ellenségei","Mangus történetében az ősei a kígyónéppel is hadban álltak. A fekete fagy végül mindent elpusztított, ami kedves volt az északiaknak."],
   [8,"fisharmy","A vízi harcosok","Aqraba serege","Hajóik Limpia felé indultak. Mangus még évtizedekkel később is emlékszik rá, milyen nehezen adták fel Walter vasból és kőből emelt várát."],
+  [8,"senecawolf","Seneca fehér farkasa","Az aranyhadsereg élén","Mangus szerint a király a leghatalmasabb fehér farkasán szállt hajóra. Aqraba partján az állat gazdájával együtt a roham élén tört előre."],
   [8,"villagers","Tej falu népe","A vendéglátók","Amikor az aranyhintó átgördül a kapun, a házak előtt mindenki meghajol. Lilly pontosan tudja, mit suttognak majd a csukott ajtók mögött."],
   [9,"joben","Joben","Az arkanóriai ruhatervező","Ő öltöztette Danzoot Thomas trónörökösi ünnepségére is. A herceg még emlékszik, mennyire szúrt a bronzszövet. Most egyetlen kérdésére megáll Joben kezében a fésű."],
   [9,"motherpriest","Az Anya-papnő","Thomas búcsúztatója","Pitypangot szőttek a fátylába. Ginerva elérte, hogy az idős papnő a palota kapujában az ősi áldással indítsa utolsó útjára a fiát."],
@@ -99,7 +105,7 @@ const cast = [
   [9,"ziasz","Ziász","A láng istene","A víz után a tűz következik az áldásban. A papnő tisztaságot és őszinte szívet kér Ziásztól a hercegnek."],
   [9,"pholine","Pholine","A gyógyítás istennője","A papnő azért fohászkodik, hogy Pholine gyógyító fénye ragyogja be Thomast az ismeretlen ösvényen. A templomban otthonért és jólétért is hozzá fordulnak."],
   [9,"tailez","Tailez","Az őrzők ura","Az Anya-papnő arra kéri, hogy emeljen pajzsot az elesett herceg köré. Védelmében Thomas szelleme végre megpihenhet."],
-  [9,"meredy","Szent Meredy","Mindenki anyja","Az Anyák rendje az ő tanításait követi. A gyászmenet indulása előtt az idős papnő hozzá intézi utolsó kérését. Nyissa meg országa kapuit Thomas előtt."],
+  [2,"meredy","Szent Meredy","Mindenki anyja","Az Anyák rendje az ő tanításait követi. A gyászmenet indulása előtt az idős papnő hozzá intézi utolsó kérését. Nyissa meg országa kapuit Thomas előtt."],
   [10,"peris","Peris Kékszárny","Soras diplomatája és intézője","A pilótasisak alatt rövid kék haj, a védőszemüveg mögött zafírkék szem. Olyan könnyedén szökell fel az Égikert lépcsőin, hogy a két nefilin hamar szem elől téveszti."],
   [10,"kukorica","Kukorica","Peris óriássasa","Ezüsttollainak simogatásától elbóbiskol. Egyetlen szem érett kukorica láttán viszont jobb, ha senki sem nyúl a csőre közelébe."],
   [10,"selena","Selena","Shinra zafír gyöngyszeme","Rohan néhai felesége. Prixy a limpiai találkozó óta emlékszik bokáig érő fekete hajára és arra, hogyan nézett rá Uther. Rohan azt meséli el, milyen anya volt."],
@@ -191,7 +197,10 @@ const cast = [
   [21,"gardenfolk","A palotakert apró népe","A kertészek segítői","Johanna az ablakból figyeli őket. Egy kék gnóm a hervadó rózsákat ápolja, egy lapos, szürke kis lény pedig formára rágja a sövényt."],
   [22,"blueguest","A nefilin vendég","A Valkűr utca foglya","Thoros a mulatságon látta utoljára. Akkor még csókok borították a nyakát. Most két aranypáncélos vonszolja végig a sáron."],
   [22,"valleyfamilies","A Völgy családjai","Az Aranygárda útjában","A katonák házról házra járnak. Egy emberasszony is az utcára kerül velük. Thoros a kapualjból hallja, ahogy a félnefilin gyerekek anyának szólítják."],
-  [23,"karty","Karty Heart","Lorena nővére","Amikor leereszkedett a zárókő, lila tűzzel tartotta vissza a fagyot. Ötvenöt éve alszik. A haja már végigér a kőágyról a padlóig."],
+  [23,"karty","Karthy Heart","Lorena nővére","Amikor leereszkedett a zárókő, lila tűzzel tartotta vissza a fagyot. Ötvenöt éve alszik. A haja már végigér a kőágyról a padlóig."],
+  [23,"lavosrear","A kék vértes","A menekülők hátvédje","Lorena hátranéz a palota alatti járatban. A mögöttük futó katona páncélján jégvirágok nyílnak, aztán a fém üvegként megreped."],
+  [23,"lavosgate","A kapunál álló katona","Karthy megmentője","Miközben a fagy elnyeli a lila lángokat, egy kesztyűs kéz nyúl ki a zárókő alól. Az utolsó pillanatban rántja be a hercegnőt."],
+  [23,"lavosyoung","A Vájatok fiataljai","A Tűz Fészkében","A menedékben születtek. Az idősek még emlékeznek a napfényre, ők viszont csak a felszínre boruló jégről hallottak. Gyanakodva figyelik a királynőt."],
   [23,"sierrastaff","Sierra","A királynő intézője","A Láva Szívéig siet a bányászok hírével. Mire Lorena elé ér, a szemüvegét egészen ellepi a pára."],
   [23,"zikka","Zikka","Arkanória hercege","Nyolc éve vették el apjától Arkanóriát. A herceg már szinte hibátlanul beszéli Lorena nyelvét. Egyetlen kérdésre mégsem ad választ, amellyel a királynő beérné. Hogyan jutott be a lezárt menedékbe?"],
   [23,"zakura","Zakura","Zikka nővére","Zikka szerint a nővére éppen úgy beszélt a világ meghódításáról, mint Lorena. Amikor a királynő rákérdez a sorsára, a herceg félrenéz."],
@@ -247,6 +256,7 @@ const cast = [
   [29,"dorothy","Dorothy Nag","A legfiatalabb helytartó","Tizenhét éves. Néhány napja temette el az apját. A felszínt csak anyja meséiből ismeri, mégis ő az első, aki választ ad Lorena kérésére."],
   [29,"thesir","A Thesir","A phoranti sámán","Zikka emlékeit kutatva ködbe ütközött. A herceg múltja és jövője egyaránt rejtve maradt előtte."],
   [29,"phoenixseer","A látó főnixkirálynő","Az elveszett tekercs szerzője","Álmaiban mindent elnyelő sötétséget látott. Jóslata szerint a veszedelemmel csak egy olyan főnixkirálynő szállhat szembe, aki előbb egyesíti Forthurát."],
+  [29,"blazewife","Solon felesége","A Blaze család","A kisfiuk most tanulja a sárkánymágiát. Amikor a királynő a felszínre hívja őket, Solon kettőjük életét félti."],
   [29,"blazeson","Solon fia","Az első lángok","Most ismerkedik a sárkánymágiával. Amikor a királynő a felszínről beszél, Solon a feleségére és rá gondol."],
   [29,"rationmother","Anya és gyermeke","A felső vájatok lakói","Az anya az üres kis tenyeret simogatva ígéri, hogy másnap több lesz a fejadag. Lorena az ő történetüket meséli el a helytartóknak."],
   [29,"rescuer","A féllábú bányász","A társai megmentője","A társait próbálta kimenteni egy mauronik karmai közül. Az egyik lábát elveszítette."],
@@ -273,6 +283,7 @@ const cast = [
   [34,"startitan","A Titán","A Sötét Csillag harcosa","A bőre alól szikla türemkedik elő. Az oszlop vésetén a társai fölé magasodik. A Titánok a Holt Szigetek mágiájából merítettek erőt, hogy szembeszálljanak az égiekkel."],
   [34,"blazemages","A sárkánymágusok","Solon Blaze három gyilkosa","Vörös sárkánymaszkban lépnek elő a füstből. A páncéljukra kovácsolt pikkelyekről Marco azonnal felismeri, melyik házat szolgálják."],
   [34,"satayshades","Satay lidércei","Az ősi háború árnyai","Arctalan alakok törnek fel a mélyből az ősi domborművön. Meredy tizenkét bajnoka ellenük emelte aranyfegyverét."],
+  [35,"embergirl","A kislány a tömegben","A főnixtűz útjában","Amikor a könyv hamuvá hullik, az elsők között éri el a kitörő tűz. A kezéhez kap. Lorena a sikolyára is emlékszik."],
   [35,"eloy","Eloy","A fekete páncélosok parancsnoka","A pajzsát a királynő elé tartja. Hetven embere maradt a válaszfalnál, és most azt a parancsot kapja, hogy nyisson utat a tömegnek."],
   [35,"sootfamily","A vájatlakó anya és fiai","A sorfal előtt","Két kisfiát szorítja magához a fáklyák között. Amikor a csákányok megállnak a levegőben, ő meri először számonkérni a királynőn az üres éléskamrákat."],
   [35,"rustpick","A csákányos bányász","A Vasháromszög kapujánál","Magasra emeli rozsdás csákányát. Tudja, hogy odalent selyemben járnak a nagyurak, miközben a vájatokban alig maradt valami, amiből ruhát lehetne varrni."],
@@ -324,8 +335,41 @@ const cast = [
   [48,"boldazar","Boldazar","A Mágus Tanács hadtestének harmadik parancsnoka","A kísérői fekete hollót viselnek, az övét arannyal hímezték. Két lovassal jött Rhéna alá. Amikor leszáll a nyeregből, még csak hátra sem néz, követik-e."],
   [49,"ravenwardens","A hollós őrök","A Mágus Tanács katonái","Ketten kísérik Soras követét a tanácsterembe. Mikor a király int, mindketten otthagyják a foglyot, és elindulnak a padsorok felé."],
   [49,"zork","Lord Zork","Arkanória letaszított ura","Zikka és Zakura apja. Madam Rohendar szerint az egykori diktátor most egy sötét cellában tölti a napjait."],
-  [49,"omega","Lord Omega","Arkanória új vezetője","Lilly arra kíváncsi, hogyan fogadná egy távoli birodalom Ezüst Város pusztulását. Rohendar úgy ismeri Omegát, mint a béke és a józan ész hívét."]
+  [49,"omega","Lord Omega","Arkanória új vezetője","Lilly arra kíváncsi, hogyan fogadná egy távoli birodalom Ezüst Város pusztulását. Rohendar úgy ismeri Omegát, mint a béke és a józan ész hívét."],
+  [50,"zakguards","A testőrök","Zakura kísérői","A kocsiig kísérik úrnőjüket. A rozsdás ajtónál mindketten odakint maradnak."],
+  [50,"zakdoor","A kapuőr","A klub ajtónállója","Pengét élez a sikátorban. Csak akkor néz fel, amikor hiába várja a jelszót."],
+  [50,"redmasks","A vörös maszkosok","A Rend emberei","Hátulról lesegítik Zakuráról a bundát, majd az intésére kétfelől indulnak el a tánctéren."],
+  [50,"zakdancer","A táncos","Zakura kiszemeltje","A fehér hajú férfi a tánctér közepén csak Zakurát látja. A körülöttük záruló gyűrűt már későn veszi észre."],
+  [50,"zakpriest","Az imádkozó asszony","A Rend híve","A föld alatti szentélyben hátratolja a csuklyáját. Könnyei végigfolynak a tetovált arcán."],
+  [50,"lordtitan","Lord Titán","Zakura nagyapja","Udvarában dolgozott a gépi hadisteneket tervező ikerpár. Zork szerint már ekkor elkezdődött a család küldetése."],
+  [50,"razhemer","Dr. Razhemer","A gépi hadistenek tervezője","Dr. Phisofer ikertestvére. Lord Titánnak építettek sereget. Zork beszéde után mindketten eltűntek."],
+  [50,"phisofer","Dr. Phisofer","A gépi hadistenek tervezője","Dr. Razhemer ikertestvére. Távozásukkor a terv kulcsát is magukkal vitték."],
+  [50,"tibald","Tibald","Arkanória trónörököse","Zork bátyja és Lord Omega apja. Koronázása napján merénylet áldozata lett."],
+  [50,"zakmother","Zakura anyja","A hercegnő emléke","Zakura úgy hiszi, anyja ma is élne, ha akkoriban olyan rend uralkodik, amilyet most ő akar teremteni."],
+  [50,"zaksister","Zakura húga","Az elveszített testvér","A nővére az édesanyjukkal együtt idézi fel. A veszteségükről még magában is alig tud beszélni."],
+  [50,"arkwoman","Az asszony a megállóban","Arkanória lakója","Az esőben megigazítja a kisfiú csuklyáját. Zakura az autó ablakán át látja őket."],
+  [50,"arkboy","A kisfiú a megállóban","Arkanória lakója","Az esőben is két kézzel szorítja a kis fémmadarat. Felnéz a fölé hajoló asszonyra."],
+  [50,"arksmiths","A hídépítők","Arkanória mesterei","Éjjel is dolgoznak a sérült hídon. Kalapácsaik fénye visszaverődik a vizes kövekről."]
 ];
+const zakuraProfiles={
+  "zakura": {
+    "name": "Lady Zakura",
+    "role": "A Rend vezetője",
+    "bio": "Nyolc éve készül arra, hogy kiszabadítsa az apját, és visszavegye Arkanória trónját. Criptótól már ennél is többet kér."
+  },
+  "zikka": {
+    "role": "Zakura öccse",
+    "bio": "Zakura úgy emlékszik, az öccsét sosem nyomasztotta, hogy egy nap a birodalomnak kell szentelnie az életét. Azt nem tudja megbocsátani neki, hogy magára hagyta."
+  },
+  "zork": {
+    "role": "Zork, a Hódító",
+    "bio": "Tibald halála után ő ült a trónra. A bátyja elleni merényletben sosem bizonyították a bűnösségét. Lánya ma is vele képzeli el Arkanória jövőjét."
+  },
+  "omega": {
+    "role": "Tibald fia",
+    "bio": "Zakura emlékeiben ő fordította a népet Zork családja ellen. A klubhoz vezető folyosó falán megmentőként ábrázolják."
+  }
+};
 const lilly7Profiles={
  lilly:{role:"A Büszkeségek Völgyének helytartója",bio:"Már az ülés előtt végigméri a mestereket. Úgy hiszi, ismeri mindegyikük gyenge pontját. Az ajtó felől megszólaló lánccsörgésre mégis ő kezdi tördelni az ujjait."},
  christen:{role:"Az oktatás mestere",bio:"Hosszú hetek óta orvos jár hozzá. Gidiont még sikerül visszatartania. Amikor meghallja, hány életről dönt ma a Tanács, már ő sem tud csendben maradni."},
@@ -726,7 +770,8 @@ const thoros3Profiles = {
 };
 
 const lorenaProfiles={
-  lorena:{name:'Lorena Heart',role:'A Főnixkirálynő',bio:'Ötéves volt, amikor bezárult mögötte a menedék kapuja. Hatvanévesen is a harmincéves arcát látja a vízben. Minden nap meglátogatja alvó nővérét, mielőtt a népe elé áll.'}
+  escape:{role:'A királyi dajkák és a mesterek',bio:'A palota alatti járatban a dajkák elbotlanak. A menedékben a mesterek védőrúnákat kezdenek rajzolni, amikor a Főnix lángja fellobban.'},
+  lorena:{name:'Lorena Heart',role:'A Főnixkirálynő',bio:'Ötéves volt, amikor bezárult mögötte a menedék kapuja. Hatvanévesen is a harmincéves arcát látja a vízben. Mindennap meglátogatja alvó nővérét, mielőtt a népe elé áll.'}
 };
 
 const rod4Profiles={
@@ -758,6 +803,12 @@ const marcoProfiles={
 };
 
 const lorena2Profiles={
+  karty:{role:'Lorena nővére',bio:'A jég elől menekülve a hátán viszi az ötéves Lorenát. A zárókő alatt előbb a húgát juttatja át, csak azután kerül ő maga is biztonságba.'},
+  julia:{role:'Lavos királynője',bio:'A menedékben már a vagyonukat számolják a nemesek, amikor Lorena édesanyja még a várost védi a jégmágusoktól.'},
+  amanda:{role:'Lorena nagynénje',bio:'Lysander a házasság meghiúsulását rója fel a Heart családnak. Lorena szerint a Lurtheák gúnnyal feleltek Amanda közeledésére.'},
+  marco:{role:'A királynő különleges egysége',bio:'Lorena úgy tudja, hogy az ezüstmaszkos mágus és társai még a Sötét Vájogokban harcolnak. Utána a Végtelen Labirintusba küldené őket.'},
+  jaffar:{role:'Az árnymágus',bio:'Marco és Vakond oldalán küzd a mauronikok ellen. A királynő a rejtett könyvtár felkutatását is hármukra bízná.'},
+  vakond:{role:'A térmágus',bio:'A mauronikok miatt került vissza a királynő egységébe. Lorena már a következő útját tervezi.'},
   lorena:{role:'A Főnix Királynő',bio:'Ötvenöt évig ő határozta meg, mennyi étel jut az embereknek. Most vasat és katonákat kér azoktól, akiknek sosem ürült ki a tányérjuk.'},
   redflower:{role:'Lorena férje',bio:'A felszínről érkezett üzenete háborúról és az örökös haláláról szól. Solon kételkedik benne, hogy a szövetség Lavos érdekeit szolgálja.'},
   zikka:{role:'Arkanória hercege',bio:'Dorothy abban bízik, hogy a felszínről érkezett herceg ismerhet egy járatot a jég alatt. Zikka azonban nem emlékszik rá, hogyan került a hegybe.'}
@@ -856,6 +907,7 @@ const marco2Profiles={
 };
 
 const lorena3Profiles={
+  julia:{role:'Lorena édesanyja',bio:'Lorena az édesanyjától kapta az amulettet és a Főnix erejét. Úgy hiszi, azon az éjszakán a Heart család régi keserűségét is örökölte.'},
   "lorena": {
     "role": "A Főnixkirálynő",
     "bio": "Ötvenöt év telt el, mióta a jég elzárta Lavost a felszíntől. Lorena még emlékszik a napfényre. Ezt az egyet ígéri meg azoknak a gyerekeknek, akik sosem látták."
@@ -870,7 +922,7 @@ const lorena3Profiles={
   },
   "solon": {
     "role": "A sárkány szószólója",
-    "bio": "A Titkos alagútból érkezik. A magasba emelt könyvvel és egyetlen ígérettel magára vonja az éhező tömeg figyelmét. Megnyitja a Vasháromszög raktárait."
+    "bio": "A Titkos alagútból érkezik. A magasba emelt könyvvel és egyetlen ígérettel magára vonja az éhező tömeg figyelmét. Azt ígéri, hogy megnyitja a Vasháromszög kapuit és visszaadja az elvett javakat."
   },
   "blazemages": {
     "role": "A vörös maszkos gárda",

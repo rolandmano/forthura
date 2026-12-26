@@ -1,9 +1,9 @@
 const menedek6Comic = {
+  background: "comic/menedek/06/terem.webp",
   id: "menedek6",
   title: "Suttogó",
   dir: "comic/menedek/06",
   fullCover: true,
-  background: "terem.webp",
   memoryInsets: {"6":{"src":"comic/menedek/05/3.webp","crop":"259% auto","position":"right 42%"}},
   alt: [
     "Az Utolsó Menedék: Tisztítás · I. rész, 6. fejezet – Suttogó",

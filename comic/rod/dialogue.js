@@ -1,161 +1,71 @@
-// A buborékok helye és szélessége az oldal százalékában.
 const rodAlt = [
-  "Két tűz között. Rod Thodor és Uther király farkasszemet néznek. A haditérképen egy fekete sakkirály két árnyékot vet.",
-  "Rod a fiával lép a dolgozószobába. Uther markában összegyűrődik a levél, a jelentéseken szétfolyik a tinta.",
-  "A király tanácsot kér a Háború Mesterétől. A válaszra éktelen haragra gerjed.",
-  "Uther az asztalra csap. Lángoló várost lát maga előtt, majd fáradtan helyet mutat a vendégeknek.",
-  "Rod és Holden leülnek. Rod felidézi Thomast, majd az északi királyságok hallgatására figyelmeztet.",
-  "A király az asztalon dobol. Rod felveti, hogy valaki kicserélhette a herceg parancsát.",
-  "Rod Dontosra mutat. Az oroszlánkirály a fia vesztét látja, a hegyekben sereg vonul.",
-  "Uther az üres falra bök. Holden elneveti magát, de apja pillantásától beléfagy a nevetés.",
-  "Noel Fosterlick és száműzetésének emléke. Ponzo az ajtó mögül figyel.",
-  "Rohan király, a saskatonák és egy elképzelt ostrom. Uther a térképet fürkészi.",
-  "Rod az északkeleti partvidéket mutatja. Uriel mögött hadihajók, a kikötőben új hajótestek sorakoznak.",
-  "Seneca aranyszigonnyal küzd a Cápaúrral. A párviadalt szobor őrzi.",
-  "Uther figyelme a Thodorokra terelődik. Rod a palástjába kapaszkodik.",
-  "Rod védekezni próbál a király vádjai ellen. Holden közbevág.",
-  "Holden merész ígéretet tesz. A királyból kitör a nevetés, és a két Thodor is csatlakozik hozzá.",
-  "Uther Rod lányáról kérdezősködik. A palota előtt egy kék virágos hintó áll.",
-  "Apa és fia meghajolnak. Egy félreeső folyosón Rod hirtelen megragadja Holden gallérját.",
-  "Rod a falnál figyelmezteti a fiát, majd elengedi a gallérját.",
-  "Holden elindul a testvére után. Az egyedül maradt Rod a falnak támaszkodik, és remeg a keze."
+  "Két tűz között. Rod a palástját markolja. Uther árnyékában kétfelől kap lángra a térkép.",
+  "A király dolgozószobájába Rod lép be elsőként, mögötte Holden. Fekete tinta áztatja a jelentéseket. Uther körme majdnem átszakítja a levelet.",
+  "A király összeszorított foggal sziszeg. Rod köhint, majd beljebb lép. Fia egy fejjel magasodik fölé.",
+  "Holden figyel. Az álmatlanságtól karikás szemű király végre felnéz. Rod nyugodtan felel.",
+  "Uther arca megrándul. Rod szemöldöke felszalad. A király az asztalra csap, tintacseppek ugranak a levegőbe.",
+  "A király az asztalba kapaszkodik. Szavai nyomán főnix formájú lángok csapnak fel egy elképzelt ostrom fölött.",
+  "Rod halkan szól. A király ellazítja az ujjait az asztal fölött, majd a két üres, aranykoszorús koronával hímzett székre mutat.",
+  "Rod és Holden leül. Rod előredől és összefonja az ujjait az asztalon.",
+  "Rod kétfrontos háborútól tart. Két lángoló arcvonal közé szorulnak Limpia zászlói. A távolban észak erődjei hallgatnak.",
+  "Uther dobolni kezd az asztalon. Összeszűkült szemmel kérdez. Rod óvatosan válaszol.",
+  "Rod egy lehetséges cselt vázol fel. Egy arctalan kadét kicseréli a lezárt parancsot. A király keze megáll.",
+  "Rod megnevezi Anhurtot. A lázadás leverésekor a koronás Oroszlán a saját szemével látta fia halálát.",
+  "Rod feláll és a fali térképhez lép. Dontos sziklás vidékét mutatja. Elképzeli a nefilinek falait ostromló légiók hátába kerülő oroszlánsereget.",
+  "Uther a szemközti üres falra mutat. Holden szája mosolyra húzódik.",
+  "Holden kuncogását Rod jeges pillantása fojtja el. A fiú elsápad, állát a mellére hajtja. Rod visszafordul a térképhez.",
+  "Noel Fosterlick saskatonaként. Uther a kémlelő Ponzót és Noel száműzetését idézi fel.",
+  "Rod északra, az Ezüst Város alatti hegyekhez mutat. Rohan király és hadvezérré lett fia után a saslovasok és a nefilinek jelennek meg.",
+  "Egy újabb lehetőség. A légiók Soras helyett ostromolják az Ezüst Várost. Uther ökölbe szorítja kezét, a harag helyét fájdalom veszi át.",
+  "Rod ujja a Valesterától északkeletre húzódó partvidékre siklik. Uriel hajógyárában új hajótestek épülnek. A mélyből hajók árnyai látszanak.",
+  "A király gúnyosan felhorkan. Walter Forjd sereget gyűjt. Seneca a légiói élén aranyszigonnyal indul ellene.",
+  "Seneca és a Cápaúr összecsapását márványszobor őrzi. Rod a párviadal árát is felidézi. Uther elhallgat.",
+  "Rod a szőnyegen visszasétál az asztalhoz. Még egyszer megpróbálja jobb belátásra bírni a királyt.",
+  "A király Rod szemébe néz. A hadvezér ujjai belevájnak palástja aranyhímzésébe. Uther a Thodorok múltját emlegeti.",
+  "Holden megdermed. Rodot kiveri a hideg veríték. Uther hűtlenséggel gyanúsítja a tanácsadóját.",
+  "Rod torkán akad a szó. Holden elszánja magát és közbevág.",
+  "A király sokáig fürkészi Holdent. Száraz hörgése vad nevetésbe csap át. Rod és Holden egy pillanattal később csatlakozik hozzá.",
+  "A király a könnyeit törölgeti. Rod nagy levegőt vesz, majd büszkén megpaskolja Holden vállát.",
+  "Rod először mosolyog őszintén. Szavai nyomán zárt hintó gördül az udvarra. Uther még sosem látta Rod lányát.",
+  "Uther egy intéssel elbocsátja a vendégeit. Holden felkel. Apa és fia meghajolnak és kilépnek a tölgyfa ajtón. Holden még mindig mosolyog.",
+  "Csizmák koppannak a márványon. A félreeső szárnyba érve Rod megtorpan, megfordul és gallérjánál fogva a falnak szorítja a fiát.",
+  "Holden mosolya megfagy. Apja közel hajol hozzá és sziszegve számonkéri.",
+  "Holden bizonytalanul tiltakozik. Rod elengedi a gallérját, de tekintetével fogva tartja.",
+  "Holden kihúzza magát. Rod végigsimít a szakállán, majd Juliannához küldi fiát. Csak akkor támaszkodik a falnak, amikor Holden már eltűnt. A gallért markoló keze remeg."
 ];
 
 const rodLettering = [
   [],
-  [ // 1. oldal
-    ["box",3,3,44,"Limpia, 2210 második nyara."],
-    ["tr",28,19,32,"Hívatott, felség."],
-    ["box dark",3,46,43,"Uther fel sem nézett."],
-    ["tl",4,79,55,"Az Ezüst Rend főháza nem jön el a fiam temetésére."],
-    ["",58,88,39,"Négy követet küld maga helyett."]
-  ],
-  [ // 2. oldal
-    ["box dark",3,20,48,"Külön engedélyt kértem, hogy a fiam, Holden is itt lehessen."],
-    ["box dark",55,24,42,"Ideje volt tanulnia."],
-    ["tr",2,51,46,"Te vagy a Háború Mestere, Rod. Mit javasolsz?"],
-    ["tr",53,52,45,"Várjuk meg a Mágus Tanács döntését, királyom."],
-    ["loud tl",42,90,54,"Szó sem lehet róla!"]
-  ],
-  [ // 3. oldal
-    ["",2,3,36,"Talán már a hallásod is cserbenhagy?"],
-    ["fx",65,10,31,"BAMM!",-12],
-    ["tl",51,24,47,"A nefilinek az erdejükben mészárolták le a fiamat!"],
-    ["loud",5,39,50,"Azt akarom, hogy égjenek!"],
-    ["fx white",56,42,41,"Mind egy szálig!",-5],
-    ["tr",2,79,37,"Kérem, felség… hallgasson meg."],
-    ["box dark",53,90,44,"Végül a két üres székre mutatott."]
-  ],
-  [ // 4. oldal
-    ["tl",4,22,44,"Egy hőst veszítettünk el, felség."],
-    ["",3,56,42,"Thomas méltó király lett volna."],
-    ["tr",50,55,48,"De ha most hadba vonulunk, két tűz közé kerülhetünk."],
-    ["",3,72,48,"Észak királyságai mélyen hallgatnak."],
-    ["",48,85,49,"A bosszúvágyuk nem múlt el. Csak elcsendesedett."]
-  ],
-  [ // 5. oldal
-    ["fx white",3,26,43,"Kopp kopp",-6],
-    ["tr",51,21,47,"Más is benne volt a fiam meggyilkolásában?"],
-    ["",2,36,29,"Elég egy beépített kadét…"],
-    ["",42,51,56,"…és egy hamis parancs, hogy Thomas az Ezüst Erdőben kössön ki."],
-    ["tl",3,83,56,"Mi meg az Ezüst Rend torkának ugrunk. Az igazi gyilkos pedig nevet."],
-    ["tr",65,87,32,"Kiket gyanítasz?"]
-  ],
-  [ // 6. oldal
-    ["tl",3,18,53,"Anhurt Woltengert, Dontos oroszlánkirályát."],
-    ["",49,32,49,"A lázadáskor az egyik katonánk fénymágiával ölte meg a fiát."],
-    ["",3,51,46,"Ott, a szeme láttára."],
-    ["",3,83,40,"Az Oroszlán még nálad is jobban gyűlöli a nefilineket."],
-    ["",48,85,49,"Amíg mi az ő falaikat ostromoljuk, Anhurt hátba támadhat minket."]
-  ],
-  [ // 7. oldal
-    ["",49,2,49,"Úgy belevertem a fejét a sziklákba, hogy évszázadokig elő sem bújik!"],
-    ["tl",3,21,65,"Ha mégis, kopaszra nyírom, és ide akasztom az irháját!"],
-    ["fx white",7,53,33,"Heh…",-10],
-    ["box dark",53,55,44,"Elég volt egy pillantás."],
-    ["tr",3,86,35,"Elnézést…"],
-    ["tr",49,83,49,"Meglehet, hogy az Oroszlán most a sebeit nyalogatja. De…"]
-  ],
-  [ // 8. oldal
-    ["tl",3,21,64,"…ott van még Noel Fosterlick, Soras királyának kisebbik fia."],
-    ["loud tr",3,52,43,"Az a féreg!"],
-    ["",34,60,63,"Ponzo a saját szemével látta, ahogy egy szolgálófiúval gyalázza meg a nevem!"],
-    ["",3,77,39,"Hát persze, hogy száműztem!"],
-    ["",49,89,48,"Noel azóta már sereget vezet, felség."]
-  ],
-  [ // 9. oldal
-    ["",2,19,46,"Az apja, Rohan király, aligha felejtette el a sértést."],
-    ["",51,19,47,"A saskatonái évszázadok óta harcolnak a nefilinekkel."],
-    ["",3,33,49,"Mi van, ha ők ölették meg Thomast?"],
-    ["",47,50,51,"Elég ráfogniuk az Ezüst Rendre…"],
-    ["tl",3,74,47,"…és máris mi vívjuk meg helyettük a háborút."],
-    ["tr",56,87,40,"Van még valaki?"]
-  ],
-  [ // 10. oldal
-    ["",49,3,48,"Már csak Aqraba királynője."],
-    ["tl",3,21,46,"Atyád megölte a Cápaurat…"],
-    ["",51,34,46,"…de a lánya, Uriel Forjd, még él."],
-    ["",3,67,44,"A kémeink szerint lázasan bővíti a flottáját."],
-    ["",51,83,46,"Ha az Ezüst Rend ellen indulunk, lecsaphat ránk a mélyből."]
-  ],
-  [ // 11. oldal
-    ["",3,2,38,"Walter Forjd? Az a pikkelyes korcs?"],
-    ["tl",45,17,53,"Azzal vádolt minket, hogy megmérgeztük a vérvonalát!"],
-    ["",2,32,55,"Apám a saját kezével döfte a szívébe az aranyszigonyt!"],
-    ["",42,51,56,"Ő meg kitépett egy darabot Seneca oldalából."],
-    ["",2,85,46,"Hat ember magas a szobruk a főtéren."],
-    ["tr",53,84,45,"Uriel nem ünnepelt, felség. Az ellenállás nem halt meg Walterrel."]
-  ],
-  [ // 12. oldal
-    ["tr",2,20,47,"Könyörgöm, felség, várjuk meg a Mágus Tanácsot!"],
-    ["",50,24,48,"Talán meglátnak valamit, amit mi nem."],
-    ["",33,50,53,"Messzire jutott a Thodor család."],
-    ["",3,80,48,"Beházasodtatok a Valkűrökhöz, tiétek Sagar, ott ültök a tanácsban…"],
-    ["",53,82,45,"Ha a nagyapádon múlik, ma a trónon is egy Thodor ülne."]
-  ],
-  [ // 13. oldal
-    ["",2,2,31,"Mire céloz, felség?"],
-    ["tl",43,20,54,"Mi sosem fordítanánk hátat a koronának. Soha."],
-    ["east",23,37,22,"Nem?"],
-    ["tr",25,50,70,"Akkor miért kensz sarat mindenki másra, csak hogy megállítsd a kardomat?"],
-    ["tr",2,86,43,"Én csak… a birodalmat szolgálom. És téged, felség."],
-    ["loud tr",51,84,46,"Így van, felség!"]
-  ],
-  [ // 14. oldal
-    ["east",3,5,50,"Ha a Mágus Tanács haszontalannak bizonyul, én vezetem oda a légiókat!"],
-    ["tr",32,21,65,"Saját kézzel fojtom meg azt a rózsaszín ribancot az Ezüst Rend trónján!"],
-    ["fx white",52,54,46,"Ha-ha-ha!",-10],
-    ["box dark",3,88,45,"Egy tizedmásodpercet vártunk."],
-    ["box dark",52,91,45,"Aztán vele nevettünk."]
-  ],
-  [ // 15. oldal
-    ["",2,3,36,"Vigyázz, Rod! Még a fiadat teszem meg a Háború Mesterének!"],
-    ["tl",45,20,53,"Te meg visszavonulhatsz. Többet lehetsz a lányoddal."],
-    ["tl",2,49,50,"Holden gyorsabb a villámnál! A lányom hintója pedig tegnap este gördült be."],
-    ["tr",57,53,41,"Mikor ismerhetem meg a Thodor-ház virágát?"],
-    ["",50,84,47,"Hamarosan, felség. Amint Julianna kipihente az utat."]
-  ],
-  [ // 16. oldal
-    ["box",3,14,43,"A király elbocsátotta őket."],
-    ["box dark",53,43,44,"Holden még mindig mosolygott."],
-    ["fx white",3,51,33,"Kopp",-9],
-    ["fx white",2,78,22,"Kopp",9],
-    ["tl",43,86,45,"Elment az eszed?"]
-  ],
-  [ // 17. oldal
-    ["tl",54,14,44,"Apa, csak… a király viccelődött, én pedig…"],
-    ["tr",3,20,48,"Egy őrült előtt kuncogtál, Holden!"],
-    ["tr",2,50,48,"Most vesztette el a fiát! Hajszálon múlt, hogy nem vétette a fejedet!"],
-    ["tl",53,55,43,"De végül ő is nevetett!"],
-    ["bl",34,69,34,"Uther egy sebzett vadállat."],
-    ["tl",3,86,48,"Abban a teremben minden mosoly, minden nevetés próbatétel."],
-    ["",53,88,45,"Egyetlen hiba a házunk vesztét jelentheti."]
-  ],
-  [ // 18. oldal
-    ["tl",3,16,47,"Ha ez nem megy, maradj a kutyáiddal Sagarban! Megértetted?"],
-    ["tr",55,20,42,"Megértettem, uram."],
-    ["tl",5,47,50,"Helyes. Most menj, nézd meg, valóban megérkezett-e Julianna."],
-    ["",62,53,35,"Szükségünk lesz rá."],
-    ["box dark",4,87,46,"Csak akkor vettem észre, hogy remeg a kezem."]
-  ]
+  [["box",3,3,44,"A forradalom után 2210-ben, a második nyáron."],["box",3,12,43,"Isteni Birodalom, Limpia."],["tr",39,25,30,"Hívatott, felség."],["box dark",3,89,32,"Uther fel sem nézett."]],
+  [["long east",3,6,46,"Az Ezüst Rend főháza nem jelenik meg a fiam temetésén."],["",4,24,39,"Négy követet küld maga helyett."],["box dark",3,84,46,"A fiam és örökösöm, Holden, a király külön engedélyével jött velem."],["box dark",52,86,45,"Ideje volt testközelből megtanulnia, mivel jár a mesterségem."]],
+  [["long east",4,43,45,"Te vagy a Háború Mestere, Rod. Mit javasolsz?"],["long west",51,74,46,"Várjuk meg a Mágus Tanács döntését, királyom."]],
+  [["loud east",3,27,45,"Szó sem lehet róla!"],["tl",4,85,25,"Tessék?"],["fx",60,88,34,"BAMM!",-10]],
+  [["long east",4,12,46,"Talán a korod miatt már a hallásod is cserbenhagy?"],["long ",4,23,47,"Azok a patkány nefilinek az erdejük mélyén mészárolták le a fiamat!"],["",43,40,52,"Nem várok tovább vénemberek engedélyére."],["long ",50,68,46,"Csapjunk le tűzzel, ahogy a Főnix Királyság tette volna!"],["loud",3,78,47,"Azt akarom, hogy égjenek!"],["fx white",53,84,44,"Mind egy szálig!",-4]],
+  [["west",50,11,45,"Kérem, felség… hallgasson meg."],["box dark",4,87,42,"Végül helyet mutatott nekünk."]],
+  [["long tl",4,33,57,"Pontosan tudom, mekkora súly nehezedik most a korona birodalmára."],["west",53,66,44,"Kivételes tehetséget veszítettünk el."],["long ",49,84,48,"Egy hőst, aki méltón vezette volna tovább ezt a birodalmat."]],
+  [["long west",50,5,47,"De ha most fejetlenül háborúba rohanunk, két tűz közé kerülhetünk."],["long ",51,33,46,"Az északi kontinens királyságai mélyen hallgatnak."],["long ",3,47,50,"A tiszteletüket sem teszik. Nálunk még véreznek a legutóbbi háborúk sebei."],["long ",45,85,52,"A bosszúvágyuk nem múlt el. Csak elcsendesedett."]],
+  [["fx white",3,20,37,"Kopp kopp",-5],["long east",3,33,48,"Arra célzol, hogy nem csak az Ezüst Rend keze van a fiam meggyilkolásában?"],["long west",51,73,46,"Őket sem zárhatjuk ki. De a részletekben lakozik az ördög, felség."]],
+  [["long ",3,3,45,"Egy beépített kadét megváltoztathatta az utolsó küldetés helyszínét."],["",3,23,48,"Elég egy hamis parancs, egy elterelés…"],["long ",3,46,49,"…és máris az Ezüst Rend torkának ugrunk, az igazi gyilkos pedig a háttérben nevet."],["long tr",4,72,41,"A gyanúsítottak listája pedig… hosszú, felség."],["east",17,85,32,"Kiket gyanítasz?"]],
+  [["west",48,6,49,"Anhurt Woltengert, Dontos oroszlánkirályát."],["",53,28,44,"Emlékezz a lázadás leverésére!"],["long ",47,41,50,"Az örökösét az egyik katonánk égette halálra fénymágiával. Ott, a szeme láttára."],["long ",3,80,46,"Magad is érzed, felség, milyen nehezen múlik a bosszúszomj."],["long ",51,84,46,"Van benne annyi düh és ravaszság, hogy összeesküvőket béreljen fel."]],
+  [["box dark",4,20,44,"Valestera déli csücskén feküdt Dontos szíve."],["box dark",56,17,41,"Északról az Erdőség, jobbról az Alkony Föld hajóhadai szorongatták."],["long west",51,34,46,"Az Oroszlán még nálad is jobban gyűlöli a nefilineket."],["long ",3,54,46,"Mi lenne édesebb bosszú, mint rájuk terelni a gyanút?"],["long ",3,81,46,"Mialatt a falaiknál a legjobb seregeinket őrölnék fel a nefilinek kardjai…"],["long ",51,84,46,"…ő a szövetségeseivel csendben a hátunkba kerülhetne."]],
+  [["long east",3,7,46,"Úgy belevertem annak az állatnak a fejét a sziklás földbe…"],["",3,30,44,"…hogy évszázadokig nem mer előbújni!"],["long ",3,79,51,"Ha mégis, esküszöm, kopaszra nyírom a bundáját, és oda akasztom fel azt a rohadt irháját!"]],
+  [["fx white",10,21,30,"Heh…",-9],["east",5,42,29,"Elnézést…"],["long west",49,77,48,"Meglehet, felség, hogy az Oroszlán most a barlangjában nyalogatja a sebeit."]],
+  [["long east",3,3,44,"De ne feledkezzünk meg Noel Fosterlickről, Soras királyának kisebbik fiáról sem."],["tl",3,56,35,"Az a féreg!"],["",19,65,41,"Tudom, mit akarsz mondani, Rod!"],["long ",3,76,45,"Ponzo a saját szemével látta, ahogy egy szolgálófiúval gyalázza meg a nevem!"],["long ",4,89,44,"Aki így köp szembe, az nem maradhat a kegyemben!"]],
+  [["west",51,6,44,"Valóban, királyom."],["long ",3,55,45,"De Rohan király bizonyára a szívére vette a fia száműzetését."],["long ",54,55,42,"Noel azóta hadvezér lett. Őt is fűtheti a bosszúvágy."],["long ",4,89,71,"Soras saskatonái és az Ezüst Rend nefilinjei évszázadok óta egymás torkának feszülnek."]],
+  [["long ",3,3,46,"Mi volna ravaszabb, mint megöletni az örökösödet, rákenni a nefilinekre…"],["long ",46,28,51,"…és hátradőlve nézni, ahogy mi végezzük el helyettük a piszkos munkát?"],["east",4,79,40,"Van még valaki?"]],
+  [["west",47,4,50,"Már csak Aqraba királynője."],["long ",3,26,54,"Atyád végzett a Cápaúrral, de a vérvonala nem szakadt meg."],["long ",3,36,45,"Kémeink szerint a lánya, Uriel Forjd lázasan gyarapítja a flottáját."],["long ",3,76,46,"Meglehet, csak arra vár, hogy az Ezüst Renddel háborúzzunk…"],["long ",49,86,48,"…és akkor csap le a mélyből, amikor a legkevésbé számítunk rá."]],
+  [["long east",3,4,43,"Nevetséges! Walter Forjd? Az a pikkelyes korcs?"],["",3,24,39,"Annak a ribanc halnőnek az apja?"],["long ",3,37,48,"Azzal vádolt minket, hogy megmérgeztük a vérvonalát!"],["",60,59,37,"Hadsereget gyűjtött ellenünk, de az apám…"],["",4,85,56,"Apám összeszedte a légiókat…"]],
+  [["long ",4,34,58,"…és személyesen döfte az aranyszigonyt annak a seggfej cápának a szívébe!"],["long ",3,49,39,"Ő pedig cserébe kitépett egy darabot Seneca oldalából."],["long ",3,62,47,"Ha jól emlékszem, hat ember magas márványszobor őrzi az emlékét a főtéren."],["tl",4,91,46,"Uriel nem ünnepelte azt a csatát, felség."],["long ",59,88,38,"A jelentések szerint az ellenállás nem halt meg Walterrel."]],
+  [["long ",4,20,55,"Ez az ügy bonyolultabb és sötétebb annál, felség…"],["long ",54,37,43,"…hogy biztos indok nélkül nekirontsunk az Ezüst Rend falainak."],["long west",51,59,46,"Értem a bosszúvágyát, de könyörgöm, várjuk meg a Mágus Tanácsot!"],["long ",49,84,48,"Az ő szemük olyasmit is megláthat, ami felett mi átsiklunk."]],
+  [["east",5,46,43,"Messzire jutott a Thodor család."],["long ",3,55,43,"Beházasodtatok a Valkűrökhöz, megkaparintottátok Sagart, fészket raktatok a tanácsban…"],["",3,76,45,"Még mindig nem fogytatok ki a szuszból."],["long ",51,80,46,"Mondd, a nagyapád nem dühöngött, hogy nem egy Thodor feküdt az utolsó Valkűr király ágyában?"]],
+  [["long ",30,21,65,"Akkor most a ti nevetek díszelegne a történelemkönyvekben, nem az enyém."],["west",54,37,42,"Mire céloz, felség?"],["long ",51,51,46,"Mi sosem fordítanánk hátat a koronának. Soha."],["east",3,68,42,"Nem? Akkor miért próbálsz összezavarni?"],["long ",3,83,47,"Miért kensz sarat mindenki másra, csak hogy megállítsd a kardomat?"]],
+  [["long west",47,3,50,"Én csak… A legjobb tudásom szerint szolgálom a birodalmat. És téged, felség."],["",48,21,49,"Sosem akartalak megzavarni…"],["loud east",3,54,39,"Így van, felség!"],["long ",3,65,41,"Ha a Mágus Tanács haszontalannak bizonyul, én magam vezetem oda a légiókat."],["long ",33,88,64,"Saját kézzel fojtom meg azt a rózsaszín ribancot az Ezüst Rend trónján!"]],
+  [["fx white",51,76,45,"Ha-ha-ha!",-7],["box dark",3,87,46,"Egy tizedmásodpercet vártunk."],["box dark",52,91,45,"Aztán vele nevettünk."]],
+  [["east",3,4,43,"Rod, vigyázz magadra!"],["long ",3,16,46,"Ha nem szeded össze magad, még a végén a fiadat teszem meg a Háború Mesterének!"],["long ",3,31,48,"Öregszel, barátom. Ideje visszavonulnod és többet foglalkoznod a lányoddal."],["box dark",3,57,38,"Puskapor és tinta szaga ült a levegőben."],["long tl",4,86,58,"Holden gyorsabb a villámnál, és a tanulásban sincs párja, felség."]],
+  [["west",50,6,47,"Ami pedig a lányomat illeti…"],["long ",3,39,42,"…éppen tegnap este gördült be a hintó a palota udvarára."],["long tl",3,82,44,"Valóban? Mikor ismerhetem meg a Thodor-ház virágát? Még sosem volt szerencsém hozzá."],["long tr",53,82,44,"Hamarosan, felség. Amint Julianna kipihente az út fáradalmait, a színed elé járul."]],
+  [["box dark",3,88,45,"A folyosón hűvösebb volt. A feszültség mégsem engedett."]],
+  [["fx white",4,6,27,"Kopp",-9],["fx white",66,15,28,"Kopp",7],["tr",12,85,35,"Elment az eszed?"]],
+  [["tr",47,20,49,"Apa, csak… a király viccelődött, én pedig…"],["long west",50,36,47,"Te komolyan kuncogtál? Egy őrült előtt kuncogtál, Holden!"],["long ",49,51,48,"Uther Lurthea nem a barátod, és nem is a kedves nagybátyád."],["long tl",3,82,46,"Ő egy sebzett vadállat, aki éppen most veszítette el az örökösét."],["long ",51,83,46,"Hajszálon múlt, hogy nem vágatta le a fejedet tiszteletlenségért!"]],
+  [["tr",53,19,44,"De hiszen ő is nevetett végül!"],["long ",53,48,44,"Jegyezd meg jól! Abban a teremben minden mosoly, minden nevetés próbatétel."],["long tl",3,80,47,"Ha legközelebb sem tudod fegyelmezni az arcodat, inkább maradj a kutyáiddal Sagarban!"],["long ",52,81,45,"Ott annyit vihoghatsz, amennyit akarsz. De itt a legkisebb hiba is a Thodor-ház bukását jelentheti."],["",58,93,35,"Megértetted?"]],
+  [["tl",3,22,42,"Megértettem, uram."],["tr",56,22,29,"Helyes."],["long west",29,32,49,"Most pedig menj, és nézd meg, valóban megérkezett-e Julianna."],["",37,42,38,"Szükségünk lesz rá."],["box dark",4,49,66,"Holden fejet hajtott és elsietett."]]
 ];

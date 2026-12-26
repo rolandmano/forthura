@@ -1,4 +1,5 @@
 const menedek11Comic = {
+  background: "comic/menedek/11/kapu.webp",
   id: "menedek11",
   title: "Határ",
   part: "II. rész · A küldetés",

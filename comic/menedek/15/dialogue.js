@@ -1,4 +1,5 @@
 const menedek15Comic = {
+  background: "comic/menedek/15/hold.webp",
   id: "menedek15",
   title: "Barlang",
   part: "II. rész · A küldetés",

@@ -1,4 +1,5 @@
 const menedek16Comic = {
+  background: "comic/menedek/16/erdo.webp",
   id: "menedek16",
   title: "Igazságok",
   part: "II. rész · A küldetés",

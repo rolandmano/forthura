@@ -1,4 +1,5 @@
 const menedek9Comic = {
+  background: "comic/menedek/09/pusztasag.webp",
   id: "menedek9",
   title: "Szimulációs vizsga",
   dir: "comic/menedek/09",

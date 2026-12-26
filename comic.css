@@ -50,8 +50,6 @@
 [data-issue=prixy] #title-art{height:auto;aspect-ratio:auto}
 [data-issue=danzoo] .masthead span:last-child{text-shadow:0 1px 5px #00212a}
 [data-issue=thomas] .letter.box.dark{background:#0b1536f5;color:#f1f3ff;border-color:#accfff}
-[data-issue=thomas] .masthead{background:linear-gradient(transparent 25%,#030f3c9c 68%,#030f3cbf 78%,transparent);padding-bottom:6cqw}
-[data-issue=thomas] .masthead span:last-child{text-shadow:0 0 .7cqw #06092a,0 .2cqw .65cqw #06092a}
 [data-sheet-link]{position:relative;display:block;border:1px solid #e8cfa24a;box-shadow:0 3px 6px #0006}
 [data-sheet-link] img{width:100%;aspect-ratio:2/3;display:block}
 [data-sheet-link] span{font-size:11px;display:block;position:absolute;bottom:0;right:0;background:#0b0b10dc;color:#fff4d9;padding:2px 5px}
@@ -118,7 +116,7 @@
   #page-steps{max-width:calc(100vw - 175px)}
   #page-steps button{width:4.7vw;min-width:0}
   :is([data-issue=prixy2],[data-issue=prixy3],[data-issue=ginerva2],[data-issue=lilly3],[data-issue=rod2],[data-issue=danzoo3],[data-issue=thoros2],[data-issue=ginerva3],[data-issue=lilly4]) #page-steps button:before{width:calc(100% - 2px)}
-  :is([data-issue=thomas],[data-issue=danzoo],[data-issue=prixy],[data-issue=lilly]) #page-steps button{width:min(3.2vw,calc((100vw - 175px)/15))}
+  :is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=rod],[data-issue=marco]) #page-steps button:before{width:calc(100% - 2px)}
   #folio{font-size:12px;min-width:45px}
   .page-menu{padding:16px}
 }
@@ -148,7 +146,7 @@
 [data-issue=thoros3] [data-sheet="18"] .letter.box:last-child{font:400 3.9cqw/1.1 Bangers,Impact,sans-serif;letter-spacing:.04em;text-align:center;color:#fff4d4;border-width:.25cqw 0;border-color:#ffd787;background:linear-gradient(90deg,transparent,#06132df2 14% 86%,transparent);text-shadow:0 .25cqw .6cqw #000}
 
 [data-issue=lorena] .letter.box.dark{background:#260c17fa;color:#fff4db;border-color:#ffc060}
-[data-issue=lorena] :is([data-sheet="2"],[data-sheet="3"],[data-sheet="4"],[data-sheet="5"],[data-sheet="6"]) .letter.box.dark{background:#100f2ffa;border-color:#c3b9ff}
+[data-issue=lorena] :is([data-sheet="3"],[data-sheet="4"],[data-sheet="5"],[data-sheet="6"],[data-sheet="7"],[data-sheet="8"],[data-sheet="9"],[data-sheet="10"],[data-sheet="11"],[data-sheet="12"]) .letter.box.dark{background:#100f2ffa;border-color:#c3b9ff}
 [data-issue=lorena] .masthead{top:0;padding:2% 0 7%;background:linear-gradient(#1b0314ee,transparent)}
 [data-issue=lorena] .cover-title{padding:9% 3% 3%;background:linear-gradient(transparent,#190111fa)}
 
@@ -289,11 +287,11 @@
 :is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) #title-art{height:auto;aspect-ratio:auto}
 :is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) #key-art{object-position:65% 50%}
 @media(max-width:700px){:is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) #key-art{object-position:80% 50%}}
-:is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
-:is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
-:is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel],[data-issue=rod],[data-issue=marco]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel],[data-issue=rod],[data-issue=marco]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel],[data-issue=rod],[data-issue=marco]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
 :is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) .letter.box.dark{background:#091b35fa;color:#fff9e8;border-color:#efc475}
-:is([data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=danzoo6],[data-issue=danzoo7],[data-issue=ahel],[data-issue=rod],[data-issue=marco]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
 [data-issue=danzoo7] .letter.long.tl::after{bottom:calc(100% - 1.24cqw)}
 [data-issue=danzoo7] .letter.long.br::after{top:calc(100% - 1.24cqw)}
 /* A visszaemlékezés a második lap első paneljének alján ér véget. */
@@ -305,19 +303,19 @@
 }
 :is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/20."],[src^="comic/danzoo6/thumb-20."]))::before{height:22.85%}
 
-:is([data-issue=lilly6],[data-issue=lilly7]) #title-art{height:auto;aspect-ratio:auto}
-:is([data-issue=lilly6],[data-issue=lilly7]) #key-art{object-position:74% 50%}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) #title-art{height:auto;aspect-ratio:auto}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) #key-art{object-position:74% 50%}
 @media(min-width:741px){
- :is([data-issue=lilly6],[data-issue=lilly7]) #key-art{max-height:41vw;margin-block:auto;mask-image:linear-gradient(transparent,#000 7% 84%,transparent)}
- :is([data-issue=lilly6],[data-issue=lilly7]) #title-art{max-width:80%}
- :is([data-issue=lilly6],[data-issue=lilly7]) .issue-info p{max-width:min(28em,36vw)}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) #key-art{max-height:41vw;margin-block:auto;mask-image:linear-gradient(transparent,#000 7% 84%,transparent)}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) #title-art{max-width:80%}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .issue-info p{max-width:min(28em,36vw)}
 }
-@media(max-width:740px){:is([data-issue=lilly6],[data-issue=lilly7]) #key-art{height:min(68vw,380px);object-position:80% 50%}}
-:is([data-issue=lilly6],[data-issue=lilly7]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
-:is([data-issue=lilly6],[data-issue=lilly7]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
-:is([data-issue=lilly6],[data-issue=lilly7]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
-:is([data-issue=lilly6],[data-issue=lilly7]) .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
-:is([data-issue=lilly6],[data-issue=lilly7]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+@media(max-width:740px){:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) #key-art{height:min(68vw,380px);object-position:80% 50%}}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
 
 [data-issue=thoros7] #title-art{height:auto;aspect-ratio:auto}
 [data-issue=thoros7] #key-art{object-position:72% 50%}
@@ -332,7 +330,8 @@
  [data-issue=thoros7] #title-art{max-width:85%}
 }
 
-[data-issue=prixy8] .letter.long:is(.tr,.tl)::after{bottom:max(84%,calc(100% - 1.4cqw))}
+:is([data-issue=prixy8],[data-issue=prixy],[data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=lilly],[data-issue=rod],[data-issue=marco]) .letter.long:is(.tr,.tl)::after{bottom:max(84%,calc(100% - 1.4cqw))}
+:is([data-issue=prixy],[data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=lilly],[data-issue=rod],[data-issue=marco]) .letter.long:is(.br,.bl)::after{top:max(84%,calc(100% - 1.4cqw))}
 [data-issue=prixy8] .letter.whisper{border-style:dashed;font-size:2.95cqw;text-transform:none}
 
 [data-issue=ahel] .letter.box.dark{background:#12162af7;border-color:#e4bd7a}
@@ -342,3 +341,50 @@
 [data-issue=lilly7] #page-steps button:before{width:calc(100% - 2px)}
 @media(max-width:740px){[data-issue=lilly7] #page-steps button{width:4.7vw}}
 @media(min-width:741px){[data-issue=lilly7] #key-art{object-position:74% 8%}}
+
+[data-issue=zakura] .letter.box.dark{background:#200f1cfa;border-color:#efad94}
+
+[data-issue=zakura] .letter.campaign{padding:1.2cqw .6cqw;background:none;border:0;box-shadow:none;color:#fff4cd;font:700 4.1cqw/1.14 Manrope;letter-spacing:.015em;text-shadow:0 .2cqw .4cqw #001327,0 0 1cqw #082442}
+[data-issue=zakura] .letter.signature{color:#ffd48b;font:700 3.25cqw/1 Cinzel;letter-spacing:.18em}
+
+
+[data-issue=lorena] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=lorena] .letter.box.voice{font:400 3.17cqw/1.1 Patrick;background:#fff1d8;color:#352019;border-color:#a96e38}
+[data-issue=lorena] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=lorena] #key-art{object-position:72% 45%}
+
+[data-issue=zakura] .letter.br.downward:after{right:12%;top:78%;transform:scaleX(-1) skewX(-39deg)}
+[data-issue=zakura] .letter.whisper{border-style:dashed;text-transform:none}
+
+
+:is([data-issue=prologus],[data-issue=thomas]) #title-art{height:auto;aspect-ratio:auto}
+:is([data-issue=prologus],[data-issue=thomas]) #key-art{object-position:58% 50%}
+:is([data-issue=prologus],[data-issue=thomas]) .letter:not(.box,.fx){border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+:is([data-issue=prologus],[data-issue=thomas]) .letter.long:not(.box){font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=prologus] .letter.box.dark{background:#250f20f7;color:#fff4df;border-color:#ffc577}
+@media(max-width:740px){:is([data-issue=prologus],[data-issue=thomas]) #page-steps button:before{width:calc(100% - 2px)}}
+@media(min-width:741px){:is([data-issue=prologus],[data-issue=thomas]) #title-art{max-width:89%}}
+:is([data-issue=prologus],[data-issue=thomas]) .letter.fx.white{padding-block:.8cqw}
+
+[data-issue=lorena2] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=lorena2] .letter.box.voice{font:400 3.17cqw/1.1 Patrick;background:#fff1d8;color:#352019;border-color:#a96e38}
+[data-issue=lorena2] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=lorena2] #key-art{object-position:72% 45%}
+
+[data-issue=thomas] #key-art{object-position:72% 50%}
+[data-issue=thomas] .letter.fx{padding-block:.65cqw}
+[data-issue=thomas] .letter.bc:after{left:50%}
+
+[data-issue=thomas] #page-steps button{min-width:0;width:min(2.2vw,calc((100vw - 245px)/49))}
+[data-issue=thomas] #page-steps button:before{width:calc(100% - 2px)}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly],[data-issue=rod],[data-issue=marco]) #page-steps button{min-width:0}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly]) #key-art{object-position:88% 18%}
+@media(max-width:740px){:is([data-issue=prixy],[data-issue=prixy2]) #key-art{object-position:98% 18%}}
+:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly]) #title-art{height:auto;aspect-ratio:auto}
+@media(min-width:741px){:is([data-issue=danzoo],[data-issue=ginerva],[data-issue=prixy2],[data-issue=lilly2],[data-issue=prixy],[data-issue=lilly]) #title-art{max-width:94%}}
+@media(max-width:740px){[data-issue=thomas] #page-steps button{width:4.7vw}}
+
+[data-issue=lorena3] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=lorena3] .letter.box.voice{font:400 3.17cqw/1.1 Patrick;background:#fff1d8;color:#352019;border-color:#a96e38}
+[data-issue=lorena3] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=lorena3] #key-art{object-position:72% 45%}

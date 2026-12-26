@@ -1,9 +1,9 @@
 const menedek7Comic = {
+  background: "comic/menedek/07/ring.webp",
   id: "menedek7",
   title: "A küzdelem",
   dir: "comic/menedek/07",
   fullCover: true,
-  background: "ring.webp",
   alt: [
     "Az Utolsó Menedék: Tisztítás · I. rész, 7. fejezet – A küzdelem",
     "A kadétok minden oldalról körbeveszik a ringet. Dera, Parkus és a harci kiképző az alsó erkélyről figyel. Fölöttük megszólal a főparancsnok.",

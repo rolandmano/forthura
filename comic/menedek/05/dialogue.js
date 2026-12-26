@@ -1,10 +1,10 @@
 const menedek5Comic = {
+  background: "comic/menedek/05/riado.svg",
+  still: "comic/menedek/05/riado-allo.svg",
   id: "menedek5",
   title: "Riadó",
   dir: "comic/menedek/05",
   fullCover: true,
-  background: "riado.svg",
-  still: "riado-allo.svg",
   alt: [
     "Az Utolsó Menedék: Tisztítás · I. rész, 5. fejezet – Riadó",
     "A tisztáson elkezdődik a menedéképítés. Franek a szomszédos álláson dolgozó Mirellát figyeli.",

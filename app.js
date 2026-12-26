@@ -89,6 +89,7 @@ const laterIssues={
   eaglewarden:[30,37,42],
   flora:[30,37,42,46],
   karty:[29],
+  lavosgate:[29],
   vakond:[29,34],
   jaffar:[29,34,35],
   marco:[29,34,35],
@@ -117,9 +118,9 @@ const laterIssues={
   joko:[20],
   thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43,47],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44,47],
   liona:[5,9,12,15,17,18,20,24,27,33,36,40,43,44,47],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
-  lilly:[8,12,13,15,17,18,27,40,41,44,45],mangus:[8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
+  lilly:[8,12,13,15,17,18,27,40,41,44,45],mangus:[5,8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
   prixy:[6,10,14,19,30,32,37,42,46,48],ahel:[6,10,19,30,32,37,48],rohendar:[6,10],florentos:[6,10,19,30],
-  divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46,48],noel:[10,32,48],eagleriders:[10,12,14,30,31,48],meredy:[10,13,14,16,21,24,34,40],dolor:[10,14,32,48],
+  divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46,48],noel:[10,32,48],eagleriders:[10,12,14,30,31,48],meredy:[5,9,10,13,14,16,21,24,34,40],dolor:[10,14,32,48],
   ered:[11,15,18,32,40],ashlord:[26,31,32,38,41],den:[11,18,21,25,26,31,32,38],holden:[11,14,16,17,21,22,24,25,26,27,31,32,38,45],rod:[11,12,14,17,18,21,24,25,26,31,32,38,45],
   julianna:[12,14,18,21,25,31,38,40,44],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42,48],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
   aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
@@ -130,8 +131,17 @@ const laterIssues={
   witness:[18],sebastian:[18],colt:[18],rodwife:[18,21,38],oldking:[18],elizabeth:[18]
 };
 for(const id of Object.keys(lilly7Profiles)) (laterIssues[id]??=[]).push(49);
+for(const id of Object.keys(zakuraProfiles)) (laterIssues[id]??=[]).push(50);
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter){
+  if((filter===6&&['ginerva','uther','liona','danzoo','silverbird'].includes(id))||
+    (filter===7&&['prixy','ahel','divine','dolor'].includes(id))||
+    (filter===9&&['lilly','mimi','heralda','olivia','attendant','mangus','ered','walter'].includes(id)))return `cast/${id}-uj${filter}.webp`;
+  if((filter===8&&['rod','holden','uther'].includes(id))||(filter===29&&id==='marco'))return `cast/${id}-${filter}.webp`;
+  if((filter===3&&['danzoo','liona'].includes(id))||(filter===4&&['prixy','ahel'].includes(id))||(filter===5&&id==='lilly'))return `cast/${id}-${filter}.webp`;
+  if(filter===2&&['thomas','spancer','lender','forest','eagle','ravens','uther','ginerva','ludov'].includes(id))return 'cast/'+id+'-2.webp';
+  if(filter===1&&['julia','amanda','lorena','soldier','escape','frost'].includes(id))return 'cast/'+id+'-1.webp';
+  if(filter===51&&['zakura','zork','zikka','omega'].includes(id))return 'cast/'+id+'-51.webp';
   if(filter===50){
     if(id==='lilly'||id==='pirter')return portraitPath(id,46);
     if(id==='julianna')return 'cast/julianna-22.webp';
@@ -164,7 +174,12 @@ function portraitPath(id,filter){
   if(filter===40&&id==='danzoo')return 'cast/danzoo-40.webp';
   if(filter===38&&['prixy','sailor','ahel'].includes(id))return portraitPath(id,31);
   if(filter===37&&id==='ginerva')return 'cast/ginerva-37.webp';
-  if((filter===35||filter===36)&&id==='lorena')return portraitPath(id,30);
+  if(filter===36){
+    if(id==='lorena')return 'cast/lorena-36.webp';
+    if(id==='julia')return 'cast/julia-1.webp';
+    if(['sierrastaff','zikka','solon','eloy','sootfamily','rustpick','blackwall','blazemages','jaffar','marco','wraiths'].includes(id))return 'cast/'+id+'-36.webp';
+  }
+  if(filter===35&&id==='lorena')return portraitPath(id,30);
   if((filter===34||filter===37)&&['ginerva','doctor','martin','danzoo','liona','clarisse'].includes(id))return portraitPath(id,28);
   if(id==='radaous'||id==='sirsi')return `cast/${id}.webp?v=2`;
   if((filter===32||filter===39)&&['rod','julianna'].includes(id))return portraitPath(id,26);
@@ -180,7 +195,9 @@ function portraitPath(id,filter){
   if(filter===25&&id==='danzoo')return 'cast/danzoo-21.webp';
   if(filter===25&&id==='liona')return 'cast/liona-16.webp';
   if((filter===24||filter===29||filter===30)&&id==='lorena')return 'cast/lorena-24.webp';
-  if(id==='karty')return 'cast/karty.webp?v=3';
+  if(id==='karty')return 'cast/karthy-24.webp';
+  if(filter===30&&['julia','amanda'].includes(id))return 'cast/'+id+'-1.webp';
+  if(filter===30&&['lysander','dorothy','solon','blazeson','thesir','phoenixseer','rationmother','rescuer','rationelder'].includes(id))return 'cast/'+id+'-30.webp';
   if(['sierrastaff','zikka','zakura'].includes(id))return `cast/${id}.webp?v=2`;
   if(filter===23&&['thoros','pofa'].includes(id))return 'cast/'+id+'-23.webp';
   if(filter===23&&id==='daran')return 'cast/daran-17.webp';
@@ -204,7 +221,48 @@ function portraitPath(id,filter){
   if((filter===7||filter===11)&&(id==='prixy'||id==='ahel'))return `cast/${id}-${filter}.webp`;
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
-const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles};
+const chapterProfiles={23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles,51:zakuraProfiles};
+chapterProfiles[3]={
+  thomas:{role:'Danzoo és Liona néhai bátyja',bio:'A kis Danzoot a nyakába kapta, vagy maga elé ültette a fehér farkasára. Később a testvérek egyre távolabb kerültek egymástól. Az öccse már sosem tudja meg, mi változtatta meg Thomast.'},
+  uther:{bio:'Ő közli a gyerekeivel Thomas halálhírét. Még sírni sem hagyja őket. Danzoo attól fél, hogy trónörökösként most rá vár mindaz, amit a bátyján látott.'},
+  ginerva:{bio:'A királyné összeroppan a fia halálhírére. Azóta a templomban tölti a napjait. Az Anyákkal készül rá, hogy az ősi szertartás szerint búcsúzhasson Thomastól.'},
+  meredy:{role:'A Völgyben tisztelt istennő',bio:'A fehér téglákból emelt templom az ő alakját idézi. Joko professzor szerint Meredy tizenkét égi bajnoka emelte a Völgy fölé a fellegvárat.'}
+};
+chapterProfiles[5]={
+  uther:{bio:'Mangus dédunokaöccse. Levelében magához hívatja az idős herceget. A Birodalom Holdjának szemelte ki, így Mangus a király jobbkeze lehetne.'},
+  danzoo:{bio:'A trónörökös épp annyi idős, mint a tizenöt éves Olivia. Lilly az ő házasságukat szeretné kikötni a Hold rangjáért cserébe. A fiatalok nincsenek ott az alkudozásnál.'}
+};
+chapterProfiles[6]={
+  ginerva:{bio:'A legmagasabb bástyán megérzi, hogy megmozdulnak benne a gyerekek. Aztán Danzoo, Liona és a kis Martin jut eszébe. Amikor Uther Frostába küldi, azt kéri, legalább a legkisebbet vihesse magával.'},
+  uther:{bio:'Thomas temetése után északra küldi a feleségét. Azt akarja, hogy a Volumberek járjanak közben a Jégkirálynál Limpia szövetségéért.'},
+  liona:{bio:'A nyolcadik emeleten kuporog. A kezét a ruhája redőibe rejti, anyja kérdésére pedig a király képére mutat.'},
+  danzoo:{bio:'Véres kötés van a jobb karján. Felemeli a bal kezét, amikor észreveszi a foltot az anyja arcán, de félúton megáll.'},
+  silverbird:{name:'Az ezüstke',role:'A madár az erkély felett',bio:'Thomas születését ünnepelték, amikor Ginerva megpillantotta a fémesen csillogó tollakat. Húsz évvel később azon töpreng, vajon már akkor a fia sorsát jelezték-e.'},
+  mangus:{bio:'Uther tőle hallotta, hogy Lavos megszállásakor még Seneca is elsápadt attól, amit a szövetségesei műveltek.'},
+  meredy:{bio:'Ginerva az ő szent fényébe akarja elvezetni a gyerekeit. A királlyal szemben rá is megesküszik.'}
+};
+chapterProfiles[7]={
+  prixy:{bio:'A város a forradalmat ünnepli. Prixynek mosolyognia kell, miközben azon töpreng, kit adhatna ki a Mágus Tanácsnak úgy, hogy ne egy ártatlant küldjön a halálba.'},
+  ahel:{bio:'Amikor tőr villan a tömegben, a húgát rántja maga elé. Aztán arra inti Prixyt, hogy mosolyogjon.'},
+  silverbird:{name:'Az ezüstkék',role:'Az ünnepi menet madarai',bio:'A súlyos ezüst nyakék Prixy vállára kerül. A nézők az eget figyelik. Nemsokára ezüstkék százai röppennek fel.'},
+  uther:{bio:'Prixy az udvarias kézcsókra gondol. Attól fél, hogy a király eleve csapdát állított neki.'},
+  rohendar:{bio:'A Mágus Tanács tisztje már távozott. Prixy még a fürdőben is maga előtt látja, amint a csizmája alatt szétroppan a korona.'}
+};
+chapterProfiles[9]={
+  lilly:{bio:'A legkisebb lányát próbálja megnyugtatni a hintóban. Tej faluban a sár lehúzza a drága selyemruháját. Eszébe jut, mit jelentett a szüleinek, ha uraság érkezett a faluba.'},
+  mangus:{bio:'A hintóban felidézi, hogyan harcolt a bátyja mellett Aqraba földjén. Amikor Seneca utolsó szavához ér, elcsuklik a hangja.'},
+  seneca:{bio:'Mangus emlékeiben a király fehér farkason vezeti a rohamot. Aranykarddal indul a partról, a párviadalban pedig Walter saját szigonyát fordítja ellene.'},
+  walter:{bio:'Mangus elbeszélése szerint a Cápaúr akkor is vissza tudott harapni, amikor Seneca már átdöfte az aranyszigonnyal.'},
+  attendant:{bio:'A hintóban Mangus mellett ül. Egy pillanatra találkozik a tekintete Lillyével, de az asszony elfordul. Tej faluban két katona füttyögésére kell táncolnia.'},
+  olivia:{bio:'Senecáról kérdezi az apját. Tej faluban a fogadó egyetlen ágya láttán végleg elfogy a türelme.'},
+  heralda:{bio:'Az út elején a cipője ütemesen kopog. A fogadóban már Mimi kapaszkodik belé, amikor Olivia elviharzik.'}
+};
+chapterProfiles[8]={
+  uther:{bio:'A fia haláláért az Ezüst Rendet okolja. Négy követ érkezik a főház helyett, és Uther már a Mágus Tanács döntését sem akarja megvárni.'},
+  julianna:{name:'Julianna Thodor',bio:'Az apja azt mondja a királynak, hogy a hintója tegnap este gördült be az udvarra. Holdent mégis elküldi, hogy bizonyosodjon meg az érkezéséről.'},
+  ponzo:{bio:'Uther az udvarmester beszámolójára hivatkozik, amikor Rod felhozza Noel száműzetését.'},
+  seneca:{bio:'Aranyszigonnyal végzett a Cápaúrral. A főtéren hat ember magas márványszobor őrzi a párviadal emlékét.'}
+};
 const castById=new Map(cast.map(profile=>[profile[1],profile]));
 function showCast(filter){
   castFilters.forEach((btn,i)=>btn.setAttribute('aria-pressed',i===filter));

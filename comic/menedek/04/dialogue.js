@@ -1,10 +1,10 @@
 const menedek4Comic = {
+  background: "comic/menedek/04/fenyves.svg",
+  still: "comic/menedek/04/fenyves-allo.svg",
   id: "menedek4",
   title: "Utánpótlás",
   dir: "comic/menedek/04",
   fullCover: true,
-  background: "fenyves.svg",
-  still: "fenyves-allo.svg",
   alt: [
     "Az Utolsó Menedék: Tisztítás · I. rész, 4. fejezet – Utánpótlás",
     "A dűnék között egyetlen alak áll. Franek hátrafordul. A homokban lábnyomok veszik körül.",

@@ -1,10 +1,10 @@
 const menedek3Comic = {
+  background: "comic/menedek/03/tabor.svg",
+  still: "comic/menedek/03/tabor-allo.svg",
   id: "menedek3",
   title: "Ismeretlen Dallam",
   dir: "comic/menedek/03",
   fullCover: true,
-  background: "tabor.svg",
-  still: "tabor-allo.svg",
   alt: [
     "Az Utolsó Menedék: Tisztítás · I. rész, 3. fejezet – Ismeretlen Dallam",
     "A fékező teherautóban Franek és Keaten előrebillen. Az ajtón át besüt a nap. Őrtornyok alatt sorakoznak a szállítók.",

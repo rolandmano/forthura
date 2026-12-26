@@ -158,3 +158,61 @@ body>header nav a{white-space:nowrap}
   .story-chapters .story-caption svg{width:.5em}
   .chapter-card .chapter-resume{padding-inline:10px}
 }
+
+.story-chapters{--chapter-width:min(39vw,42svh,530px)}
+.chapter-shelf{gap:clamp(12px,1.8vw,36px);padding-top:26px}
+.chapter-card{padding-bottom:35px}
+.story-chapters .story-caption{font-size:clamp(17px,2.4vw,36px);margin-top:clamp(12px,2.3svh,28px)}
+.chapter-card:not([data-position=center]) .book{transform:scale(.88) rotateY(var(--angle)) rotateZ(var(--bank))}
+.chapter-card[data-position=before] .other-book{--angle:15deg;--bank:-2deg}
+.chapter-card[data-position=after] .other-book{--angle:-15deg;--bank:2deg}
+.chapter-dots{display:grid;grid-template-columns:repeat(29,minmax(18px,29px));max-width:100%}
+.chapter-dots button{width:100%;height:34px}
+@media(max-width:850px){
+  .chapter-dots{grid-template-columns:repeat(15,minmax(18px,26px))}
+}
+@media(max-width:740px){
+  .story-chapters{--chapter-width:min(80vw,40svh,320px)}
+  .story-chapters .story-caption{font-size:clamp(16px,5vw,25px)}
+}
+@media(max-width:450px){
+  .chapter-dots{grid-template-columns:repeat(10,22px)}
+  .chapter-dots button{height:28px}
+}
+
+.paper[data-book=menedek] .letter.scene-sign{
+  background:none;border:0;border-radius:0;box-shadow:none;padding:0;
+  font:600 2.9cqw/1.5 Cinzel,Georgia,serif;letter-spacing:.13em;color:#b5a28a;
+  opacity:.76;white-space:nowrap;transform:rotate(-13deg) skewX(6deg);
+  text-shadow:.1cqw .14cqw #171717;-webkit-text-stroke:0
+}
+.paper[data-book=menedek][aria-label$="· Gates Hotel"] .letter.scene-sign{
+  transform:none;font-size:4.7cqw;line-height:1.55;color:#debd8b;opacity:.9;letter-spacing:.1em
+}
+.paper[data-book=menedek][aria-label="21. oldal · Az első kocsi"] .letter.scene-sign{
+  font:400 5.1cqw/1.26 Bangers;letter-spacing:.085em;color:#ffdfbd;opacity:.92;
+  text-shadow:.12cqw .13cqw .14cqw #57220c,0 0 .45cqw #cf7d54;
+  transform:rotate(-9deg) skewX(-5deg)
+}
+/* Az Utolsó Menedék 25. – Mirella levele. A képre a többi felirattal együtt kerül. */
+.paper[data-book="menedek"][aria-label*="· Levél · "] .letter.box.dark {
+  color: #38241e;
+  background: linear-gradient(110deg,#fff3d3,#f9e6c6 83%,#edd5b3);
+  border: .22cqw solid #5b3325;
+  border-left: .64cqw solid #912f2c;
+  box-shadow: .24cqw .38cqw .35cqw #170f0ed4;
+  font: 400 3.18cqw/1.1 Patrick,Georgia,serif;
+  letter-spacing: .01em;
+  text-wrap: pretty;
+  padding: 1.55cqw 2cqw;
+}
+.paper[data-book="menedek"][aria-label="41. oldal · Az öt füzet"] .letter.scene-sign {
+  color:#381f1b;
+  opacity:.93;
+  text-align:center;
+  letter-spacing:0;
+  font:400 3.9cqw/1.48 Patrick,serif;
+  text-shadow:none;
+  transform:none;
+}
+
