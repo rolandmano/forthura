@@ -281,9 +281,6 @@ function updateChapterControls(){
   if(!step)return;
   const index=chapterIndex(Math.round(chapterShelf.scrollLeft/step));
   if(index===centeredChapter)return;
-  const {background,still}=otherChapters[index];
-  $('.chapter-scenery source').srcset=still||background;
-  $('.chapter-scenery img').src=background;
   chapterCards.forEach((card,i)=>card.dataset.position=i===index?'center':i<index?'before':'after');
   centeredChapter=index;
   chapterPrev.disabled=index===0;
