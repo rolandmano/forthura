@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>Az Utolsó Menedék: Tisztítás – Madarász Roland</title>
+  <link rel="icon" href="../../crest.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="olvaso.css?v=1">
+  <script defer src="konyv.js?v=1"></script>
+  <script defer src="olvaso.js?v=1"></script>
+</head>
+<body>
+  <a class="skip" href="#fejezetcim">Ugrás a fejezethez</a>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="tool shelf-link" href="../../index.html#mas-tortenetek" aria-label="Vissza a Más történetekhez">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+        <span>Más történetek</span>
+      </a>
+      <button class="tool" type="button" id="contents-toggle" aria-controls="contents" aria-expanded="false" aria-label="Tartalomjegyzék">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM9 5v14"/></svg>
+        <span>Tartalom</span>
+      </button>
+      <p class="toolbar-title">Az Utolsó Menedék: <span>Tisztítás</span></p>
+      <details class="settings" id="settings">
+        <summary class="tool">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19 9 5l6 14M5 15h8m7 4v-7m0 7c-5 0-5-7 0-7"/></svg>
+          <span>Beállítások</span>
+        </summary>
+        <form class="settings-panel" id="reading-settings" aria-label="Olvasási beállítások">
+          <fieldset>
+            <legend>Háttér</legend>
+            <div class="themes">
+              <label><input type="radio" name="theme" value="light"><span>Világos</span></label>
+              <label><input type="radio" name="theme" value="sepia"><span>Szépia</span></label>
+              <label><input type="radio" name="theme" value="dark" checked><span>Sötét</span></label>
+            </div>
+          </fieldset>
+          <div class="setting-row">
+            <span id="size-label">Betűméret</span>
+            <div class="size-control" role="group" aria-labelledby="size-label">
+              <button type="button" id="size-down" aria-label="Betűméret csökkentése">−</button>
+              <output id="reading-size">20 px</output>
+              <button type="button" id="size-up" aria-label="Betűméret növelése">+</button>
+            </div>
+          </div>
+          <div class="setting-row">
+            <label for="reading-font">Betűtípus</label>
+            <select id="reading-font" name="font">
+              <option value="serif">Talpas</option>
+              <option value="sans">Talpatlan</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <label for="reading-spacing">Sortávolság</label>
+            <select id="reading-spacing" name="spacing">
+              <option value="1.55">Szűk</option>
+              <option value="1.75" selected>Normál</option>
+              <option value="2">Tág</option>
+            </select>
+          </div>
+          <button type="button" class="reset" id="reset-settings">Alapbeállítások</button>
+        </form>
+      </details>
+    </div>
+    <progress id="chapter-progress" value="0" max="1" aria-label="Olvasási haladás a fejezetben"></progress>
+  </header>
+
+  <div class="layout">
+    <aside class="contents" id="contents" hidden>
+      <div class="book">
+        <img src="borito.webp" width="1024" height="1536" alt="Az Utolsó Menedék: Tisztítás borítója">
+        <div>
+          <span class="byline">Madarász Roland</span>
+          <strong>Az Utolsó Menedék: Tisztítás</strong>
+          <span class="volume">Első kötet</span>
+        </div>
+      </div>
+      <nav id="chapter-list" aria-label="Tartalomjegyzék"></nav>
+    </aside>
+    <main id="fejezet">
+      <article aria-labelledby="fejezetcim">
+        <header class="chapter-heading">
+          <p id="part-name"></p>
+          <h1 id="fejezetcim" tabindex="-1"></h1>
+          <p id="chapter-subtitle" hidden></p>
+        </header>
+        <div class="prose" id="chapter-text"></div>
+        <nav class="chapter-turn" aria-label="Fejezetváltás">
+          <a id="previous-chapter" rel="prev" hidden><span>‹ Előző fejezet</span><strong></strong></a>
+          <a id="next-chapter" rel="next" hidden><span>Következő fejezet ›</span><strong></strong></a>
+        </nav>
+      </article>
+      <noscript><p class="reader-message">A regényolvasóhoz engedélyezd a JavaScriptet a böngészőben.</p></noscript>
+    </main>
+  </div>
+</body>
+</html>
