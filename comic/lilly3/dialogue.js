@@ -1,185 +1,273 @@
-// A buborékok helye és szélessége az oldal százalékában.
 const lilly3Alt = [
-  "Lilly levendulás kendőt szorongat. Mögötte a gyászruhás Ginerva és Szent Meredy szárnyas szobra.",
-  "Meredy márványszobra fölé magasodik az ötszirmú virág közepén álló Lillynek. A talapzaton ezernyi gyertya ég.",
-  "Akron termést tart a kezében. Alatta Aqrobius, Ziász, Pholine és Tailez szobra áll a színes üvegablakok előtt.",
-  "Lilly a ravatal mellett áll. Mangus szemhéját két pitypang takarja. Lilly az orrához emeli a csipkés kendőt.",
-  "Lilly hátrafordul. A félhomályból pitypangokkal hímzett fehér főkötős Anya lép elő.",
-  "Egy toll hamuvá ég. Meredy könnyei esőként hullanak a kiszáradt földre. A repedések között hajtás bújik elő.",
-  "Az Anya hűvös keze Lilly kezére zárul. A papnő szeme felragyog. Mögötte Heralda, Olivia és Mimi képe dereng.",
-  "Fehér ruhás papnők újszülöttet tartanak a szent víz fölött. A medence vize vörösre vált. Egy Anya eltakarja az arcát.",
-  "Lilly elhúzza a kezét. Az Anya elsétál az oszlopok közé. Lilly a férje füléhez hajol.",
-  "Lilly felkapja a fejét. Ginerva talpig feketében, egyedül lép be a templomba. Lilly mélyen meghajol.",
-  "Lilly meghajlás után a szívére teszi a kezét. Ginerva két ujja közé fogja Lilly zöld selyemruhájának ujját.",
-  "Ginerva felidézi a palota alatti kamrát. Uther és a doktor egy letakart test mellett állnak. Felvillan Thomas nevető arca. Ginerva lehajtja a fejét.",
-  "Ginerva a ravatalra pillant. Lilly bizonytalanul felé nyújtja a kezét, majd kendőjébe rejti a megkönnyebbülését.",
-  "A fiatal Lilly előtt virágtenger zárja el Sebastian ravatalát. Otis király nyíltan sír. Évekkel később Lilly is elmorzsol egy könnyet.",
-  "Lilly elmosolyodik. Emlékeiben Sebastian egy lovag szemébe néz az almafa alatt. A fiatal Lilly egyedül ül a holdfényes hálóban.",
-  "A szarvkői koronát arany kosszarvak díszítik. Colt Serman hidegen méri végig a fiatal Lillyt, majd hátat fordít neki.",
-  "Ginerva félbeszakítja Lillyt, aki a szeméhez emeli a kendőjét. A királyné hitetlenkedve felvonja a szemöldökét.",
-  "Lilly a lányáról beszél. Olivia kék ruhában a kertben, Danzoo fekete gyászruhában a palotában. Lilly egyenesen a királyné szemébe néz.",
-  "Ginerva hátrahőköl. Lilly hűvösen válaszol. A királyné felháborodva vág vissza. Lilly ökölbe szorítja a kendőt.",
-  "Lilly felidézi szüleit. Lehunyja a szemét, majd válaszol. Ginerva fekete uszálya megperdül a gyertyalángok között.",
-  "Ginerva kilép a fénybe. Becsukódik a tölgyfa ajtó. Lilly az üres templomnak suttog, a viasz tovább csorog Mangus ravatalán."
+  "Lilly zöld szeme a levendulás kendő fölött. A láng fényében a királyné fekete fátyla rajzolódik ki.",
+  "Szent Meredy szárnyas márványalakja a gyertyafényes templomban. Lilly eltörpül előtte.",
+  "Akron terméssel a karján, alatta Aqrobius és Ziász, majd Pholine és az őrzők ura.",
+  "Az ötszirmú márványvirágon Lilly a ravatal mellett áll. Mangus mellén összekulcsolt kéz, szemén két sárga pitypang.",
+  "A balzsamozók munkája sem rejtheti el a foltokat. Lilly levendulás kendőt emel az orrához. Száraz a szeme.",
+  "Egy hangra Lilly megpördül. A homályból egy felesküdött Anya lép elő.",
+  "Lilly kimondja, mit tett vele a férje. Az Anya nyugodtan hallgatja, majd válaszol.",
+  "Az Anya elbeszélésében a máglya parazsa fölött megjelenik Meredy. Szemében elcsitul a harag.",
+  "Meredy könnye esőként hull a kiszáradt földekre. A földből zsenge hajtás bújik ki.",
+  "Lilly kétkedve felel. A papnő közelebb lép, és erősen megszorítja a kezét.",
+  "Az Anya hangja elmélyül. Lilly összerezzen, amikor a papnő a gyermekeit említi.",
+  "Lilly a Szeptáról hallottakra gondol. Szent víz, bepólyált csecsemő, gyógyító érintés és látomás.",
+  "A történetekben a víz vérvörössé válik. Egy asszony a szájára szorítja a kezét.",
+  "Lilly erőltetett mosollyal kitépi a kezét az Anya szorításából, majd megkerüli a ravatalt.",
+  "Az Anya eltűnik az oszlopok között. Lilly lehajol Mangus füléhez.",
+  "Lilly felkapja a fejét. Ginerva egyedül lép be a főkapun. Lilly mélyen meghajol.",
+  "Ginerva megáll a ravatalnál. Végignéz a boltozaton, majd Mangus arcán állapodik meg a tekintete.",
+  "Lilly köszönetet mond. Ginerva ékszeres ujjaival megcsippenti a sötétzöld selymet.",
+  "Lilly köntörfalazva említi a királyné fiát. Ginerva elengedi a selymet.",
+  "Ginerva elbeszélésében a labirintus mélyén orvosok, hadurak és kémek vizsgálják a letakart testet.",
+  "Ginerva végre eljut az ezüsttálcáig. A nevető Thomas emléke után újra a királyné arcát látjuk.",
+  "A királyné Mangusra néz. A virágok és a szenteltvíz láttán Lilly torka összeszorul.",
+  "Lilly bizonytalanul kérdez. Ginerva elmondja, mit javasol a király.",
+  "Lilly elrejti megkönnyebbülését a királyné elől. A pitypangokról más virágok jutnak eszébe.",
+  "Lilly az első férjére emlékezik. A fiatal özvegy útját virágok zárják el Szarvkőn.",
+  "Otis Serman király nyíltan megsiratja a fiát. A templomban Lilly elmorzsol egy könnyet.",
+  "Ginerva ráismer Szarvkő hercegére. Sebastian mosolygó arca után a királyné sokatmondó pillantása következik.",
+  "Sebastian egy távolodó férfi után néz. A fiatal Lilly egyedül ül a hálószobában.",
+  "A gyászruhás Lilly a királyhoz könyörög. Colt Serman hidegen néz rá.",
+  "Szarvkő kosszarvas koronája. A templomban Ginerva kíváncsian közelebb lép, Lilly elmosolyodik.",
+  "A férfiak Lilly után fordulnak. Colt arca rezzenetlen marad. A nő hiába nyúl utána.",
+  "Ginerva félbeszakítja. Lilly a kendőjét igazgatja. A királyné udvarias hangjából kihallatszik a gúny.",
+  "Lilly a ravatal mellett mérleget von. Felidézi Heraldát, Oliviát és Mimit.",
+  "A kék ruhás Olivia a kertben. Lilly felemeli a fejét, és egyenesen Ginerva szemébe néz.",
+  "Ginerva tekintete a név hallatán megváltozik. A két pillantás között Danzoo arca jelenik meg.",
+  "A királyné két lépést hátrál. A döbbenet helyét felháborodás veszi át.",
+  "Lilly hűvösen figyeli a királyné arcát, Ginerva büszkén felszegi az állát.",
+  "Ginerva megvetően ejti ki az utolsó szót. Lilly ökölbe szorítja a kendőt.",
+  "Lilly a szüleire gondol. Mély levegőt vesz a szobrok tekintete előtt.",
+  "Lilly visszafogottan válaszol. A két asszony között hosszúra nyúlik a csend.",
+  "Ginerva hidegen búcsúzik. Választ sem várva megfordul, uszálya felkavarja a port.",
+  "A királyné eltűnik a fényben. A tölgyfa ajtók becsukódnak, Lilly az üres térnek felel.",
+  "A kanócok sercegnek, a viasz Mangus lábára csorog. Lilly egyedül marad a ravatalnál."
 ];
 
 const lilly3Lettering = [
-  [],
-  [ // 1. oldal
-    ["box",3,2,35,"Limpia, 2210 második nyara."],
-    ["box dark",63,36,34,"Meredy szemében két drágakő ragyogott."],
-    ["box dark",3,52,43,"A lábánál ezer gyertya. Mindegyiken az ő pecsétje."],
-    ["box dark",3,85,42,"A márványba vésett virág öt szirma az Arkánumokhoz vezetett."]
+  [ // 0
+
   ],
-  [ // 2. oldal
-    ["box dark",3,22,44,"Akronhoz bő termésért fohászkodnak."],
-    ["box dark",2,55,45,"Aqrobiushoz, a vizek urához, jóságért."],
-    ["box dark",53,55,45,"Ziász lángjától tiszta, őszinte szívet kérnek."],
-    ["box dark",2,87,45,"Pholine-tól otthont és gazdagságot."],
-    ["box dark",53,87,45,"Taileztől oltalmat a sötét órákra."]
+  [ // 1
+    ["box",3,2,41,"A forradalom utáni 2210. esztendő második nyarán. Isteni Birodalom, Limpia."],
+    ["box dark",3,54,37,"Meredy szemében két bűvös drágakő ragyogott."],
+    ["box dark",3,83,44,"Ezer gyertya égett a lábánál. Mindegyiken ott volt a pecsétje."]
   ],
-  [ // 3. oldal
-    ["box dark",3,3,44,"Én csak néztem a halott férjemet."],
-    ["box dark",3,29,53,"Az Anyák pitypangot tettek a szemére."],
-    ["box dark",52,56,45,"A szagával a balzsamozó mágusok sem bírtak."],
-    ["box dark",60,71,37,"Beszívtam a kendőm levendulaillatát."],
-    ["box dark",61,84,36,"Soha többé nem ér hozzám."],
-    ["box dark",3,92,46,"Egy könnyem sem volt rá."]
+  [ // 2
+    ["box dark",3,22,59,"Meredyvel szemközt Akron, a természet istene ígért bőséget."],
+    ["box dark",2,55,46,"Aqrobius, a vizek ura, jóságot és állandóságot adott."],
+    ["box dark",52,55,46,"Ziász lángja tisztaságot és kíméletlen őszinteséget."],
+    ["box dark",2,89,46,"Meredy mögött Pholine-tól vagyont és otthont kértek."],
+    ["box dark",52,89,46,"Taileztől, az őrzők urától oltalmat a sötét órákra."]
   ],
-  [ // 4. oldal
-    ["br",50,2,43,"Miért imádkozol, lányom?"],
-    ["box dark",3,29,42,"Egy felesküdött Anya előtt nem mertem hazudni."],
-    ["west",51,52,43,"Nem imádkozom."],
-    ["",44,60,54,"A férjem bántott. Megcsalt, megbecstelenített."],
-    ["",2,72,43,"Talán már az is bűn, hogy idehozták."],
-    ["tl",54,87,44,"Ne hordozz ekkora haragot a szívedben."]
+  [ // 3
+    ["box dark",3,2,35,"A márványba vésett virág öt szirma az öt Arkánumhoz vezetett."],
+    ["box dark",61,54,36,"Én csak álltam a hidegben, és néztem a halott férjemet."],
+    ["box dark",3,90,58,"Az Anyák sárga pitypangot tettek Mangus szemére."]
   ],
-  [ // 5. oldal
-    ["",3,3,43,"A máglyán Meredy teste hamuvá lett."],
-    ["",55,16,42,"A lelke bosszúért kiáltott."],
-    ["",3,30,47,"Aztán rátalált a Tisztaság Fényére."],
-    ["",3,50,53,"Megbocsátott az éhezőknek, és esőt sírt a földjeikre."],
-    ["box",43,67,54,"„Fényem civilizációkon át kísér majd titeket…"],
-    ["box",3,89,55,"…és bástyaként óv a sötétségtől.”"]
+  [ // 4
+    ["box dark",52,19,46,"Hiába a festék. A szürke foltok már átütöttek."],
+    ["box dark",3,29,44,"A bűzzel a balzsamozó mágusok sem bírtak."],
+    ["box dark",3,48,48,"Mélyen beszívtam a kendőm levendulaillatát."],
+    ["box dark",62,59,35,"Egy könnyet sem ejtettem."],
+    ["box dark",63,68,35,"Többé nem ér hozzám. A lidércsört sem érzem a leheletén."]
   ],
-  [ // 6. oldal
-    ["tl",2,20,45,"Nemes szavak, anyám."],
-    ["",49,21,49,"Kétlem, hogy bennem volna ennyi irgalom."],
-    ["box dark",3,36,29,"Jéghideg volt a keze."],
-    ["box dark",65,41,33,"A hangja hirtelen elmélyült."],
-    ["tl",4,78,43,"Légy bátor. A gyermekeidnek most rád van szükségük."],
-    ["",49,86,48,"Ha elengeded a kezüket, elnyeli őket a mélység."]
+  [ // 5
+    ["",53,4,43,"Miért imádkozol, lányom?"],
+    ["box dark",25,55,49,"Az istenek és egy felesküdött Anya előtt nem mertem hazudni."],
+    ["west",47,73,35,"Nem imádkozom."]
   ],
-  [ // 7. oldal
-    ["box dark",3,2,35,"Vajon Látó?"],
-    ["box dark",44,29,53,"A Szeptában az Anyák szent vízben hozzák világra a gyermekeiket."],
-    ["box dark",56,39,41,"Egyikük gyógyítani tud utána. Másikuk a jövőbe lát."],
-    ["box dark",3,59,46,"De ha a víz vérvörösre vált, csontig marja a bőrt."],
-    ["box dark",52,82,45,"Úgy hallottam, volt, akit vakon és némán emeltek ki belőle."]
+  [ // 6
+    ["long west",51,4,46,"A férjem bántalmazott. Megcsalt, megbecstelenített."],
+    ["long",51,25,46,"Annyi bűnt halmozott fel, hogy talán már az is bűn, hogy idehozták."],
+    ["long tr",46,78,49,"Ne hordozz ekkora haragot a szívedben."]
   ],
-  [ // 8. oldal
-    ["tl",2,19,45,"Köszönöm a figyelmeztetést."],
-    ["",49,22,49,"Minden porcikámmal értük harcolok."],
-    ["box dark",3,34,46,"Megvártam, míg az Anya elég messze jár."],
-    ["box dark",52,55,45,"Aztán olyan halkan szóltam, hogy még az istenek se hallják."],
-    ["tr",2,86,42,"Hogy is bocsáthatnék meg neked…"],
-    ["",46,90,52,"…te utolsó, szánalmas szarházi."]
+  [ // 7
+    ["long",52,2,45,"Meredy teste hamuvá lett a máglyán."],
+    ["",54,13,42,"Ő is bosszúért kiáltott."],
+    ["long",3,49,41,"A lelke végül mégis rátalált a Tisztaság Fényére."]
   ],
-  [ // 9. oldal
-    ["",44,2,41,"Oly békés itt, nemde?"],
-    ["br",3,33,33,"Már csak itt találok egy kis csendet."],
-    ["",63,46,34,"Idebent tilos a fegyver és a páncél."],
-    ["",3,59,46,"Kint marad a háború zaja…"],
-    ["tr",43,85,49,"…és az undok férjek követelése is."]
+  [ // 8
+    ["long",52,5,45,"Megbocsátott az éhezőknek, és esőt sírt a kiszáradt földekre."],
+    ["box",43,38,53,"Azt mondta: „Fényem civilizációkon át kísér majd titeket…"],
+    ["box",53,88,44,"…és bástyaként óv a sötétségtől.”"]
   ],
-  [ // 10. oldal
-    ["tl",2,26,44,"Köszönöm, királyném. Megtisztelsz a jelenléteddel."],
-    ["tr",51,30,46,"Hiszen a családunkhoz tartozol, Lilly."],
-    ["",3,49,35,"Ezt soha ne feledd el."],
-    ["east",3,84,38,"Akármi is történjék."]
+  [ // 9
+    ["west",52,4,43,"Nemes szavak, anyám."],
+    ["long",51,20,46,"De kétlem, hogy az én lelkemben lakozna ennyi irgalom."],
+    ["box dark",64,82,33,"Hideg volt a keze. A szorítása meglepően erős."]
   ],
-  [ // 11. oldal
-    ["tl",2,16,47,"Szomorú hetek ezek. Szegény fiad… és most Mangus."],
-    ["tr",51,19,47,"Az én fiam közelébe Uther nem engedte az Anyákat."],
-    ["",2,42,37,"A palota alatti labirintusba zárták."],
-    ["",55,44,43,"Doktorok szurkálták. Hadurak, kémek vizsgálták a sebeit."],
-    ["",3,59,33,"Mire végre odaengedtek hozzá…"],
-    ["",56,66,42,"…már nem a fiamat láttam azon az ezüsttálcán."],
-    ["east",3,81,39,"Csak egy darab meggyalázott húst."]
+  [ // 10
+    ["long east",3,4,44,"Légy bátor és maradj szilárd."],
+    ["long",3,19,43,"A gyermekeidnek most rád van szükségük."],
+    ["long",3,37,45,"Ha elengeded a kezüket, elnyeli őket a mélység."],
+    ["box dark",58,72,39,"A hangja elmélyült. Mintha valaki más beszélt volna belőle."],
+    ["box dark",63,88,34,"Lehet, hogy Látó?"]
   ],
-  [ // 12. oldal
-    ["tl",2,16,43,"Ez itt szinte szép. Virágok. Szentelt víz."],
-    ["",50,21,48,"Ennyit ér, ha Uthert már nem érdekli az ember."],
-    ["tl",2,50,39,"Nem lesz… temetési szertartás?"],
-    ["tr",47,53,51,"Uther szerint a népnek elég volt a gyászból. Vigyék haza a Büszkeségek Völgyébe."],
-    ["",57,71,41,"Holnap a családi vacsorán majd többet mond."],
-    ["box dark",55,87,42,"Hát mégsem kell ezrek előtt zokognom."]
+  [ // 11
+    ["box dark",3,3,44,"A Szeptába vonult asszonyok szent vízben hozták világra a gyermeküket. Meredy áldását remélték."],
+    ["box dark",2,92,46,"Az egyikük érintése gyógyít."],
+    ["box dark",52,91,46,"A másik előtt állítólag megnyílik a jövő."]
   ],
-  [ // 13. oldal
-    ["",42,2,55,"Az első férjem ravatalánál majd megfulladtam a virágillattól."],
-    ["",3,22,52,"Annyi virágot hoztak, hogy oda sem fértem elbúcsúzni tőle."],
-    ["",3,37,35,"Otis Serman királynak kőből volt a szíve."],
-    ["",55,55,42,"Még ő sem takarta el a könnyeit."],
-    ["west",57,71,40,"Sebastian jó férj volt."],
-    ["",60,86,37,"Legalábbis… a maga módján."]
+  [ // 12
+    ["box dark",3,4,44,"De a víz ítélkezett is. Azt beszélték, a hazug anyák medencéje szüléskor vérvörösre vált."],
+    ["box dark",3,48,40,"Volt, akinek savként marta le a húst a csontjáról."],
+    ["box dark",3,78,40,"Mást örökre megvakított és elnémított."]
   ],
-  [ // 14. oldal
-    ["tr",38,13,39,"Szarvkő hercege, ugye?"],
-    ["tl",2,23,49,"A birodalom legszebb férfija."],
-    ["tr",56,26,41,"Azt mondják…"],
-    ["",3,53,45,"Igaz. Sebastian a férfiakat szerette."],
-    ["",54,59,43,"Hozzám sosem ért."],
-    ["",57,70,40,"Örökös nélkül csak egy megtűrt özvegy lettem."],
-    ["",3,90,51,"Nekem ez kevés volt."]
+  [ // 13
+    ["long west",54,6,43,"Köszönöm a figyelmeztetést."],
+    ["long",53,21,44,"Minden porcikámmal értük harcolok."]
   ],
-  [ // 15. oldal
-    ["",3,2,34,"Királyné akartam lenni."],
-    ["",53,11,45,"Könyörögtem, hogy adjanak a fivéréhez, Colt Sermanhoz."],
-    ["",3,40,44,"És mi történt, Lilly?"],
-    ["",50,41,48,"Hát… mindent bevetettem."],
-    ["",2,55,31,"Akkoriban egy pillantásom is elég volt."],
-    ["",66,65,31,"De Colt jéghideg maradt."],
-    ["",34,78,33,"Sem a testem, sem a szavam nem kellett neki."],
-    ["",58,92,37,"És aztán…"]
+  [ // 14
+    ["box dark",3,25,43,"Megint kettesben maradtunk. A bűzzel együtt."],
+    ["box dark",57,43,40,"Olyan halkan szóltam, hogy még az istenek se hallják."],
+    ["long tr",4,79,43,"Hogy is bocsáthatnék meg neked…"],
+    ["long",46,88,51,"…te utolsó, szánalmas szarházi."]
   ],
-  [ // 16. oldal
-    ["tr",37,14,61,"Aztán elhagytad a hazádat, és valahogy nálunk kötöttél ki."],
-    ["west",48,25,48,"Talán majd később mesélek erről."],
-    ["",56,38,41,"Még túl friss a fájdalom."],
-    ["east",3,53,34,"Azt elhiszem."],
-    ["box dark",61,64,36,"Egy szavamat sem hitte."],
-    ["tl",3,86,45,"Tizennyolc év házasság. Három gyerek és egy özvegy."],
-    ["",53,89,44,"Ennyit hagyott hátra Mangus."]
+  [ // 15
+    ["",54,4,42,"Oly békés itt, nemde?"]
   ],
-  [ // 17. oldal
-    ["tl",2,19,45,"Nyers ember volt. De a maga módján törődött a lányaival."],
-    ["",49,23,49,"Mostanában másra sem gondolt, csak Oliviára."],
-    ["",3,55,44,"A lányunk lassan tizenhat éves."],
-    ["",54,56,43,"Mangus már azt is tudta, kit szán neki."],
-    ["",16,90,68,"Danzoóhoz akarta adni feleségül."]
+  [ // 16
+    ["long br",39,3,53,"Ez az egyetlen hely, ahol még rátalálok a csendre."],
+    ["long",56,14,42,"Idebent tilos a fegyver és a páncél."],
+    ["long",3,51,44,"A küszöbön kívül marad a háború zaja…"],
+    ["long tr",23,90,47,"…és az undok férjek követelése is."]
   ],
-  [ // 18. oldal
-    ["loud br",2,2,39,"Hiszen rokonok!"],
-    ["tl",47,20,50,"Mégis mit képzelt az az ember?!"],
-    ["west",51,33,47,"Van rá példa a történelemben, királyném."],
-    ["",43,46,54,"A vér tisztasága olykor fontosabb a családfa ágainál."],
-    ["east",3,58,43,"Mi, a jég népe, tudjuk, hol a helyünk."],
-    ["tr",21,71,59,"Nálunk nincs helye az efféle… elfajzottságnak."],
-    ["box dark",58,86,39,"Legszívesebben letöröltem volna az arcáról azt az undort."]
+  [ // 17
+    ["long west",50,4,47,"Köszönöm, királyném. Megtisztelsz a jelenléteddel."],
+    ["long east",4,59,39,"Hiszen a családunkhoz tartozol, Lilly."],
+    ["",58,72,37,"Ezt soha ne feledd el."],
+    ["",3,86,37,"Akármi is történjék."]
   ],
-  [ // 19. oldal
-    ["box dark",2,3,30,"Az én szüleim is rokonok voltak."],
-    ["box dark",70,8,28,"Távoliak. De azért rokonok."],
-    ["box dark",61,24,36,"Egy lélegzet. Még egy."],
-    ["box dark",70,37,27,"A harmadik."],
-    ["west",32,50,40,"Ez a templom nem való az efféle beszédre."],
-    ["east",2,78,43,"Megnyugvást kívánok neked és a lányaidnak, Lilly."],
-    ["",52,86,46,"Naphosszat fogok imádkozni a lelketekért."]
+  [ // 18
+    ["long west",51,4,46,"Szomorú hetek ezek mindannyiunknak."],
+    ["long",61,34,36,"Szegény fiad… és most Mangus."],
+    ["east",4,66,23,"Igen…"],
+    ["long",3,75,43,"Csakhogy az én fiamat Uther nem engedte az Anyák közelébe."]
   ],
-  [ // 20. oldal
-    ["fx white",54,23,39,"Dörr!",-6],
-    ["west",64,46,34,"Köszönjük, királyném."],
-    ["box dark",3,67,44,"A háború zaja tényleg kint maradt."],
-    ["box dark",44,87,53,"Az első csatát Olivia jövőjéért mégis itt vívtuk meg. A férjem ravatalánál."]
+  [ // 19
+    ["long",3,3,49,"Thomast a palota alatti labirintus egyik nyirkos, sötét kamrájába zárták."],
+    ["long",3,56,43,"Doktorok szurkálták, hadurak méregették."],
+    ["",53,62,43,"Kémek vizsgálták a sebeit."],
+    ["long",48,86,49,"A suttogás és a politika mesterei tépték szét az emlékét."]
+  ],
+  [ // 20
+    ["long",55,4,42,"Mire végre odaengedtek hozzá…"],
+    ["long",2,48,39,"…már nem a fiamat láttam azon a hideg ezüsttálcán."],
+    ["long",3,80,30,"Csak egy darab elhasznált, meggyalázott húst."]
+  ],
+  [ // 21
+    ["long east",3,3,42,"Szóval… ez itt szinte szép."],
+    ["long",3,19,45,"A férjed méltósággal búcsúzhat. Virágokat kap, szenteltvizet."],
+    ["long",43,51,54,"Egyszerűen csak azért, mert Uthert már nem érdekli a sorsa."],
+    ["box dark",58,82,39,"Azt sem tudtam, hová nézzek."]
+  ],
+  [ // 22
+    ["long west",51,4,46,"Nem lesz… temetési szertartás?"],
+    ["long",23,49,53,"Uther szerint a népnek nem hiányzik még egy nagyszabású gyászszertartás."],
+    ["long",4,65,51,"Azt javasolja, vigyék haza a testet a Büszkeségek Völgyébe."],
+    ["long east",4,86,48,"Ennél többet magam sem tudok."]
+  ],
+  [ // 23
+    ["long tr",39,27,56,"Holnap este a családi vacsorán a többi követelését is előadja."],
+    ["box dark",55,42,42,"Hát mégsem kell ezrek előtt eljátszanom a zokogó özvegyet."],
+    ["box dark",56,57,41,"Csak észre ne vegye rajtam!"]
+  ],
+  [ // 24
+    ["long west",50,4,47,"Tudod… erről az első férjem jut eszembe."],
+    ["long",38,28,54,"Annyi virágot halmoztak az oltár köré, hogy az illatuk szinte megfojtott."],
+    ["long",48,80,49,"Oda sem fértem a ravatalhoz, hogy tisztességgel elbúcsúzzam tőle."]
+  ],
+  [ // 25
+    ["long",3,3,53,"Otis Serman király éppoly kőszívű volt, mint bármelyik Lurthea férfi."],
+    ["long",3,43,44,"Mégsem takarta el a könnyeit."],
+    ["west",57,65,39,"Sebastian jó férj volt."],
+    ["",56,81,41,"Legalábbis… a maga módján."]
+  ],
+  [ // 26
+    ["long east",3,4,47,"Szarvkő hercege, ha jól emlékszem."],
+    ["long",56,38,41,"Valóban. A birodalom legszebb férfijának tartották."],
+    ["east",3,85,33,"Azt mondják…"]
+  ],
+  [ // 27
+    ["long",53,3,44,"Igen, a híresztelések igazak voltak."],
+    ["long",54,36,43,"Sebastian a férfiakat kereste, nem az asszonyi ágyat."],
+    ["",3,65,42,"Sosem ért hozzám."],
+    ["long",3,80,43,"Így az örökös reménye is odaveszett."]
+  ],
+  [ // 28
+    ["long",51,4,46,"Megtűrt, üres tekintetű özvegy lettem. Nekem ez kevés volt."],
+    ["long",7,33,51,"Könyörögtem, hogy adjanak hozzá a fivéréhez, Colt Sermanhoz."],
+    ["long",3,73,42,"Colt nem volt olyan daliás, mint a bátyja."],
+    ["long",3,85,39,"Rideg volt, mint a szikla. És ítélkező."]
+  ],
+  [ // 29
+    ["long",3,4,45,"De azt hittem, mellette újra királynéi korona kerülhet a fejemre."],
+    ["east",29,39,30,"És mi történt?"],
+    ["long west",56,82,41,"Hát… mindent bevetettem, amit egy nő bevethet."]
+  ],
+  [ // 30
+    ["long",39,2,58,"Akkoriban egyetlen pillantásom elég volt, és a férfiak mozdulni sem tudtak a vágytól."],
+    ["long",3,39,41,"De Colt… ő jéghideg maradt."],
+    ["long",42,82,48,"Sem a testemből, sem a szavaimból nem kért."],
+    ["",66,92,30,"És aztán…"]
+  ],
+  [ // 31
+    ["long east",3,3,47,"Aztán elhagytad a hazádat, és valamilyen különös oknál fogva nálunk kötöttél ki."],
+    ["long west",52,39,45,"Talán… majd később mesélek erről."],
+    ["long",61,50,36,"Most még túl friss a fájdalom."],
+    ["tr",56,87,38,"Azt elhiszem."],
+    ["box dark",3,91,43,"Egy szavamat sem hitte."]
+  ],
+  [ // 32
+    ["long west",45,3,52,"Tizennyolc év házasság. Három gyermek és egy özvegyasszony."],
+    ["",49,14,42,"Ennyit hagyott hátra."],
+    ["long",3,79,47,"Mangus nyers ember volt, de a maga módján törődött a lányaival."],
+    ["long",52,85,45,"Mostanában másra sem gondolt, csak Oliviára."]
+  ],
+  [ // 33
+    ["long",3,3,42,"A lányunk lassan betölti a tizenhatot."],
+    ["long",3,14,42,"Mindkettőnket foglalkoztatott a jövője."],
+    ["long west",34,60,37,"Mangus férjet keresett neki, és… támadt egy egészen sajátos ötlete."]
+  ],
+  [ // 34
+    ["long",13,65,69,"Azt tervezte, hogy Oliviát Danzoóhoz adja feleségül."]
+  ],
+  [ // 35
+    ["loud",4,61,42,"Hiszen rokonok!"],
+    ["long east",3,76,43,"Mégis mit képzelt az az ember?!"]
+  ],
+  [ // 36
+    ["long west",51,3,46,"A történelem során számtalanszor megtörtént már, királyném."],
+    ["long",51,25,46,"A vér tisztasága olykor fontosabb a családfa ágainál."],
+    ["east",3,55,44,"Nálunk ez nem szokás."],
+    ["long",3,70,44,"Sok mindent el lehet mondani a jég népéről, de mi tudjuk, hol a helyünk."]
+  ],
+  [ // 37
+    ["long east",3,5,45,"Nálunk nincs helye az efféle… elfajzottságnak."],
+    ["box dark",62,81,35,"Legszívesebben puszta kézzel töröltem volna le az arcáról azt a fennhéjázó undort."]
+  ],
+  [ // 38
+    ["box dark",3,4,40,"Az én szüleim is rokonok voltak. Távoliak, de egy vérből valók."],
+    ["box dark",65,33,32,"Nagy levegőt vettem. Lenyeltem, amit mondani akartam."],
+    ["box dark",56,83,41,"Az istenek szeme láttára mégsem veszíthettem el a fejem."]
+  ],
+  [ // 39
+    ["long west",50,5,47,"Ez a templom nem való az efféle beszédre."],
+    ["box dark",30,88,40,"Egy percig csak állt ott. Mintha kereste volna a szavakat."]
+  ],
+  [ // 40
+    ["long east",3,2,47,"Megnyugvást kívánok neked és a lányaidnak, Lilly."],
+    ["long",5,12,44,"Naphosszat fogok imádkozni a lelketekért."]
+  ],
+  [ // 41
+    ["box dark",3,4,37,"A léptei még sokáig visszhangoztak a boltívek alatt."],
+    ["fx white",58,51,35,"Dörr!",-6],
+    ["west",55,78,42,"Köszönjük, királyném."]
+  ],
+  [ // 42
+    ["box dark",55,20,42,"A gyertyák sercegtek. A viasz lassan belepte Mangus lábát."],
+    ["box dark",3,80,39,"Mélyet lélegeztem. A tömjént már nem éreztem."],
+    ["box dark",50,87,47,"Csak a hatalmi harc fojtogató előszelét."]
   ]
 ];

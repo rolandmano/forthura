@@ -1,317 +1,451 @@
-// A buborékok helye és szélessége az oldal százalékában.
 const danzoo3Alt = [
-  "Danzoo ezüstkanalat tart a kezében. Mögötte Liona, Ginerva és a király. Az asztalon felborult pohár és törött kristályszilánkok csillognak.",
-  "Holdfényben úszik a lebegő város. A torony ablakai világítanak. Danzoo az asztal alatt a térdébe vájja az ujjait. Uther az asztalfőn ül.",
-  "Uther tépi a kacsasültet. Liona csipkekesztyűs kézzel próbál rizst szedni a villájára. Danzoo a leves gőze mögül figyel.",
-  "Heralda gondosan megrág egy falatot. Olivia fekete ruhája ujján aranytorony csillan. Martin és Mimi az asztal fölött játszanak.",
-  "Lilly zöld selyemben, gyűrűs kezében borospohárral ül. Ginerva zöldborsószemeket tologat. A tányérja érintetlen.",
-  "Lilly Danzoo felé emeli a poharát. A fiú udvariasan viszonozza a részvétnyilvánítást. Uther tekintete elsötétül.",
-  "Uther felnevet. Ginerva felemelt ujjal inti rendre. Olivia hófehér kendővel törölgeti a szemét.",
-  "Uther összefűzi az ujjait. Elhallgat az evőeszközök zaja. Délelőtt egy katona állt a király elé. Lilly kezében megáll a kehely.",
-  "A katona történetében Mangus két katonával iszik. Mögöttük az udvarhölgy az arcába temeti a kezét. Lilly késsel lép a kocsmába. A padlón törött pohár mellett fehér virág hever.",
-  "Martin és Mimi keze megáll a levegőben. Heralda tátva maradt szájjal bámul. Ginerva elejti a villáját. Danzoo összerezzen.",
-  "Lilly a poharát szorítja. Uther válaszára inni próbál. A kristály a fogához koccan. Erőltetett mosollyal néz körbe.",
-  "Uther hátradől. Két őr láncon kíséri el a katonát. Lilly arcára rávetül a korona árnyéka.",
-  "Uther széttárja a karját. Lilly a mellére teszi a kezét. Danzoo a pohara fölött figyeli az asszonyt.",
-  "Ginerva a villájával Lilly felé int. A két asszony farkasszemet néz. Lilly felemeli gyűrűs kezét.",
-  "Ginerva felnevet. Lilly egy kivételesen hűséges katonát említ. Ered Dandarion lovasokat vezet a Völgyben. Uther az ujjai mögé rejti a mosolyát.",
-  "A királyné az asztal fölé hajol. Lilly egy korty bor mellett a katonája sorsáról beszél. Ginerva felvonja a szemöldökét.",
-  "Lilly könnyed kézmozdulattal magyarázza Szarvkő törvényeit. Ginerva a zafírjához nyúl. Uther félbeszakítja őket.",
-  "Uther a kisfiú felé mutat. Ginerva és Lilly egyszerre fordulnak felé. Martin kanállal a kezében ül a hatalmas székben.",
-  "Lilly Heraldára mutat, de Uther felemelt tenyérrel leinti. Ginerva védelmezően Martin hajába túr.",
-  "Ginerva Olivia szőke haját dicséri. Olivia megérinti a fonatát. Mimi felnéz a tányérja fölül. Danzoo kanala megáll a levegőben. Olivia a herceg felé fordul, Lilly pedig leteszi a poharát.",
-  "Lilly ujjai megfeszülnek a pohár szárán. Bejelenti másik kérését. Olivia aranyszínű fényben ül. Danzoo döbbenten nézi.",
-  "Ginerva felpattan és lesöpri maga elől a terítéket. A márványon széttörik egy borospohár. A királyné Lillyre mutat.",
-  "Uther feláll. Ginerva visszarogy a székébe, kezét a hasán pihenteti. Lilly higgadtan várja a király válaszát.",
-  "Egy lovas kilép a havas csatatérre a két hadsereg közé. Foribius Lurthea és Richard Iceberg kezet fog. Két gyűrű között megreped a jég.",
-  "Uther kihúzza magát. Lilly a hazatérést említi. A király az asztalra csap. Liona a kesztyűjébe temeti az arcát.",
-  "Uther az ablak felé int. A palota tornyai között lévák siklanak. Ered lovasokat vezet az alkonyatban. Lilly elmosolyodik, miközben meghajol.",
-  "Olivia könnyes szemmel néz Lillyre, de Uther felel helyette. Ginerva tekintete a hasára siklik.",
-  "Uther keze megáll a kehely fölött. Danzoo felpattan, és a két szülő közé hajol. Ginerva felnéz a fiára.",
-  "Uther Ginervára mutat. Richard Iceberg és serege hóviharban áll. Ezüst Város fölött vörös viharfelhők gyűlnek. Ginerva védi a hasát.",
-  "Martin felnéz az anyjára. Ginerva sírva magához vonja. Uther a dajkát említi. A gyerekszobában üres az ágy.",
-  "Lilly feláll, és Uther felé nyújtja a kezét. Két aranygyűrű fekszik Frosta térképén. Lilly Ginervára pillant.",
-  "Uther mérlegel. Ginerva megkönnyebbülten csókolja Martin feje búbját. Az ikrek rémülten hallgatnak.",
-  "Liona aggódva kérdez. Danzoo a palota orvosára gondol, majd Thomasra, aki szikrákat csihol az ujjaival. A fiú lehajtja a fejét.",
-  "Uther bort tölt. Liona a szék karfájába kapaszkodik. Mimi a kenyerét morzsolja. Liona először halkan, majd kiabálva felel.",
-  "Uther megállítja a kelyhet a szája előtt. Liona a kés felé nyúl, de Danzoo elkapja kesztyűs kezét.",
-  "Uther int. Két aranypáncélos gárdista elvezeti Lionát. Az asztalnál a király újra a borába kortyol. Lilly a tányérját nézi.",
-  "A király újra enni kezd. Ginerva a kisfiút öleli. Lilly a pohara mögött mosolyog. Olivia mozdulatlanul néz át az asztalon.",
-  "Olivia zöld szeme Danzoo arcát fürkészi. A fiú elfordul. Zsírkarikák úsznak a kihűlt levesen. Az ezüstkanál az asztalhoz koccan."
+  "Danzoo a kanalat szorítja. A kristálypoháron Uther koronás arca tükröződik.",
+  "A lebegő város legmagasabb palotatornyában kilencen ülnek a tölgyfaasztalnál. Danzoo az asztal alatt a combjába vájja a körmét.",
+  "Az ezüst megcsörren. Danzoo oldalra pillant. Uther sárgás fogával tépi a ropogós kacsabőrt, szemmel tartja vendégeit.",
+  "Liona könnyezik. Csipkekesztyűs kezében megbillen a villa, lepereg a rizs. Danzoo a testvérét figyeli.",
+  "A temetés és a bál emlékképei után Danzoo elszántan néz fel a gőzölgő tyúkleves fölül.",
+  "Heralda nyakán feszül a gallér. Falatonként rágja a húst. Húga szőke hajfonata és aranytornyos mandzsettája felvillan.",
+  "Martin és Mimi egymásra vigyorog. Egy borsószem repül. Lilly smaragdzöld selyemben, gyűrűkkel az ujján fészkelődik.",
+  "Danzoo aggódva figyeli a beesett arcú Ginervát. A királyné villájával borsószemeket tologat.",
+  "Lilly poharat emel az örökösre. Danzoo udvariasan mosolyog, majd a szeme összeszűkül.",
+  "Uther könyökétől megzörrennek a tálak. Ginerva rászól. Olivia fehér kendővel törölgeti a szemét.",
+  "Uther összeteszi az ujjait. Az evőeszközök elnémulnak. A király Lillyre néz.",
+  "Uther elbeszélésében délelőtt egy katona áll elé. A király elmosolyodik. A kocsmában Mangus a katonáival iszik.",
+  "A katona történetében Lilly a kocsmaajtóban áll, előtte a síró udvarhölgy. Uther kis szünetet tart. A padlón törött pohár mellett virág hever.",
+  "Martin és Mimi keze megáll. Heralda szája tátva marad. Ginerva villája a tányérra hullik. Az ikrek megdermednek.",
+  "Lilly elsápad, ujjai rázárulnak a kehelyre. Uther válaszára a pohár a fogához koccan.",
+  "Lilly a többiekre mosolyog. Danzoo és Ginerva komoran néznek vissza. Uther bólint.",
+  "Láncon kísérik el a katonát. Lilly szeme elkerekedik. Uther árnyéka az asztalra borul.",
+  "Uther szétnyitja a tenyerét. Lilly válla megereszkedik, fejet hajt.",
+  "Danzoo Lillyt fürkészi. A nő arca megjelenik a bor tükrén. Ginerva ráemeli a tekintetét.",
+  "Ginerva Lillyhez fordul. Kék és zöld tekintet találkozik, Lilly leteszi a poharát.",
+  "Ginerva gúnyosan mosolyog. Lilly megmutatja a gyűrűjét.",
+  "Ginerva felnevet. Lilly tekintete ellágyul. Ered Dandarion a lovasai élén jár a Völgyben.",
+  "Uther az ujjai mögül mosolyog. Ginerva előrehajol. Lilly hidegen válaszol.",
+  "Lilly válasza alatt szemek tükröződnek a pengében. Ginerva felvonja a szemöldökét.",
+  "Lilly Szarvkő törvényeiről beszél. A királyné kihúzza magát.",
+  "Ginerva érvelését Uther félbeszakítja. A két asszony egyszerre fordul felé.",
+  "Martin kezében megáll a kanál. Lilly a legidősebb lányára mutat.",
+  "Uther leinti Lillyt. Ginerva Martin fürtjei közé temeti a kezét. Danzoo mosollyal próbálja nyugtatni.",
+  "Ginerva a hajszínt dicséri. Olivia megérinti a fonatát. Mimi felnéz a tányérjáról.",
+  "Olivia visszavág. Danzoo kanala megáll. Lilly megszorítja a kelyhet, majd bólint.",
+  "Lilly előhozakodik a másik kívánsággal. Uther hátradől. Lilly hangja megédesedik.",
+  "A virágok fénye Olivia szőke haján játszik. Danzoo döbbenten hallja a saját nevét.",
+  "Ginerva arca elvörösödik. Felugrik és lesöpri a terítékét. A bor szétfröccsen a márványon.",
+  "Ginerva Lillyre mutat. Az asszony arca meg sem rezzen. Uther a karfára támaszkodik.",
+  "Uther feláll, árnyéka az asztalra vetül. Ginerva visszarogy a székébe, két kezét a hasára teszi.",
+  "Uther Lillyhez fordul. A nő felnéz. A király mögött a távoli hegyeket világítja meg a hold.",
+  "A havas csatatéren Foribius kilovagol a két sereg közé. Kezet fog Richard Iceberggel.",
+  "Két gyűrű között megreped a jég. Uther időt kér. Lilly hallgat.",
+  "Lilly a hazautat említi. Uther az asztalra csap. Danzoo nagyot nyel.",
+  "Danzoo ujjai a combjába mélyednek. Liona némán sír. Uther a palotára mutat.",
+  "A palota felett léva őrködik. Uther parancsában Ered lovasokat vezet. Lilly meghajol.",
+  "Olivia Lillyt kérdezi. Uther felel helyette. Ginerva a hasához kap, majd a gyermekeire néz.",
+  "Danzoo értetlenségét harag váltja fel. Előrehajol, apja keze megáll a kehely előtt.",
+  "Uther az északiak erejével számol. Richard Iceberg és katonái hóviharban állnak.",
+  "Vörös viharfelhők gyűlnek az ép Ezüst Város felett. Uther fenyegetését Danzoo borzadva hallgatja.",
+  "Ginerva magához vonja Martint. A kisfiú a könnyező anyjára emeli a tekintetét.",
+  "Ginerva zokogva könyörög. Uther türelmetlenül elfordul.",
+  "Lilly hátratolja a székét és feláll. A hangja meglágyul. Uther felnéz.",
+  "Két gyűrű fekszik Frosta térképén. Lilly Martin jövőjét ajánlja az északiaknak.",
+  "Lilly Ginervára néz. Danzoo elámul. Uther fontolóra veszi a javaslatot.",
+  "Uther kimondja az árat. Ginerva Martin fejét csókolgatja. Az ikrek rémülten hallgatnak.",
+  "Liona a szüléstől fél. Uther a borért nyúl. Danzoo előtt megjelenik az ősz orvos.",
+  "Uther a drága abroszba törli az ételmaradékot. Thomas szikrákat csihol. Danzoo lehajtja a fejét, keze ökölbe szorul.",
+  "Uther bort tölt. Liona a karfába kapaszkodik. A király végigméri a lányát, majd elfordul.",
+  "A három lány lesüti a szemét. Mimi a kenyerét morzsolja. Liona suttogása kiáltásba vált.",
+  "Uther megállítja a kelyhet a szája előtt. Liona pupillája kitágul, kesztyűs keze a kés felé rándul.",
+  "Danzoo ép kezével megragadja Liona csuklóját. A lány szabadulni próbál.",
+  "Uther int. Két aranypáncélos gárdista a karjánál fogva kirántja Lionát a székből. A lány az aranylemezbe kapaszkodik.",
+  "Liona sarka a márványt súrolja. Az őrök kivonszolják. Az ajtó becsukódik.",
+  "Uther visszafordul Lillyhez és bort iszik. A sápadt asszony bólint, a tányérjára néz.",
+  "Uther ismét a kacsát rágja. Martin fészkelődik az anyja karjában. Lilly a borospohár mögé rejti a mosolyát.",
+  "Heralda és Mimi az ételt piszkálják. Olivia mozdulatlanul nézi Danzoót.",
+  "Danzoo elfordul. Zsírkarikák úsznak a kihűlt tyúklevesen. Az ezüstkanál az asztalhoz koccan."
 ];
 
 const danzoo3Lettering = [
-  [],
-  [ // 1. oldal
-    ["box",3,12,43,"Limpia, 2210 második nyara."],
-    ["box dark",53,24,44,"Az asztal alatt a combomba vájtam a körmöm."],
-    ["box dark",3,45,38,"Kilencen ültünk a toronyszobában."],
-    ["box dark",32,71,46,"Csak az ezüst csörrent néha."],
-    ["box dark",42,93,54,"A kezem még mindig remegett."]
+  [ // 0
+
   ],
-  [ // 2. oldal
-    ["box dark",3,3,36,"Apa úgy tépte a kacsát, mintha az is az ellensége volna."],
-    ["box dark",43,29,53,"Lionának csak harmadszorra sikerült egy falat rizst a villájára tűznie."],
-    ["box dark",3,65,58,"A vállam még sajgott a körmei nyomán. Ő azóta is kesztyűt hordott."],
-    ["box dark",57,77,40,"Lurtheának születtem. Ez ellen nem tehettem."],
-    ["box dark",3,92,57,"De nem kell olyanná válnom, mint apa."]
+  [ // 1
+    ["box dark",34,3,33,"Limpia, az Isteni Birodalom. A forradalom utáni 2210. esztendő második nyara."],
+    ["box dark",3,23,41,"Odakint még csiripelt egy-két madár."],
+    ["box dark",58,23,39,"A palota legmagasabb tornyában kilencen ültünk az asztalnál."],
+    ["box dark",3,82,33,"A combomba vájtam a körmöm."],
+    ["box dark",3,92,42,"A kezem így is remegett."]
   ],
-  [ // 3. oldal
-    ["box dark",3,3,38,"A legidősebb úgy evett, mintha számolná, hányat rág."],
-    ["box dark",3,34,32,"A középsőnek a neve sem jutott eszembe."],
-    ["box dark",3,55,50,"Azt az aranytornyot bezzeg rögtön megjegyeztem."],
-    ["box dark",35,89,62,"Martin és a kislány közben csatát vívott egy szem borsóval."]
+  [ // 2
+    ["fx white",3,4,29,"Csörr!",-7],
+    ["box dark",3,13,43,"Mintha valaki kardot rántott volna."],
+    ["box dark",54,25,43,"Még levegőt venni is fájt. Az étel szagától görcsbe rándult a gyomrom."],
+    ["box dark",57,41,40,"Apa úgy marcangolta a kacsát, mintha az ellensége torkát tépné."],
+    ["box dark",3,78,38,"Közben sorra végigmért mindenkit."]
   ],
-  [ // 4. oldal
-    ["box dark",59,4,38,"Lillyn semmi nyomát nem láttam a gyásznak."],
-    ["box dark",4,26,52,"Majdnem annyi gyűrű volt rajta, mint anyámon."],
-    ["box dark",4,46,43,"Anya még egy falatot sem evett."],
-    ["box dark",3,63,38,"Mintha az összes ereje arra ment volna el…"],
-    ["box dark",44,87,53,"…hogy a tányérján tartsa a borsószemeket."]
+  [ // 3
+    ["box dark",3,4,39,"Liona szeme még mindig vörös volt a sírástól."],
+    ["box dark",3,19,40,"Belőlem addigra már kikopott a gyász."],
+    ["box dark",61,61,36,"Harmadszorra sikerült egy falat rizst a villájára szednie."],
+    ["box dark",3,85,43,"Éjjel, ha rossz oldalamra fordultam, még sajgott a sebem."],
+    ["box dark",53,89,44,"Liona azóta is kesztyűt hordott."]
   ],
-  [ // 5. oldal
-    ["east",3,4,50,"Őszinte részvétem a bátyád miatt."],
-    ["",5,20,61,"És engedd meg, hogy gratuláljak a kinevezésedhez, ifjú örökös."],
-    ["west",49,37,48,"Köszönöm. Én is osztozom a fájdalmadban."],
-    ["",42,54,55,"Mangus bácsi… legenda volt a maga nemében."],
-    ["box dark",3,87,38,"Bár ne mondtam volna."]
+  [ // 4
+    ["box dark",3,22,43,"A temetés meg a bál után egyvalamit már biztosan tudtam."],
+    ["box dark",53,23,44,"Lurtheának születtem. Ez elől nem futhattam el."],
+    ["box dark",3,48,41,"Ha a jószívűség gyengeség, hát legyek gyenge."],
+    ["box dark",3,82,48,"Csak ne végezzem úgy, mint ők. Kövéren, részegen, minden méltóságomat elveszítve."]
   ],
-  [ // 6. oldal
-    ["west",48,4,48,"Legenda? Legendásan tudta pusztítani a hordókat, az biztos."],
-    ["fx white",3,23,30,"Csörr!",-7],
-    ["tr",30,49,59,"Uther! A lányok még gyászolnak. Tiszteld meg őket ennyivel."],
-    ["box dark",55,72,42,"A középső erre előkapott egy kendőt."],
-    ["box dark",52,87,45,"A szeme tökéletesen száraz volt."]
+  [ // 5
+    ["box dark",3,2,23,"A legidősebbnek feszült a gallérja."],
+    ["box dark",3,28,58,"Azt hittem, egyben lenyeli a húst. Erre mintha számolta volna, hányat rág."],
+    ["box dark",3,44,31,"A középsőnek a neve sem jutott eszembe."],
+    ["box dark",3,80,40,"A mandzsettáján azt az aranytornyot bezzeg rögtön megjegyeztem."]
   ],
-  [ // 7. oldal
-    ["tl",3,18,47,"Valóban. Minden csepp Lurthea-vér pótolhatatlan."],
-    ["",52,19,45,"Fontos bejelentést kell tennem."],
-    ["box dark",29,41,44,"A kések elhallgattak."],
-    ["",45,57,52,"Lilly… ma délelőtt meglátogatott az egyik katonád."],
-    ["",3,79,34,"Panaszkodott."]
+  [ // 6
+    ["box dark",3,17,45,"A kicsi egy fejjel magasabb volt Martinnál."],
+    ["box dark",3,29,39,"Az öcsém azért bátran állta az ostromot."],
+    ["box dark",3,43,42,"A három lány feketében ült. Lilly zöld selyemben fészkelődött."],
+    ["box dark",3,65,40,"Lillyn semmi nyomát nem láttam a gyásznak."],
+    ["box dark",3,87,51,"Majdnem annyi gyűrűje volt, mint anyának."]
   ],
-  [ // 8. oldal
-    ["",3,23,48,"Azt mesélte, az urad éppen egy kocsmában mulatott."],
-    ["",54,26,43,"Iszogattak, jól érezték magukat…"],
-    ["",3,43,36,"…amikor te késsel a kezedben berontottál."],
-    ["",59,61,39,"És ott, mindenki szeme láttára…"],
-    ["",22,83,68,"…elvágtad egy fiatal lány torkát."]
+  [ // 7
+    ["box dark",3,5,39,"Anya még egy falatot sem evett."],
+    ["box dark",62,28,35,"Napról napra soványabb lett. A válla már csupa csont volt."],
+    ["box dark",57,51,40,"Féltem, hogy egyszer csak elfogy."],
+    ["box dark",3,75,41,"Mintha már csak a borsószemeknek tudott volna parancsolni."]
   ],
-  [ // 9. oldal
-    ["box dark",25,13,51,"A borsócsatának vége lett."],
-    ["box dark",3,26,32,"Heralda még rágni is elfelejtett."],
-    ["fx white",52,55,43,"Csörr!",-8],
-    ["box dark",21,88,58,"Vártam, hogy valaki megszólaljon. Bárki."]
+  [ // 8
+    ["long east",19,8,41,"Őszinte részvétem a bátyád miatt."],
+    ["long",9,24,51,"Keserű lehet a gyász, de engedd meg, hogy gratuláljak a kinevezésedhez, ifjú örökös."],
+    ["long west",49,47,43,"Köszönöm. Én is osztozom a fájdalmadban."],
+    ["long",57,63,40,"Mangus bácsi… legenda volt a maga nemében."],
+    ["box dark",3,87,36,"Bár ne mondtam volna."]
   ],
-  [ // 10. oldal
-    ["west",42,3,55,"Valóban? És mit hordott még össze ez az… áruló?"],
-    ["east",3,30,47,"Azt, hogy az urad szerint már régóta tervezted a meggyilkolását."],
-    ["fx white",3,54,30,"Kocc!",-8],
-    ["west",49,72,47,"Hiszen ezek a vádak… nevetségesek!"],
-    ["box dark",52,87,45,"Sorban ránk nézett. Senki sem mosolygott vissza."]
+  [ // 9
+    ["long west",53,3,44,"Legenda? Legendásan tudta pusztítani a hordókat, az biztos."],
+    ["fx white",4,25,23,"Csörr!",-7],
+    ["long east",3,44,37,"Uther! A lányok még gyászolnak. Tiszteld meg őket ennyivel."],
+    ["box dark",3,87,43,"A középső erre előkapott egy kendőt."],
+    ["box dark",54,90,43,"A szeme tökéletesen száraz volt."]
   ],
-  [ // 11. oldal
-    ["east",3,6,40,"Bizonyára azok."],
-    ["",3,19,51,"A katona mindenesetre már megfizetett a szavaiért."],
-    ["",3,36,35,"A nyelvével."],
-    ["",56,51,42,"Többé nem terjeszt hazugságokat."],
-    ["box dark",54,69,43,"A kehely megállt Lilly kezében."],
-    ["",46,84,51,"A gyilkosságért halál jár. Még a saját véremnek is."]
+  [ // 10
+    ["long east",3,4,44,"Valóban… Minden csepp kiontott Lurthea-vér pótolhatatlan veszteség."],
+    ["long",4,24,41,"Ma este fontos bejelentést kell tennem a családom előtt."],
+    ["box dark",26,60,48,"Még a kések is elhallgattak."],
+    ["long west",56,72,41,"Lilly… Képzeld, ma délelőtt meglátogatott az egyik katonád."],
+    ["",60,89,32,"Panaszkodott."]
   ],
-  [ // 12. oldal
-    ["tr",3,18,45,"De a családomért a törvényt is félreteszem."],
-    ["",51,21,47,"Lilly, tizennyolc éve vagy Lurthea. Három lányt adtál a házunknak."],
-    ["east",3,41,43,"Köszönöm a kegyes szavakat, királyom."],
-    ["",3,54,53,"Ezentúl jobban megválogatom a katonáimat."],
-    ["box dark",54,72,43,"Vajon ő ölte meg Mangust? Méreggel? Átokkal?"],
-    ["box dark",43,86,54,"Az igazság olyan, mint egy kopott jelmez. Mindenki magára igazítja."]
+  [ // 11
+    ["box dark",3,4,41,"Még a torony is visszatartotta a lélegzetét."],
+    ["long",3,26,44,"Azt mesélte, hogy a Büszkeségek Völgyének ura éppen egy kocsmában múlatta az időt."],
+    ["long west",64,52,33,"Iszogattak, jól érezték magukat…"],
+    ["long",54,85,43,"…amikor te késsel a kezedben berontottál."]
   ],
-  [ // 13. oldal
-    ["west",43,4,49,"Ki igazgatja ezután a Büszkeségek Völgyét?"],
-    ["east",6,32,49,"Örömmel vállalom ezt a terhet, királyném."],
-    ["west",47,52,51,"A férjedet sem tudtad kordában tartani. Hogy irányítanál egy egész tartományt?"],
-    ["east",3,76,45,"Mangus állapota miatt már régóta én vezetem a várost."],
-    ["",43,90,54,"Csak a pecsétnyomó változna a kezemben."]
+  [ // 12
+    ["box dark",3,28,33,"Apa itt egy pillanatra elhallgatott."],
+    ["long",19,70,62,"Azt mondja, ott, mindenki szeme láttára…"],
+    ["long",54,85,43,"…vágtad el egy fiatal lány torkát."]
   ],
-  [ // 14. oldal
-    ["west",44,4,53,"És rád hallgatnának? A saját katonád is elárult, amint tehette."],
-    ["east",3,29,53,"A Völgyben kevesen lesik a király kegyeit. Hűséges embert is nehezebb találni."],
-    ["",49,43,48,"Ered Dandarion a becses kivétel."],
-    ["",50,63,47,"Bárcsak minden katonám olyan lenne, mint ő."],
-    ["box dark",3,82,47,"Apa az ujjai mögül figyelte őket. Élvezte."]
+  [ // 13
+    ["box dark",3,17,39,"A nyári szellő egyszerre jéghideg lett."],
+    ["box dark",54,21,43,"A borsócsatának vége lett."],
+    ["box dark",3,48,42,"Heralda még rágni is elfelejtett."],
+    ["fx white",71,43,26,"Csörr!",-7],
+    ["box dark",3,88,47,"Liona megfeszült. Nekem a tarkómon is felállt a szőr."]
   ],
-  [ // 15. oldal
-    ["tr",34,16,58,"És a néped? Ha elterjed a híre, követni fognak egy asszonyt?"],
-    ["west",57,31,41,"Nyelv nélkül nehéz lesz pletykálnia annak a katonának."],
-    ["",65,47,32,"Vagy fej nélkül."],
-    ["",3,55,61,"Ha Ered példája kevés, a kard éle majd tiszteletre tanítja őket."],
-    ["east",3,71,42,"Lefejeztetnéd árulásért?"],
-    ["",6,86,57,"Akkor a fél királyság fej nélkül rohangálna."]
+  [ // 14
+    ["box dark",3,3,40,"Lilly nagy levegőt vett. Mire kifújta, eltűnt a mosolya."],
+    ["long east",3,22,43,"Valóban? És mit hordott még össze ez az… áruló?"],
+    ["long west",53,48,44,"Azt, hogy az urad szerint már régóta a meggyilkolását tervezted."],
+    ["fx white",67,87,29,"Kocc!",-7]
   ],
-  [ // 16. oldal
-    ["tl",3,17,45,"Szarvkőn nincs kegyelem az árulóknak."],
-    ["",51,19,46,"A tolvajnak levágjuk a kezét. Nálunk senki sem lop kétszer."],
-    ["east",3,36,47,"A Völgy Limpiához tartozik, Lilly. Itt még ismerjük az irgalmat."],
-    ["",3,52,48,"A megbocsátás isteni kegyelem. Ezt egy hívőnek tudnia kellene."],
-    ["tl",26,86,52,"Nekem tetszik az elszántsága."]
+  [ // 15
+    ["long west",53,5,44,"Hiszen ezek a vádak… nevetségesek!"],
+    ["box dark",51,21,46,"Sorban ránk nézett. Senki sem mosolygott vissza."],
+    ["east",3,61,35,"Bizonyára azok."],
+    ["long",3,70,44,"A katona mindenesetre már megfizetett a szavaiért."],
+    ["",5,87,32,"A nyelvével."]
   ],
-  [ // 17. oldal
-    ["east",3,4,47,"Lilly lesz a Büszkeségek Völgyének úrnője és régense."],
-    ["",29,20,60,"Amíg a mi kis Martinunk be nem tölti a húszat."],
-    ["box dark",22,55,56,"A két asszony ugyanazzal a mozdulattal kapta fel a fejét."],
-    ["box dark",53,74,44,"Most láttam először, mennyire hasonlítanak."],
-    ["box dark",49,88,48,"Martin azt sem értette, miért néz rá mindenki."]
+  [ // 16
+    ["long",3,5,43,"Többé nem terjeszt hazugságokat."],
+    ["long east",3,58,45,"A gyilkosság büntetése halál."],
+    ["long",3,74,46,"Ha bűnösnek találják, ez alól a saját vérem sem kivétel."]
   ],
-  [ // 18. oldal
-    ["tl",2,19,51,"Királyom, Heralda a legidősebb!"],
-    ["",54,22,44,"Mangus rá hagyta a birtokot."],
-    ["tr",4,46,45,"A törvény szerint a fiúörökösé az elsőbbség."],
-    ["",51,55,47,"A Völgy a házunk ősi fészke. A kisebbik fiamé lesz."],
-    ["west",5,59,39,"Legyen meg az akaratod."],
-    ["box dark",3,69,34,"Martin rám nézett."],
-    ["box dark",56,87,41,"Rámosolyogtam. Most ez is kevés volt."]
+  [ // 17
+    ["long west",55,3,42,"De a családomért a törvényt is félreteszem."],
+    ["long",54,13,43,"Akárhonnan jöttél, Lilly, a mi nevünket viseled. Lurthea vagy."],
+    ["long",47,34,50,"Tizennyolc éve élsz köztünk. Három lányt adtál a házunknak."],
+    ["long east",3,55,45,"Köszönöm a kegyes szavakat, királyom."],
+    ["long",3,70,44,"Bocsásd meg, hogy ilyen áruló férgek keveredtek a katonáink közé."],
+    ["long",3,87,47,"Ezentúl jobban megválogatom az embereimet."]
   ],
-  [ // 19. oldal
-    ["east",5,5,50,"Jól áll neked a szőke haj, Olivia. Tegnap még fekete volt, ha jól emlékszem."],
-    ["west",47,27,48,"Anyám szőkítette ki, felség. A Lurthea család tiszteletére."],
-    ["east",10,52,47,"Azt mondtad, Danzoo miatt."],
-    ["west",68,67,30,"Danzoo herceg is a családhoz tartozik."],
-    ["east",5,86,42,"Éppen erről szerettem volna beszélni, királyom."]
+  [ // 18
+    ["box dark",3,4,40,"Vajon ő ölte meg Mangust?"],
+    ["box dark",3,18,42,"Mérget adott neki? Vagy valami lassú átok sorvasztotta el?"],
+    ["box dark",52,38,45,"Minél többet láttam belőlük, annál inkább úgy éreztem, az igazság csak egy kopott jelmez."],
+    ["box dark",55,65,42,"Mindenki úgy igazgatta magán, ahogy az érdeke kívánta."],
+    ["box dark",48,86,49,"Anya most éppúgy méregette Lillyt, mint az előbb a borsót."]
   ],
-  [ // 20. oldal
-    ["tl",3,32,55,"Volt a férjemnek egy másik kívánsága is. A királyné már hallotta."],
-    ["tr",61,36,36,"Halljuk hát!"],
-    ["",52,49,45,"Olivia ereiben tiszta Lurthea-vér folyik."],
-    ["",36,63,61,"Miért adnánk idegennek, ami a miénk?"],
-    ["",26,91,70,"Danzoo vegye feleségül Oliviát."]
+  [ // 19
+    ["long west",52,6,45,"Ki fogja hát igazgatni a Büszkeségek Völgyét az úr halála után?"],
+    ["long east",3,60,44,"Örömmel vállalom ezt a nemes, bár súlyos terhet, királyném."],
+    ["box dark",3,85,44,"Az első csapást anya vitte be."]
   ],
-  [ // 21. oldal
-    ["loud tr",4,29,60,"Szó sem lehet róla!"],
-    ["fx white",54,53,43,"Csörr!",-9],
-    ["",2,57,51,"A mi házunkban nem divat a vérfertőzés!"],
-    ["tl",3,83,56,"Elkésel a fiam temetéséről, és máris az öröklést akarod megmérgezni?"],
-    ["",60,87,38,"Kinek képzeled magad?!"]
+  [ // 20
+    ["long west",51,5,46,"Már ne is haragudj, de a saját férjedet sem tudtad kordában tartani."],
+    ["long",50,35,47,"Hogy irányítanál egy egész tartományt?"],
+    ["long east",3,53,43,"Emlékeztetnélek, királyném, hogy Mangus állapota miatt már régóta én igazgatom a várost."],
+    ["long",3,84,45,"Csak a pecsétnyomó változna a kezemben."]
   ],
-  [ // 22. oldal
-    ["box dark",3,4,33,"Apa felállt."],
-    ["box dark",54,32,43,"Egy szót sem szólt."],
-    ["box dark",3,49,41,"Anyának ennyi is elég volt."],
-    ["tl",3,85,49,"Értem a szándékod, Lilly."],
-    ["",54,87,44,"Én is örülnék, ha a fiam egy Lurtheát venne el."]
+  [ // 21
+    ["long west",47,3,50,"És rád hallgatnának? A saját katonád is elárult, amint tehette."],
+    ["long east",3,31,44,"A Völgy nem a főváros, ahol mindenki a király kegyeit lesi."],
+    ["long",3,42,38,"Ott nehezebb hűséges embert találni."],
+    ["long",3,63,41,"Ered Dandarion a becses kivétel."],
+    ["long",45,79,52,"Az erény és az állhatatosság élő szobra. Bárcsak minden katonám olyan lenne, mint ő."]
   ],
-  [ // 23. oldal
-    ["",3,2,47,"De ne feledd az alkut, ami megmentette Limpiát."],
-    ["",53,14,44,"Foribius Lurthea vérszerződést kötött Richard Iceberggel."],
-    ["",4,46,47,"Frosta támogatásának ára örök időkre a trónörökös ágya."],
-    ["",51,64,47,"Ha Danzoo máshonnan házasodik, oda a szövetség."],
-    ["",4,90,42,"Nem szeghetem meg. Még nem."],
-    ["",48,89,50,"De megfontolom az ajánlatodat."]
+  [ // 22
+    ["box dark",3,4,41,"Apára néztem. Az ujjai mögé bújt, de láttam, mennyire élvezi."],
+    ["long west",53,31,44,"És a néped? Ha elterjed a híre, követni fognak egy asszonyt…"],
+    ["long",63,53,34,"…amíg valamelyik lányod elég idős nem lesz a címhez?"],
+    ["long east",3,71,43,"Nyelv nélkül nehéz lesz pletykálnia annak a katonának."],
+    ["",3,88,32,"Vagy fej nélkül."]
   ],
-  [ // 24. oldal
-    ["east",3,4,50,"Addig is élvezzétek a vendégszeretetünket!"],
-    ["west",51,27,46,"Királyom, holnap indultunk volna haza, hogy eltemessük a férjemet."],
-    ["loud tr",2,51,43,"Szó sem lehet róla!"],
-    ["fx white",52,65,41,"Bamm!",-8],
-    ["",6,92,85,"Háború közeleg. Hosszú, kegyetlen háború."]
+  [ // 23
+    ["long east",3,7,44,"Ha Ered példája kevés, a kard éle majd tiszteletre tanítja őket."],
+    ["west",54,65,43,"Lefejeztetnéd árulásért?"],
+    ["long",62,85,35,"Akkor a fél királyság fej nélkül rohangálna."]
   ],
-  [ // 25. oldal
-    ["east",3,3,44,"A családod itt marad a palotában."],
-    ["",3,15,51,"Ősi mágia, lévák és a gárdám vigyáz rátok."],
-    ["",51,34,46,"A Völgybe küldd vissza azt a becsületes Dandariont."],
-    ["",48,55,49,"Ő hajtja végre a parancsaidat. Állítsa hadrendbe a sereget!"],
-    ["west",46,79,51,"Köszönjük a védelmet és a bölcsességedet, királyom!"],
-    ["box dark",39,92,58,"Lilly mosolygott, amikor meghajolt."]
+  [ // 24
+    ["long east",3,3,44,"Szarvkőn nincs kegyelem az árulóknak."],
+    ["long",3,14,43,"A tolvajt se zárjuk tömlöcbe. Levágjuk a kezét."],
+    ["long",3,34,45,"Nálunk senki sem nyúl kétszer más vagyonához."],
+    ["long west",52,53,45,"Csakhogy a Büszkeségek Völgye Limpiához tartozik, Lilly."],
+    ["long",51,69,46,"Az Isteni Birodalomban még tudjuk, mi az irgalom."],
+    ["long",49,84,48,"Egy sötét cella éppoly hatásos, mint a te barbár módszereid."]
   ],
-  [ // 26. oldal
-    ["tl",3,21,51,"Anyám… akkor tényleg jön a háború?"],
-    ["box dark",58,22,39,"Ezek már igazi könnyek voltak."],
-    ["east",3,37,43,"Igen, lányom."],
-    ["",6,52,59,"Ezért kell a feleségemnek is hamarosan útra kelnie."],
-    ["box dark",55,72,42,"Anya a hasára tette a kezét."],
-    ["box dark",48,87,49,"Aztán végignézett rajtunk."]
+  [ // 25
+    ["long west",59,2,38,"A megbocsátás isteni kegyelem. Ezt egy hívőnek tudnia kellene."],
+    ["long east",33,28,37,"Nekem tetszik az elszántsága."],
+    ["long",3,47,45,"Lilly lesz a Büszkeségek Völgyének úrnője és régense."],
+    ["long",3,60,45,"Amíg a mi kis Martinunk be nem tölti a húszat."],
+    ["box dark",19,91,62,"Egyszerre kapták fel a fejüket."]
   ],
-  [ // 27. oldal
-    ["loud",44,2,53,"Mégis mit jelentsen ez?!"],
-    ["box dark",3,23,32,"A saját hangomra sem ismertem rá."],
-    ["tl",43,46,54,"Anya a testvéreimet várja! Bármelyik nap szülhet!"],
-    ["loud tl",21,87,63,"Te meg elküldenéd?!"]
+  [ // 26
+    ["box dark",55,5,42,"Csak akkor vettem észre, mennyire hasonlítanak egymásra."],
+    ["box dark",56,26,41,"Az öcsém meg azt sem értette, miért néz rá mindenki."],
+    ["long east",3,50,43,"Királyom… Heralda a legidősebb örökös!"],
+    ["long",3,83,44,"Mangus világosan kikötötte, hogy rá hagyja a birtokot."]
   ],
-  [ // 28. oldal
-    ["tl",3,13,57,"Egyedül anyád érti az északiak nyelvét és észjárását."],
-    ["",49,27,48,"Richard Iceberg óta csak a vérszövetségben hisznek."],
-    ["",53,40,44,"Ha mellénk állnak, eltörlöm az Ezüst Rendet."],
-    ["",3,53,49,"Egyetlen nefilint sem hagyok életben."],
-    ["",47,62,50,"Se aggastyánt, se bölcsőben fekvő gyereket."],
-    ["tl",6,85,54,"Ezért kell anyádnak hazatérnie."]
+  [ // 27
+    ["long east",3,3,33,"A törvényeink szerint a fiúörököst illeti az elsőbbség."],
+    ["long",3,21,37,"A Völgy a Lurthea-ház ősi fészke. A kisebbik fiamat nevezem ki urának."],
+    ["box dark",56,49,41,"Anya az öcsém hajába túrt. Martin rémülten nézett rám."],
+    ["box dark",3,80,40,"Rámosolyogtam. Most ez is kevés volt."]
   ],
-  [ // 29. oldal
-    ["west",62,12,35,"Elhagysz minket?"],
-    ["tr",3,42,52,"Uther, könyörgöm… hadd jöjjön velem a fiú!"],
-    ["",61,45,37,"Még csak ötéves. Szüksége van rám!"],
-    ["east",4,61,44,"Hagyd abba a hisztériát! Nem örökre mész."],
-    ["",50,84,47,"Ott van neki a dajka."]
+  [ // 28
+    ["long west",52,3,45,"Jól áll neked a szőke haj, Olivia. Tegnap még fekete volt, ha jól emlékszem."],
+    ["long east",3,40,45,"Anyám szőkítette ki, felség. A Lurthea család tiszteletére."],
+    ["west",54,79,43,"Azt mondtad, Danzoo miatt."]
   ],
-  [ // 30. oldal
-    ["west",48,4,49,"Királyom, kérlek, fontold meg."],
-    ["tr",3,25,60,"Ha Martin is vele megy, az északiak szíve könnyebben megenyhül."],
-    ["",3,39,52,"Ígérd meg, hogy ha felnő, ő is frostai nemeslányt vesz el."],
-    ["",64,54,34,"Két házasság. Kétszeres vérszövetség."],
-    ["box dark",3,71,39,"Lilly anyára nézett."],
-    ["box dark",3,89,55,"Egy pillanatra úgy láttam, hogy sajnálja."]
+  [ // 29
+    ["long east",3,5,44,"Danzoo herceg is a családhoz tartozik."],
+    ["box dark",3,38,39,"Azt hittem, szétpattan Lilly kezében a pohár."],
+    ["long east",3,65,43,"Legyen meg az akaratod, királyom."],
+    ["long",3,80,44,"Éppen erről szerettem volna beszélni veled."]
   ],
-  [ // 31. oldal
-    ["west",50,3,46,"Legyen. Martin veled megy."],
-    ["",4,16,56,"De egy szót se arról, hogy ő örökli a Völgyet."],
-    ["",3,30,34,"Ő Limpia hercege."],
-    ["",60,52,38,"Őt adom nekik a győzelemért cserébe."],
-    ["tr",3,61,37,"Köszönöm… köszönöm…"],
-    ["box dark",17,90,66,"Anya már nem is hallotta az utolsó mondatot. Mi igen."]
+  [ // 30
+    ["long east",3,2,47,"Volt a férjemnek egy másik kívánsága is. A királyné már hallotta."],
+    ["long",3,21,38,"Ez valóban nemessé tenné a házadat."],
+    ["west",56,37,40,"Hadd halljam hát!"],
+    ["long east",3,60,43,"A férjemet mélyen megindította az ajánlatod, királyom."],
+    ["",3,80,38,"Talán túlságosan is."]
   ],
-  [ // 32. oldal
-    ["west",51,3,46,"És ha útközben születnek meg a testvéreink?"],
-    ["tr",44,39,53,"Anyátokkal tart a doktor is."],
-    ["box dark",3,42,38,"Az a fajankó."],
-    ["",53,53,45,"Danzoo, téged felkészítünk az Akadémiára."],
-    ["",3,65,58,"Thomas a te korodban már szikrákat csiholt az ujjaival."],
-    ["",48,78,50,"Hamarosan itt a mestered. A háború után indulsz."],
-    ["box dark",3,91,57,"Bólintottam. Az asztal alatt ökölbe szorult a kezem."]
+  [ // 31
+    ["long",3,4,44,"Olivia virágzó szépség. Az ereiben tiszta Lurthea-vér folyik."],
+    ["long",3,23,43,"Egy frigy megerősítené a családunk egységét, és visszaadná a vérvonal ősi nemességét."],
+    ["long",3,49,39,"Miért adnánk idegennek azt, ami a miénk?"],
+    ["long",46,81,39,"Danzoo vegye feleségül Oliviát."]
   ],
-  [ // 33. oldal
-    ["tl",2,16,52,"Liona, te visszamész az iskolába."],
-    ["east",3,31,34,"Egyedül?"],
-    ["",2,42,49,"Miért, kíséret kell a betűvetéshez?"],
-    ["",58,54,40,"Szép nem vagy, erős sem. Legalább az eszedet használd."],
-    ["box dark",3,65,33,"Senki sem nézett rá."],
-    ["west",56,77,39,"Nem megyek."],
-    ["loud",44,89,54,"Itthon maradok!"]
+  [ // 32
+    ["box dark",3,3,28,"Anya először csak tátogott."],
+    ["loud west",55,20,42,"Szó sem lehet róla!"],
+    ["long",54,59,43,"A mi házunkban nem divat a vérfertőzés!"],
+    ["fx white",4,83,32,"Csörr!",-7]
   ],
-  [ // 34. oldal
-    ["west",56,8,42,"Akkor megint meg kell büntesselek."],
-    ["box dark",2,28,35,"Ez a tekintet…"],
-    ["box dark",58,47,39,"A kés felé nyúlt."],
-    ["box dark",3,58,47,"Épp időben kaptam el a kezét."],
-    ["tl",3,85,44,"Aludnod kellene."],
-    ["loud tr",52,88,45,"Nem vagyok álmos!"]
+  [ // 33
+    ["long west",52,1,46,"Elkésel a fiam temetéséről, és máris az öröklést akarod megmérgezni?"],
+    ["long",55,24,42,"Idehozod a szentségtelen szokásaidat?"],
+    ["loud",52,36,45,"Kinek képzeled magad?!"],
+    ["box dark",3,55,43,"Lilly úgy hallgatta, mintha csak a szél zúgna."],
+    ["box dark",3,83,41,"Aztán megmozdult apa széke."]
   ],
-  [ // 35. oldal
-    ["loud east",2,8,36,"Vigyétek!"],
-    ["box dark",3,46,36,"Hallottam, ahogy a sarka végigszántja a márványt."],
-    ["box dark",54,58,43,"Aztán már csak a páncél csörgött."],
-    ["tl",2,85,50,"Elnézést. A Lurthea nők vagy túl puhányak, vagy megőrülnek."],
-    ["",56,88,40,"Nincs más út."]
+  [ // 34
+    ["box dark",3,6,36,"Apa lassan felállt."],
+    ["box dark",3,53,35,"Egy szót sem szólt."],
+    ["box dark",3,87,43,"Anyának ennyi is elég volt."]
   ],
-  [ // 36. oldal
-    ["box dark",3,4,36,"Apa visszatért a kacsájához."],
-    ["box dark",3,28,34,"Martin már szabadult volna az ölelésből."],
-    ["box dark",3,54,43,"Lilly mosolyát alig takarta el a pohár."],
-    ["box dark",3,76,31,"Csak Olivia nem evett."]
+  [ // 35
+    ["long east",3,2,44,"Értem a szándékod, Lilly. Köszönöm az ajánlatot."],
+    ["long",3,15,45,"Sokszor maradt már tiszta a Lurthea-vér. Gondolj csak a Valkűrök dicső korára."],
+    ["long",3,32,45,"Magam is jobban örülnék, ha a fiam egy Lurtheát venne nőül."],
+    ["long west",52,79,45,"De ne feledd az esküvőt, ami megmentette Limpiát a pusztulástól."]
   ],
-  [ // 37. oldal
-    ["box dark",3,15,41,"Még csak nem is pislogott."],
-    ["box dark",62,25,35,"Úgy nézett rám, mintha már az övé volnék."],
-    ["box dark",3,45,56,"Elfordultam. Még mindig éreztem a tekintetét."],
-    ["box dark",3,61,40,"A tyúklevesem rég kihűlt."],
-    ["fx white",3,78,27,"Kopp.",-8],
-    ["box dark",51,91,46,"A vacsorának vége volt. A háború most kezdődött."]
+  [ // 36
+    ["long",53,4,44,"Foribius Lurthea a csata kellős közepén lovagolt a jégkirály elé."],
+    ["long",3,24,43,"Vérszerződést kötött Richard Iceberggel."],
+    ["long",15,90.5,70,"Frosta támogatásának ára örök időkre a trónörökös ágya."]
+  ],
+  [ // 37
+    ["long",3,5,44,"Ha Danzoo nem frostai hercegnőt vesz el, a szövetségünk jéggé fagy és összetörik."],
+    ["long west",52,45,45,"Nem szabadulhatok ettől a béklyótól…"],
+    ["",67,65,28,"Még nem."],
+    ["long",3,77,43,"De a korona megfontolja a szavaidat, amíg a vendégszeretetünket élvezitek."]
+  ],
+  [ // 38
+    ["long east",3,6,44,"Királyom… Holnap indultunk volna haza, hogy a férjemet örök nyugalomra helyezzük a Völgyben."],
+    ["loud west",50,46,47,"Szó sem lehet róla!"],
+    ["long",54,59,43,"A családod itt marad a palota védelmében."],
+    ["fx white",3,60,21,"Bamm!",-7],
+    ["box dark",3,84,41,"A torkomat marta a gyomorsav."]
+  ],
+  [ // 39
+    ["long",51,4,46,"Háború közeleg. Kegyetlen, véres és hosszú háború."],
+    ["box dark",3,27,42,"Már az ujjaim is fájtak, úgy szorítottam a combomat."],
+    ["box dark",3,45,41,"Liona remegve figyelte apa minden szavát."],
+    ["long west",52,66,45,"Ezt a palotát a legősibb mágiák, lévák és a gárdám védik."],
+    ["long",56,88,41,"Itt vagytok a legnagyobb biztonságban."]
+  ],
+  [ // 40
+    ["long",3,5,43,"A Völgybe küldd vissza azt a becsületes Ered Dandariont."],
+    ["long",53,40,44,"Ő lesz ott a kezed. Hajtsa végre a parancsaidat, és állítsa hadrendbe a sereget!"],
+    ["long east",3,73,44,"Köszönjük a védelmet és a bölcsességedet, királyom!"],
+    ["box dark",3,89,43,"Meghajolt. De láttam, hogy mosolyog."]
+  ],
+  [ // 41
+    ["long east",3,4,43,"Anyám… Akkor tényleg… tényleg jön a háború?"],
+    ["box dark",3,22,41,"Ezek már igazi könnyek voltak."],
+    ["west",53,36,39,"Igen, lányom!"],
+    ["long",48,49,49,"Ezért kell a feleségemnek is hamarosan útra kelnie egy fontos küldetésre."],
+    ["box dark",3,77,41,"Anya végignézett rajtunk. Mintha halálra ítélték volna."]
+  ],
+  [ // 42
+    ["loud west",52,21,45,"Mégis mit jelentsen ez?!"],
+    ["long",52,37,45,"Anya a testvéreimet várja! Bármelyik nap szülhet!"],
+    ["loud",55,54,41,"Te meg elküldenéd?!"],
+    ["box dark",3,75,35,"Ahogy visszhangzott a falakról, a saját hangomra sem ismertem rá."]
+  ],
+  [ // 43
+    ["long east",3,4,45,"Egyedül anyád érti az északi népek nyelvét és észjárását."],
+    ["long",3,35,48,"Richard Iceberg óta az északi kontinens királyai csak a vérszövetségben hisznek."],
+    ["long",54,54,43,"Ha mellénk állnak, egyszer s mindenkorra eltiporhatjuk az ellenségeinket."],
+    ["long",55,78,42,"Az Ezüst Rendet a földdel teszem egyenlővé."]
+  ],
+  [ // 44
+    ["long",3,4,43,"Egyetlen nefilint sem hagyok életben. Se aggastyánt, se bölcsőben fekvő gyereket."],
+    ["long",3,24,46,"Vérrel fizetnek a házunkat ért csapásért."],
+    ["long west",55,43,42,"A többi birodalom remegve nézi majd. Senki se mer többé a Lurthea-ház útjába állni."],
+    ["long",3,78,40,"Ezért kell anyádnak hazatérnie. Nélkülük kisebb az esélyünk a győzelemre."]
+  ],
+  [ // 45
+    ["box dark",66,6,31,"Anya úgy kapott utánunk, mintha máris indulnia kellene."],
+    ["east",5,64,37,"Elhagysz minket?"]
+  ],
+  [ // 46
+    ["long west",67,5,30,"Uther, könyörgöm… hadd jöjjön velem a fiú!"],
+    ["long",68,27,29,"Még csak ötéves. Szüksége van rám!"],
+    ["east",3,69,34,"Ott van neki a dajka."],
+    ["long",3,85,40,"Nem örökre mész. Hagyd abba ezt a hisztériát!"]
+  ],
+  [ // 47
+    ["box dark",3,3,31,"Ekkor Lilly lassan felállt."],
+    ["long east",3,28,41,"Királyom… Kérlek, fontold meg."],
+    ["long",3,43,44,"Ha a kisfiú is vele tart, az északiak szíve könnyebben megenyhül."],
+    ["long",3,62,44,"Martinban leendő szövetségest látnának."],
+    ["long",52,82,45,"A szövetség ára mindig a vér és a házasság volt."]
+  ],
+  [ // 48
+    ["long",53,3,44,"Emlékezz, Foribius is egy gyermek ígéretével nyerte meg magának az Iceberg-házat."],
+    ["",56,25,41,"Martin élő zálog."],
+    ["long east",3,48,45,"Ígérd meg, hogy ha felnő, ő is frostai nemeslányt vesz el. Így kétszeres lesz a vérszövetség."],
+    ["long",3,87,44,"Két házasság. Két dinasztia. Megingathatatlan hűség."]
+  ],
+  [ // 49
+    ["box dark",3,3,42,"Egy pillanatra mintha sajnálta volna anyát."],
+    ["box dark",3,14,44,"Ahogy a ragadozó a másik, sarokba szorított vadat."],
+    ["west",53,72,44,"Legyen. Martin veled megy."],
+    ["long",52,84,45,"De egy szót se arról, hogy ő örökli a Völgyet."]
+  ],
+  [ // 50
+    ["long east",3,3,43,"Ő Limpia hercege. Őt adom nekik a győzelemért cserébe."],
+    ["west",57,38,40,"Köszönöm… köszönöm…"],
+    ["box dark",57,54,40,"Úgy ismételgette, mint egy imát. Apa utolsó szavait már meg sem hallotta."],
+    ["box dark",20,91,60,"Mi Lionával hallottuk."]
+  ],
+  [ // 51
+    ["long west",52,6,45,"És ha útközben születnek meg a testvéreink?"],
+    ["long east",3,41,43,"Anyátokkal tart a doktor is."],
+    ["box dark",61,76,34,"Az a fajankó."]
+  ],
+  [ // 52
+    ["long west",53,4,44,"Danzoo, téged felkészítünk az Akadémiára. Mire véget ér a háború, indulnod kell."],
+    ["long",52,23,45,"Fejlesztened kell, ami benned van. Hamarosan megérkezik a mestered."],
+    ["long",3,42,41,"Thomas a te korodban már szikrákat csiholt az ujjaival."],
+    ["box dark",3,92,42,"Csak bólintottam."]
+  ],
+  [ // 53
+    ["long east",3,6,30,"Liona, te pedig visszamész az iskolába."],
+    ["west",49,35,23,"Egyedül?"],
+    ["long east",3,61,44,"Miért, kíséret kell a betűvetéshez?"],
+    ["long",3,76,45,"Szép nem vagy, erős sem. Legalább az eszedet használd, hogy érj valamit."]
+  ],
+  [ // 54
+    ["box dark",3,26,45,"Liona a lányokra sandított. Egyikük sem nézett rá."],
+    ["box dark",3,39,29,"Mimi a kenyerét morzsolgatta."],
+    ["tl",3,87,28,"Nem megyek."],
+    ["tl",56,87,41,"Itthon maradok!"]
+  ],
+  [ // 55
+    ["long west",64,8,33,"Akkor megint meg kell büntesselek."],
+    ["box dark",3,26,34,"Ez a tekintet…"],
+    ["box dark",3,62.5,53,"A pupillája szinte elnyelte az íriszét."],
+    ["box dark",4,89,38,"A kés felé nyúlt."]
+  ],
+  [ // 56
+    ["box dark",3,3,44,"Az ép kezemmel épp időben kaptam el a csuklóját."],
+    ["west",62,43,35,"Aludnod kellene."],
+    ["loud east",3,83,36,"Nem vagyok álmos!"]
+  ],
+  [ // 57
+    ["loud east",3,6,30,"Vigyétek!"],
+    ["box dark",3,66,34,"Ketten rántották ki a székből."],
+    ["fx white",73,85,22,"Skrr!",-7]
+  ],
+  [ // 58
+    ["box dark",3,21,35,"Hallottam, ahogy a sarka végigszántja a márványt."],
+    ["box dark",3,56,31,"A körme még a csipkén át is csikorgott a vértjükön."],
+    ["box dark",51,88,46,"Aztán már csak a páncél csörgött."]
+  ],
+  [ // 59
+    ["long west",54,5,43,"Elnézést. A Lurthea nők vagy túl puhányak, vagy megőrülnek."],
+    ["",59,27,35,"Nincs más út."],
+    ["box dark",3,73,42,"Lilly elsápadt. Csak bólintott, és a tányérját nézte."]
+  ],
+  [ // 60
+    ["box dark",54,3,43,"Apa végzett a döntéseivel. Most már nyugodtan rághatta a kacsát."],
+    ["box dark",57,31,40,"Anya még mindig az öcsém ingét markolta. Martin már szabadult volna."],
+    ["box dark",3,74,42,"Lilly mosolyát alig takarta el a pohár. Győzött."]
+  ],
+  [ // 61
+    ["box dark",3,21,45,"A lányok csak turkáltak az ételben."],
+    ["box dark",63,33,34,"Kivéve Oliviát."],
+    ["box dark",3,56,30,"Még csak nem is pislogott. Hidegen méregetett."],
+    ["box dark",3,86,42,"Mintha már nem is az unokatestvére lettem volna, hanem a tulajdona."]
+  ],
+  [ // 62
+    ["box dark",54,4,43,"Minden porcikám tiltakozott. Elfordultam, de még mindig éreztem az arcomon a tekintetét."],
+    ["box dark",3,39,31,"A tyúklevesem rég kihűlt."],
+    ["fx white",64,68,31,"Kopp.",-7],
+    ["box dark",51,90,46,"A vacsorának vége volt. A háború most kezdődött el igazán."]
   ]
 ];

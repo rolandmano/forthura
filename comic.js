@@ -30,44 +30,49 @@ const issues=[
   {id:'lilly2', title:'Vér a selymen', dir:'comic/lilly2', revision:'?v=7', fullCover:true, text:lilly2Lettering, alt:lilly2Alt,
     previousPages:[0,1,2,4,5,6,7,8,11,13,16,17,19,21,23,25,27,29,31,32,34,36,38,39,40,41,43],
     lead:'Mimi csak azt szeretné tudni, felveheti-e a kék ruháját. Lilly megígéri, hogy amint odaérnek, átöltözhet. Csakhogy Mangus egy nappal a temetés előtt megállíttatja a hintót.'},
-  {id:'danzoo2', title:'A márvány mosolya', dir:'comic/danzoo2', text:danzoo2Lettering, alt:danzoo2Alt,
+  {id:'danzoo2', title:'A márvány mosolya', dir:'comic/danzoo2', revision:'?v=hq20261226', fullCover:true, text:danzoo2Lettering, alt:danzoo2Alt,
+    expandedPages:[0,1,3,4,5,6,7,8,9,10,11,12,14,15,16,17,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34],
+    previousPages:[0,1,2,4,7,8,10,11,13,14,15,17,18,20,22,23,24,26,28,29,31],
     lead:'Thomas temetésén az udvar az új trónörököst figyeli. Danzoo megígéri Martinnak, hogy foghatja a kezét. Aztán a lépcső alján találkozik a tekintete az apjáéval.'},
-  {id:'prixy3', title:'Égi kalitka', dir:'comic/prixy3', text:prixy3Lettering, alt:prixy3Alt,
+  {id:'prixy3', title:'Égi kalitka', dir:'comic/prixy3', revision:'?v=prixy3-hq-fix1', fullCover:true, text:prixy3Lettering, alt:prixy3Alt,
+    expandedPages:[0,1,2,3,5,7,8,9,10,11,13,14,16,17,18,19,20,21,22,23,24,26,28,29,30,32,33,35,36,37,38,39,40,41,42,44,46,47,48],
+    previousPages:[0,1,2,3,4,6,7,8,9,10,11,12,13,14,15,17,18,19,21,22,24,25,26,27,28,29,30,31,33,35,36,37,38],
     lead:'Ahel szerint Soras királya megszerezte a tőrt, amellyel megölték Thomast. Prixynek egyetlen napja maradt, hogy tisztázza a népét. A bizonyítékért a sasok fészkébe kell repülnie.'},
   {id:'thoros', title:'Két tallér híján', dir:'comic/thoros', revision:'?v=5', fullCover:true, text:thorosLettering, alt:thorosAlt,
     lead:'Ered Dandarion a csillagokat ígéri Thorosnak, ha vele szökik a sivatagba. A második vendég a hallgatását követeli. Reggel Thoros megszámolja, mire futja a két úr után.'},
-  {id:'ginerva2', title:'A gyász színe', dir:'comic/ginerva2', text:ginerva2Lettering, alt:ginerva2Alt,
+  {id:'ginerva2', title:'A gyász színe', dir:'comic/ginerva2', revision:'?v=ginerva2-55v1', expandedPages:[0,1,3,4,5,7,8,9,10,12,13,15,16,17,19,20,22,23,24,26,27,28,30,31,33,35,36,38,39,40,41,43,44,46,47,49,51,53,54], fullCover:true, text:ginerva2Lettering, alt:ginerva2Alt,
+    previousPages:[0,1,2,3,5,7,9,10,11,12,13,14,16,17,19,21,23,25,27,28,29,30,31,33,35,36,38],
     lead:'Uther vörös bársonyt parancsol a gyászoló királynéra. A lakomán Ginerva egyetlen pillanatra viszontlátja a férfit, akibe beleszeretett. Aztán Rod Thodor bemutatja a lányát.'},
-  {id:'lilly3', title:'Viasz és levendula', dir:'comic/lilly3', text:lilly3Lettering, alt:lilly3Alt,
-    lead:'Lilly egyetlen könnyet sem ejt Mangus ravatalánál. Amikor Ginerva megérkezik, mégis szüksége lesz a csipkés kendőre. Szóba kerül az első férje, Szarvkő hercege.'},
-  {id:'rod2', title:'A kardnak nincs hűsége', dir:'comic/rod2', text:rod2Lettering, alt:rod2Alt,
-    lead:'Peris Kékszárny egy ezüsttőrt pörget az ujjai között. Azt állítja, hogy Thomas vére volt rajta. Rodnak egy régi háború jut eszébe. Az is egy ilyen tőrrel kezdődött.'},
-  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', inserts:[{at:19, files:['olivia']}], revision:'?v=3', text:danzoo3Lettering, alt:danzoo3Alt,
+  {id:'lilly3', title:'Viasz és levendula', dir:'comic/lilly3', revision:'?v=lilly3-uj1', fullCover:true, previousPages:[0,1,2,3,5,7,9,11,13,15,17,18,21,24,26,28,31,32,35,38,41], text:lilly3Lettering, alt:lilly3Alt,
+    lead:'Mangus szemét két sárga pitypang takarja. Lilly a kendőjébe temeti az arcát, és mélyen beszívja a levendula illatát. Alig végez a búcsúval, amikor megszólal mögötte a királyné.'},
+  {id:'rod2', title:'A kardnak nincs hűsége', dir:'comic/rod2', revision:'?v=rod2-terem1', fullCover:true, previousPages:[0,1,2,4,5,7,9,10,12,13,14,15,16,17,18,19,20,22,24,25,26,27,29,31,32,33,34,35,37,38,39,41,42,43,45,46,48], text:rod2Lettering, alt:rod2Alt,
+    lead:'Peris Kékszárny egy ezüsttőrt pörget az ujjai között. Azt állítja, hogy Thomas vére volt rajta. Rod a fiára néz. Az imént még csitítania kellett. Most a kezét szorítja a kőpadhoz, hogy senki se lássa, mennyire remeg.'},
+  {id:'danzoo3', title:'Kilenc teríték', dir:'comic/danzoo3', fullCover:true, revision:'?v=torony62-kar36', previousPages:[0,1,2,5,6,8,9,10,11,13,14,15,17,19,21,22,24,25,26,28,30,32,34,36,38,40,41,42,43,45,47,49,51,53,55,57,60,61], text:danzoo3Lettering, alt:danzoo3Alt,
     lead:'Kilencen ülnek az asztalnál a palota legmagasabb tornyában. Danzoo még a levesénél tart, amikor az apja bejelenti, ki örökli a Völgyet. Aztán Lilly előáll a férje másik kívánságával.'},
-  {id:'thoros2', title:'A főnix illata', dir:'comic/thoros2', text:thoros2Lettering, alt:thoros2Alt,
-    lead:'Thorosnak egyetlen estére elég Tűztölcsére maradt. Olyan vendéget keres, aki felismeri a főnixkirálynők parfümjét. Daran Gialsik egyetlen szippantás után feláll a párnáiról.'},
-  {id:'ginerva3', title:'Az első hóig', dir:'comic/ginerva3', text:ginerva3Lettering, alt:ginerva3Alt,
+  {id:'thoros2', title:'A főnix illata', dir:'comic/thoros2', revision:'?v=thoros2-kez30', fullCover:true, previousPages:[0,1,2,3,4,5,6,8,9,11,13,14,15,17,19,21,22,24,26,27,29,30,31], text:thoros2Lettering, alt:thoros2Alt,
+    lead:'Thorosnak egyetlen estére elég Tűztölcsére maradt. Amikor meghajol az est ura előtt, Daran Gialsik már int is, hogy menjen. Aztán megérzi az illatot.'},
+  {id:'ginerva3', title:'Az első hóig', dir:'comic/ginerva3', revision:'?v=ginerva3-hq1', fullCover:true, text:ginerva3Lettering, alt:ginerva3Alt,
     lead:'A hintó készen áll, de Ginerva még a kaput figyeli. Mit mondjon az ikreknek, ha most látja őket utoljára? A nyakában ott az üvegcse, amit huszonkét éve az édesanyja adott neki búcsúzóul.'},
-  {id:'lilly4', title:'Egyetlen tollvonás', dir:'comic/lilly4', text:lilly4Lettering, alt:lilly4Alt,
+  {id:'lilly4', title:'Egyetlen tollvonás', dir:'comic/lilly4', revision:'?v=lilly4-uj1', fullCover:true, previousPages:[0,1,2,3,4,6,7,8,9,10,11,12,13,15,17,18,19,21,23,25,27,28,29,30,32,33,34,35,36,38,40,41,42,43,45,46,47,48,49,51,53,54,56], text:lilly4Lettering, alt:lilly4Alt,
     lead:'Ered hűséget esküszik a Völgy új úrnőjének. A palota lépcsőjén Lilly szembetalálkozik Johanna Thodorral. Odafent pedig Olivia várja, ölében egy darabokra vágott ruhával.'},
   {id:'prixy4', title:'Minden egyes hajszálért', dir:'comic/prixy4-v2', revision:'?v=3', text:prixy4Lettering, alt:prixy4Alt,
     lead:'Prixy egy csizmával készül megvédeni magát az óriássastól. Aztán meglátja, mit rejteget a madár a szárnya alatt. A folyosóról ekkor nehéz csizmák dobbanása hallatszik.'},
-  {id:'danzoo4', title:'Két körrel tartozol', dir:'comic/danzoo4', revision:'?v=4', text:danzoo4Lettering, alt:danzoo4Alt,
+  {id:'danzoo4', title:'Két körrel tartozol', dir:'comic/danzoo4', revision:'?v=danzoo4-uj50', fullCover:true, previousPages:[0,1,2,3,5,6,8,10,11,14,17,19,22,24,26,29,31,33,36,36,38,40,42,44,46,48], text:danzoo4Lettering, alt:danzoo4Alt,
     lead:'Danzoo végre beléphet a Kolosszusba. Azt várja, hogy megtanul parancsolni az égnek. Gunther Mund egyetlen villámot mutat neki, aztán futni küldi.'},
-  {id:'rod3', title:'A korona festéke', dir:'comic/rod3', revision:'?v=3', text:rod3Lettering, alt:rod3Alt,
-    lead:'Uther feje fölött évszázadok óta mozdulatlanul lebeg egy kard. Rod ma először kíváncsi rá, mire vár. Két nap múlva indulnia kell, és még hátravan a legnehezebb beszélgetés.'},
-  {id:'thoros3', title:'Csak három utca', dir:'comic/thoros3', revision:'?v=4', text:thoros3Lettering, alt:thoros3Alt,
+  {id:'rod3', title:'A korona festéke', dir:'comic/rod3', revision:'?v=rod3-uj71', fullCover:true, previousPages:[0,1,3,4,6,8,10,11,15,18,19,22,24,27,28,31,35,36,39,42,45,49,52,55,57,61,64,67], text:rod3Lettering, alt:rod3Alt,
+    lead:'A kard hegye egyenesen Uther feje búbjára mutatott. Vajon sosem érezte a tarkóján a hidegét? Két napot kaptam a királytól, hogy felkészüljek az útra. Azt még nem tudtam, hogyan mondjam el Johannának.'},
+  {id:'thoros3', title:'Csak három utca', dir:'comic/thoros3', revision:'?v=thoros3-uj35', fullCover:true, previousPages:[0,1,2,4,6,7,10,12,14,16,17,19,20,21,22,24,27,29,32], text:thoros3Lettering, alt:thoros3Alt,
     lead:'Gialsik házától három utcányira van az otthonom. Máskor csukott szemmel is hazatalálnék. Ma éjjel az Aranygárda minden ajtón bekopog.'},
   {id:'lorena', title:'Hamu a bársonyon', dir:'comic/lorena', revision:'?v=7', fullCover:true, text:lorenaLettering, alt:lorenaAlt,
     lead:'Ötvenöt éve mindennap elmondom a nővéremnek, mi történt odakint. Ma két repedést találtam a Tűzszíven. Bárcsak most az egyszer válaszolna.'},
-  {id:'ginerva4', title:'A vas nem melegít', dir:'comic/ginerva4', revision:'?v=3', text:ginerva4Lettering, alt:ginerva4Alt,
+  {id:'ginerva4', title:'A vas nem melegít', dir:'comic/ginerva4', revision:'?v=ginerva4-hq1-p36-p63', fullCover:true, previousPages:[0,1,3,5,6,8,10,11,13,15,16,18,20,21,24,25,27,29,31,34,37,38,41,43,46,47,48,50,51,53,55,57,59,62], text:ginerva4Lettering, alt:ginerva4Alt,
     lead:'Huszonkét éve, a koronázásom napján megfogadtam, hogy többé Frosta felé sem nézek. Most a fiamat szorítom magamhoz, és a hóban szüleim várát keresem.'},
-  {id:'rod4', title:'Kéretlen vendégek', dir:'comic/rod4', revision:'?v=4', text:rod4Lettering, alt:rod4Alt,
-    lead:'Száz gárdistát hoztunk Ashay védelmére. A faluban egy öregember rozsdás kaszát szorongat. A várfalon íjászok várnak. Mind felénk néznek.'},
-  {id:'thoros4', title:'Egyetlen névért', dir:'comic/thoros4', revision:'?v=2', text:thoros4Lettering, alt:thoros4Alt,
+  {id:'rod4', title:'Kéretlen vendégek', dir:'comic/rod4', revision:'?v=ash26-1', fullCover:true, previousPages:[0,1,3,5,7,8,10,12,13,15,16,18,19,21,24,25,27,29,30,32,34,35], text:rod4Lettering, alt:rod4Alt,
+    lead:'Száz gárdistát hoztunk Ashay védelmére. Az út szélén egy öregember rozsdás kaszát szorongatott. A falon íjászok vártak. Mind felénk néztek.'},
+  {id:'thoros4', title:'Egyetlen névért', dir:'comic/thoros4', revision:'?v=thoros4-uj47', fullCover:true, previousPages:[0,1,3,4,5,7,8,9,10,11,12,15,17,18,19,21,23,24,26,28,30,32,34,36,38,40,43,45], text:thoros4Lettering, alt:thoros4Alt,
     lead:'A táskámban elfér egy hajó ára. Reggelre úton lehetnék Shinrába. Ehelyett lopott mellvértben masírozok ezer katona között, hátha valamelyik sisak alatt meglátom Holdent.'},
-  {id:'ginerva5', title:'Huszonkét tél', dir:'comic/ginerva5', revision:'?v=2', text:ginerva5Lettering, alt:ginerva5Alt,
-    lead:'A húgom nevetését ezer közül is megismerném. Aztán megkérdezem tőle, hol van apa. Rhineris elfordul, és a trónterem felé indul.'},
+  {id:'ginerva5', title:'Huszonkét tél', dir:'comic/ginerva5', revision:'?v=ginerva5-fagyalja-v3', fullCover:true, previousPages:[0,1,4,6,8,11,13,17,19,21,22,23,25,28,31,33,35,37,38,40,43,45,47,49,50,52,55,59,61,62,64,65,68,70], text:ginerva5Lettering, alt:ginerva5Alt,
+    lead:'A húgom nevetését ezer közül is felismertem volna. Aztán megkérdeztem tőle, hol van apa. Rhineris elfordult, és a trónterem felé indult.'},
   {id:'marco', title:'A hegy éhsége', dir:'comic/marco', revision:'?v=3', fullCover:true, text:marcoLettering, alt:marcoAlt,
     previousPages:[0,1,3,4,5,7,9,11,12,13,14,15,17,18,19,21,23,24,25,26,27,28,29,31,33,35,37,38,40,41],
     lead:'Azt mondtam Sierrának, hogy inkább megyek a mauronikok közé, mint még egyszer Jaffarral. Most indulok a mauronikok közé. Jaffarral.'},
@@ -75,17 +80,17 @@ const issues=[
     lead:'Odafent egyetlen gombát osztanak négyfelé. A Vasháromszögben már az ajtó előtt érzem a sült hús és a fűszeres bor illatát. Ma ezektől az emberektől kell sereget kérnem.'},
   {id:'prixy5', title:'Egy toll súlya', dir:'comic/prixy5', revision:'?v=1', text:prixy5Lettering, alt:prixy5Alt,
     lead:'Flora ma is hozott kenyeret. Már éreztem az ujjam hegyén a héját, amikor visszarántotta a tálcát. Azt mondja, ma a szerelemről meséljek.'},
-  {id:'rod5', title:'A pajzson kívül', dir:'comic/rod5', revision:'?v=2', text:rod5Lettering, alt:rod5Alt,
-    lead:'Ezer emberből egyet figyeltem. Elejtette a lándzsáját, és vártam, hogy lehajoljon érte. Aztán száz Numpille vont fölénk pajzsot. A fiú odaát maradt.'},
-  {id:'thoros5', title:'A csend túloldalán', dir:'comic/thoros5', revision:'?v=1', text:thoros5Lettering, alt:thoros5Alt,
-    lead:'Ha megmozdulok, meghallják. Ha behunyom a szemem, még mindig hallom őket. Egyetlen deszka választ el Ashay új uraitól.'},
-  {id:'ginerva6', title:'A hóba írt eskü', dir:'comic/ginerva6', revision:'?v=1', text:ginerva6Lettering, alt:ginerva6Alt,
-    lead:'A fiam az ujjam köré kulcsolja a kezét. Megígérem neki, hogy mindentől megóvom. Akkor még nem tudom, hányan táboroznak a Jégfolyónál.'},
+  {id:'rod5', title:'A pajzson kívül', dir:'comic/rod5', revision:'?v=rod5-uj1', fullCover:true, previousPages:[0,1,2,3,4,5,6,7,8,10,11,12,14,15,16,17,18,19,20,21,22,23,25,26,27,28,29,30,32,33,34,35,36,38,39,41,43,45], text:rod5Lettering, alt:rod5Alt,
+    lead:'Ezer emberből egyet figyeltem. Elejtette a lándzsáját. Vártam, hogy lehajoljon érte. Amikor kigyúlt fölöttünk az aranykupola, először azt néztem meg, meddig ér.'},
+  {id:'thoros5', title:'A csend túloldalán', dir:'comic/thoros5', revision:'?v=thoros5-uj48', fullCover:true, previousPages:[0,1,2,4,6,7,8,9,10,12,14,15,17,19,21,22,23,26,28,29,31,32,34,36,38,39,42,43,45,48], text:thoros5Lettering, alt:thoros5Alt,
+    lead:'Amíg odakint csatáztak, a saját fogam kocogását is hallottam. Amikor aztán elcsendesedett a vár, odakúsztam az ajtóhoz. Bárcsak ne néztem volna ki azon a résen.'},
+  {id:'ginerva6', title:'A hóba írt eskü', dir:'comic/ginerva6', revision:'?v=ginerva6-hq1', fullCover:true, previousPages:[0,1,2,5,6,7,9,10,12,14,16,17,20,21,22,24,25,27,28,29,31,33,34,36,39,42,44,48,50,54], text:ginerva6Lettering, alt:ginerva6Alt,
+    lead:'A fiam az ujjam köré kulcsolta a kezét. Megígértem neki, hogy mindentől megóvom. Akkor még nem tudtam, hányan táboroznak a Jégfolyónál.'},
   {id:'marco2', title:'Két penge a hamuban', dir:'comic/marco2', revision:'?v=1', text:marco2Lettering, alt:marco2Alt,
     lead:'Vakond azt mondta, még ő sem lát fel a Labirintusba. Most értem, miért. Ahányszor megállunk, a sötétben valami még lép egyet.'},
   {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=5', fullCover:true, text:lorena3Lettering, alt:lorena3Alt,
     lead:'Hetven pajzs maradt köztünk. A túloldalon egy asszony a két fiát szorítja. Ha most a pajzsok mögé bújok, többé senki sem hisz nekem.'},
-  {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=2', text:ginerva7Lettering, alt:ginerva7Alt,
+  {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=ginerva7-ikrek3', fullCover:true, previousPages:[0,1,2,5,7,9,11,13,15,17,18,20,22,24,26,29,32,33,36,38,40,42,45,49,51,53,57,59,61,63,65,67,69,71,73,76], text:ginerva7Lettering, alt:ginerva7Alt,
     lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
   {id:'prixy6', title:'A hetedik kő', dir:'comic/prixy6', revision:'?v=1', text:prixy6Lettering, alt:prixy6Alt,
     lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'},
@@ -391,11 +396,21 @@ function loadIssue(){
       if(savedPage)localStorage.setItem(storageKey,savedPage);
       localStorage.setItem(storageKey+'.eredeti16','1');
     }
+    if(issue.id==='danzoo3' && !localStorage.getItem(storageKey+'.olivia')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>=19 && old<=36)localStorage.setItem(storageKey,old+1);
+      localStorage.setItem(storageKey+'.olivia','1');
+    }
     const pageMap=issue.previousPages;
     if(pageMap && lastPage>=pageMap.at(-1) && !localStorage.getItem(storageKey+'.kezdetek')){
       const old=Number(localStorage.getItem(storageKey));
       if(old>0 && pageMap[old])localStorage.setItem(storageKey,pageMap[old]);
       localStorage.setItem(storageKey+'.kezdetek','1');
+    }
+    if(issue.expandedPages && lastPage>=issue.expandedPages.at(-1) && !localStorage.getItem(storageKey+'.bovites2')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>0 && issue.expandedPages[old])localStorage.setItem(storageKey,issue.expandedPages[old]);
+      localStorage.setItem(storageKey+'.bovites2','1');
     }
     if(issue.id==='prologus'&&!localStorage.getItem(storageKey+'.orokseg')){
       const old=Number(localStorage.getItem(storageKey));
@@ -448,7 +463,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['rod','thoros','marco','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
+  letteringToggle.hidden=!['lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

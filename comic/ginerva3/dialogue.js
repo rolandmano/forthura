@@ -1,250 +1,267 @@
-// A buborékok helye és szélessége az oldal százalékában.
 const ginerva3Alt = [
-  "Az első hóig. Ginerva a hóláncot tartja a kezében, Martin az anyjához bújik. Danzoo és Liona a palotából integetnek.",
+  "Az első hóig. Ginerva és Martin a hintó ablakánál. A búcsúzó ikrek az üvegen tükröződnek.",
   "Uther az árnyékból nézi az Isteni Palota udvarát. A szolgák vasládákat emelnek a kék hintóba. A király nem mozdul.",
   "Négy fehér Harparia a fogat előtt. Karmuk a kőbe váj. A gondozók sárga almát kínálnak a madaraknak.",
   "Huszonegy aranypáncélos lovas várakozik fehér szárnyas Numpilléken. Egy hátas homlokán kék szem ragyog. A dajkákat és az orvosokat két másik kocsi várja.",
   "Joben a téli ruhákat készítteti. Az udvaron Ginerva ezüstkék uszályos selyemruhában várakozik, kezét a hasán pihenteti. Az aranyhímzésen sas és hószarvas küzd.",
   "Ginerva megszorítja a hólánc üvegcséjét. Martin a szoknyájába kapaszkodik. Anya és fia a kaput figyelik.",
   "Rod Thodor kezet csókol Ginervának. A királyné a frostai vadonra figyelmezteti. A hegyek között végtelen fenyves húzódik.",
-  "Rod kihúzza magát. Holden az udvaron gyakorolja a kardforgatást. Ginerva arról kérdezi az apját, tud-e a fia varázsolni.",
-  "Rod a fia bölcsességét dicséri. Ginerva közelebb lép. Hideg árad a ruhájából. Az üres trónra egy palástos férfi árnyéka vetül.",
+  "Rod kiegyenesedik. Szavai nyomán Holden az íróasztaltól a gyakorlóbábukhoz lép. Ginerva a varázstudásáról kérdezi az apját.",
+  "Rod a fia bölcsességét dicséri. Ginerva közelebb lép, és szembesíti a gyanújával. A képzeletében megjelenik az üres trón.",
   "Rod tiltakozik. Ginerva a befagyott tűzszigetekre emlékezteti, majd egy mozdulattal elbocsátja.",
   "Rod ökölbe szorítja kezét a palástján, majd a nyeregben váró Holdenhez lép. Martin meghúzza Ginerva szoknyáját.",
-  "Az ifjú Ginerva hosszú fehér haját fésüli egy tükör előtt Frostában. Aranyruháról és udvari bálokról ábrándozik. Felidézi a nővére, Paulina arcát.",
+  "A fiatal Ginerva a tükre előtt fésülködik. Már aranyruhában látja magát egy déli bálon. Paulina arca dereng fel előtte.",
   "Ginerva édesanyja ezüstláncot kapcsol lánya nyakába. A kristályok között apró üveg függ, benne örök hó. Az asszony arcon csókolja a lányát.",
   "Az asszony csendben kimegy. Odakint még integet a hintó után. Az ifjú Ginerva elfordítja a fejét. A jelenben a királyné megszorítja a medált.",
   "Lilly a három lányával a kapuban áll. Az ikrek előreszaladnak. Ginerva óvja a hasát, amikor Danzoo és Liona átölelik.",
   "Danzoo könnyes szemmel kérdez. Ginerva megsimítja az arcát, majd mindkét gyermekét megnyugtatja. Mosolyog, de a szemében könny csillog.",
   "Liona aranyláncot nyújt az anyjának. A farkasfejes függő párja ott van a lány csuklóján. Ginerva a szívéhez szorítja az ajándékot.",
   "A smaragdzöld selyembe öltözött Lilly mögött Heralda, Olivia és Mimi meghajolnak. Ginerva élesen kérdez. Lilly elmosolyodik.",
-  "Lilly és Ginerva egymással szemben állnak. A királyné a gyermekeire mutat. Felidézi, hogy Lilly kiállt érte a vacsorán.",
+  "Lilly megértéssel fordul Ginervához. A királyné a gyermekeire mutat, aztán megkérdezi, miért állt ki értük Lilly.",
   "Lilly Danzoo vállára teszi a kezét. A két anya egymás szemébe néz. Lilly megígéri, hogy megvédi az ikreket.",
   "Ginerva mindkét ikret magához szorítja. Danzoo az északi rokonokról beszél. Liona a hómezőkre vágyik.",
   "Ginerva megcsókolja a gyermekeit. Kék kendőjével felitatja a könnyeit. Uther a kapuban áll, karját összefonja.",
   "Clarisse Cox aranypáncélban jelenti, hogy indulhatnak. Martin átöleli az ikreket, majd Ginerva kezét fogva elindul a hadnagy után.",
-  "Ginerva a láthatárt fürkészi. Clarisse elmondja az útvonalat Tél Kikötőjén és a Monstros-szoroson át. Keze a kardja markolatán.",
-  "Ginerva felsegíti Martint a vörös bársonyülésre. A kocsis aranyszínű mágiával köti magát a bakhoz. Egy Harparia hátrakap.",
+  "Clarisse előttük halad. Ginerva Martin kezét fogja. A tervezett út képe után Clarisse a kardmarkolatra teszi a kezét.",
+  "Ginerva felsegíti a fiát, majd maga is beszáll. A kocsis aranyszínű mágiával köti magát a bakhoz. Egy Harparia megfordítja a fejét.",
   "A vörös csőr a hintóablak felé csap. Clarisse keze a markolaton. A penge a hüvelyben marad, a Harparia mégis meghátrál. Az öregek elengedik a fogatot.",
-  "Ginerva és Martin az ablakon át keresik a gyerekeket. Danzoo és Liona a magasba emelik a kezüket. Ginerva ezúttal visszainteget.",
+  "Az ablaknál Ginerva és Martin az integető ikreket keresik. Lilly mögöttük áll. Ginerva visszaint. Anyja alakját a havas emlék idézi fel.",
   "Négy Harparia emeli a hintót a felhők fölé. A szárnyas lovasok követik őket. A hirtelen emelkedéstől Martin felsír, Ginerva magához vonja.",
   "Az ablakon át az Isteni Birodalom egyre kisebbnek látszik. Ginervának eszébe jut apja ajándéka, a bádog babaház. Martin elcsendesedik a karjában. A királyné könnyei az ezüstkék selyemre hullanak."
 ];
 
 const ginerva3Lettering = [
-  [],
-  [ // 1. oldal
-    ["box",28,2,46,"Limpia, az Isteni Birodalom.<br>2210, a második nyár."],
-    ["box dark",41,27,56,"A lépcsőforduló árnyékából Uther mindent látott."],
-    ["fx white",3,47,28,"Klang!",-10],
-    ["box dark",44,56,53,"Martin holmiját. Az enyémet. Az utolsó vasládát is."],
-    ["box dark",3,85,42,"Mégsem jött le hozzánk."]
+  [
+
   ],
-  [ // 2. oldal
-    ["box dark",3,17,50,"Négy Harpariát fogtak a hintónk elé."],
-    ["fx white",3,33,35,"Krrr!",-10],
-    ["box dark",46,40,51,"A morgásukat a csontjaimban éreztem."],
-    ["box dark",3,69,56,"Az öregek tudták, mi kell nekik."],
-    ["box dark",54,77,43,"Egy-egy sárga alma."],
-    ["fx",3,89,34,"Ropp!",-6]
+  [
+    ["box",43,2,54,"A forradalom utáni 2210. esztendő, a második nyár.<br>Az Isteni Birodalom, Limpia."],
+    ["box dark",3,31,48,"Uther a lépcsőforduló árnyékából nézte a nyüzsgő udvart."],
+    ["fx white",53,43,31,"Klang!"],
+    ["box dark",4,60,41,"Martin minden holmija…"],
+    ["box dark",55,60,42,"…és az enyém is eltűnt a hintó gyomrában."],
+    ["box dark",61,85,36,"Mégsem jött le hozzánk."]
   ],
-  [ // 3. oldal
-    ["box dark",50,3,47,"Huszonegy aranylovast kaptunk kíséretül."],
-    ["box dark",47,29,50,"A Numpillék úgy álltak a napon, mint a hófehér szobrok."],
-    ["box dark",3,41,26,"Csak az a fordított szem a homlokukon…"],
-    ["box dark",58,59,39,"Vajon mit látnak odafönt?"],
-    ["box dark",31,88,66,"A dajkák, az udvarhölgyek és az orvosok két kopottabb kocsiban jöttek velünk."]
+  [
+    ["box dark",45,2,48,"Négy testes Harpariát fogtak a hintónk elé."],
+    ["box dark",53,23,44,"A szárnyuk szelet kavart. A morgásuk a csontomig hatolt."],
+    ["fx white",2,49,29,"Krrr!"],
+    ["box dark",44,55,53,"A rongyos öregek kezében reszketett a bot és a sárga alma."],
+    ["box dark",2,86,42,"Az alma illata elnyomta a pézsmát és a vizeletszagot."],
+    ["box dark",55,88,43,"A karmok elernyedtek. Már csak a csámcsogást hallottam."]
   ],
-  [ // 4. oldal
-    ["box dark",3,2,33,"Joben hetek óta éjjel is dolgoztatta a szabókat."],
-    ["box dark",47,17,50,"A frostai télre varrtak. Itt még a selymet is sokalltam."],
-    ["box dark",3,32,34,"A tenyerem alatt megmozdult a kicsi."],
-    ["box dark",60,63,37,"A ruhámon a két családunk viaskodott."],
-    ["box dark",3,89,44,"A Lurtheák villámszóró sasa."],
-    ["box dark",52,91,45,"A Volumberek hószarvasa."]
+  [
+    ["box dark",50,2,47,"Huszonegy válogatott aranylovas kísért minket."],
+    ["box dark",3,41,57,"A Numpillék szárnya az oldalukhoz simult. Mint a hófehér szobrok…"],
+    ["box dark",2,54,24,"Csak az a fordított szem a homlokukon…"],
+    ["box dark",71,60,26,"Mit láthattak odafönt?"],
+    ["box dark",32,89,65,"A dajkák, az udvarhölgyek és az orvosok két kopottabb kocsiban jöttek velünk."]
   ],
-  [ // 5. oldal
-    ["box dark",55,3,42,"Anyám halála óta először vettem fel a hóláncot."],
-    ["box dark",3,25,26,"Bárcsak bátrabb lettem volna."],
-    ["box dark",60,36,37,"Danzoot és Lionát itt kell hagynom."],
-    ["box dark",3,46,37,"Még azt is Lillynek köszönhetem, hogy Martin velem jöhet."],
-    ["box dark",3,70,30,"Csak egy ölelést akartam."],
-    ["box dark",54,88,43,"De a kapu még mindig üres volt."]
+  [
+    ["box dark",2,11,39,"Joben hetek óta éjjel is dolgoztatta a szabókat."],
+    ["box dark",65,28,33,"Jégkék és hófehér selymet béleltek prémmel a frostai télre."],
+    ["box dark",3,37,31,"A bundák a ládákban maradtak. Itt még a selyem is fojtogatott."],
+    ["box dark",64,58,33,"A tenyerem alatt éreztem az új élet lüktetését."],
+    ["box dark",2,91,46,"A ruhámon a Lurtheák villámszóró sasa…"],
+    ["box dark",52,91,46,"…a Volumberek hószarvasával viaskodott."]
   ],
-  [ // 6. oldal
-    ["br",3,2,46,"Úrnőm, hálás vagyok, hogy a fiam is önnel tarthat."],
-    ["",5,26,54,"Nyugodtabb vagyok, ha ő vigyáz önre."],
-    ["east",3,42,36,"És a fiát nem félti, Rod?"],
-    ["",51,58,46,"Frosta nagyobb és kietlenebb egész Valesteránál."],
-    ["",3,71,47,"A Jégkirály is alig ismeri a saját északi határait."],
-    ["",46,87,51,"A fenyvesek mélyéről még senki sem tért vissza."]
+  [
+    ["box dark",2,20,43,"Anyám halála óta először viseltem a hóláncot."],
+    ["box dark",63,18,34,"Az üveg éle a tenyerembe mélyedt."],
+    ["box dark",3,28,35,"Bárcsak elég bátor lettem volna!"],
+    ["box dark",69,42,29,"Danzoo és Liona itt maradnak. Mi lesz velük?"],
+    ["box dark",3,56,52,"Még azt is Lillynek köszönhettem, hogy Martin velem jöhetett."],
+    ["box dark",3,78,39,"Csak még egyszer átölelhessem őket!"],
+    ["box dark",54,91,43,"De a kapu még mindig üres volt."]
   ],
-  [ // 7. oldal
-    ["tl",3,18,41,"Holden jól szolgál majd."],
-    ["",46,23,51,"Próbáltam íróasztal mögé ültetni. Hiába."],
-    ["",3,42,41,"A kardvívás a vérében van."],
-    ["west",51,53,41,"Tud varázsolni?"],
-    ["tr",3,87,52,"Az alapokat. Amit egy nemes kardforgatónak tudnia kell."],
-    ["tr",60,88,37,"Odaát ez kevés lesz."]
+  [
+    ["br long",2,1,39,"Úrnőm, hálás vagyok, amiért a fiam is önnel tarthat."],
+    ["long",3,28,55,"Így nyugodtabb szívvel bízom a biztonságában."],
+    ["east",2,42,36,"Nem félti a fiát, Rod?"],
+    ["long",56,54,42,"Frosta vad vidék. Nagyobb és kietlenebb egész Valesteránál."],
+    ["long",2,69,47,"A király alig ismeri a saját északi határait."],
+    ["long",52,74,46,"A végtelen fenyvesek mélyéről még senki sem tért vissza."],
+    ["long",3,87,61,"A fiának minden erejére szüksége lesz, ha életben akar maradni."]
   ],
-  [ // 8. oldal
-    ["east",3,2,45,"Több mint egy éve mellettem tanulja a politikát."],
-    ["",45,15,52,"A tanácsai aranyat érnek majd. Bölcsebb a koránál."],
-    ["tr",3,43,54,"Vagyis alig tud varázsolni, nincs tapasztalata, de vannak „bölcs” gondolatai."],
-    ["",54,59,43,"Igazán nagylelkű, Rod."],
-    ["",3,73,42,"Sosem kedveltem a családját. Átlátok magán, Rod."],
-    ["",45,87,52,"Csak arra várnak, hogy megüresedjen a trón, és egy Thodor üljön rá."]
+  [
+    ["west",35,2,39,"Holden jól szolgál majd."],
+    ["long",3,25,48,"Hiába próbáltam íróasztal mögé kényszeríteni."],
+    ["long",52,55,46,"A vérében van a kardvívás. Semmi sem tarthatja vissza a harctól."],
+    ["tl",2,82,32,"Tud varázsolni?"],
+    ["tr long",52,81,46,"Ismeri az alapokat. Mindent, amire egy nemes kardforgatónak szüksége lehet."],
+    ["",3,91,44,"Attól tartok, odaát ez kevés lesz."]
   ],
-  [ // 9. oldal
-    ["west",52,2,45,"Félreért, királyné! Az életem az ön családjáé!"],
-    ["",3,16,50,"Már a feltételezés is sért!"],
-    ["east",3,26,28,"Ebben biztos vagyok…"],
-    ["",49,37,48,"Ha féltene, lebeszélte volna a királyt erről az őrült útról."],
-    ["",3,51,45,"Frosta urainak ez a föld csak egy sárkupac."],
-    ["",51,54,46,"A déli tűzszigetek bukása óta nem érdekli őket Valestera."],
-    ["east",3,70,43,"Talán sosem térünk vissza, Rod."],
-    ["",35,86,62,"Búcsúzzon el alaposan a fiától. Meglehet, most látja utoljára."]
+  [
+    ["east long",2,1,50,"A fiam több mint egy éve tanulja mellettem a politika művészetét."],
+    ["long",44,12,54,"Ha elbizonytalanodna a tárgyalásokon, a tanácsai aranyat érnek majd. Bölcsebb a koránál."],
+    ["box dark",2,24,29,"Közelebb léptem. Most már ő is érezte a ruhámból áradó hideget."],
+    ["long",40,36,58,"Tehát kaptam egy fiút, aki alig tud varázsolni, tapasztalata semmi, de legalább vannak „bölcs” gondolatai."],
+    ["west",69,51,29,"Igazán nagylelkű öntől, Rod."],
+    ["long",2,69,44,"Kezdem otthon érezni magam. Ott nem szokás kertelni."],
+    ["long",48,69,50,"Sosem kedveltem a családját. Átlátok magán, Rod."],
+    ["long",2,80,43,"A hű szolgát játssza, pedig mindenki tudja, hogy csak arra várnak, hogy megüresedjen a trón…"],
+    ["",60,87,38,"…és egy Thodor üljön rá."]
   ],
-  [ // 10. oldal
-    ["box dark",3,3,40,"Az állkapcsán megrándult egy izom."],
-    ["box dark",3,42,55,"Szó nélkül odament a fiához."],
-    ["west",47,56,48,"Hol vannak már, anya?"],
-    ["east",3,76,34,"Hamarosan itt lesznek."],
-    ["box dark",47,89,50,"Mit mondjak nekik, ha most látom őket utoljára?"]
+  [
+    ["tl long",2,18,45,"Félreért, királyné! Az életem az ön családjáé. Felháborít a feltételezés is!"],
+    ["tr",54,21,43,"Ebben biztos vagyok…"],
+    ["long",2,33,49,"Ha valóban féltene, lebeszélte volna a királyt erről az őrült útról."],
+    ["long",53,34,45,"Frosta urai makacsabbak a sziklánál. Nekik ez a föld csak egy sárkupac."],
+    ["long",2,47,39,"Ami nem fagyott, az nekik maga a halál."],
+    ["long",43,46,55,"Amióta a házasságuk révén elérték a déli tűzszigetek bukását, már nem érdekli őket Valestera sorsa."],
+    ["east",20,61,41,"Talán sosem térünk vissza, Rod."],
+    ["long",3,78,47,"Úgyhogy javaslom, búcsúzzon el alaposan a fiától."],
+    ["",54,87,44,"Meglehet, most látja utoljára."]
   ],
-  [ // 11. oldal
-    ["box dark",3,3,41,"Eszembe jutott, hogyan búcsúztam el én."],
-    ["box",3,27,30,"Frosta, huszonkét évvel korábban."],
-    ["box dark",51,30,46,"Uther engem választott. Én leszek a királyné!"],
-    ["box dark",3,43,35,"Végre el innen, a jég fogságából."],
-    ["box dark",48,61,49,"Vártak a selymek, az arany, a bálok…"],
-    ["box dark",65,76,32,"És ami a legédesebb volt…"],
-    ["box dark",3,89,45,"Legyőztem Paulinát."]
+  [
+    ["box dark",60,12,37,"Az állkapcsán megrándult egy izom."],
+    ["box dark",3,24,46,"A Háború Mestere mereven biccentett, és hátralépett."],
+    ["box dark",43,46,54,"Aztán odament Holdenhez. A fiú szoborként ült a nyeregben."],
+    ["bl",2,61,33,"Hol vannak már, anya?"],
+    ["tr",53,72,44,"Hamarosan itt lesznek."],
+    ["box dark",2,87,44,"Alig mertem kimondani. Valami bölcset kellene útravalóul adnom."],
+    ["box dark",50,89,47,"Mit mondjak nekik, ha most látom őket utoljára?"]
   ],
-  [ // 12. oldal
-    ["box dark",3,3,33,"Anyám mögém lépett."],
-    ["tr",42,29,55,"Hogy mindig veled legyen egy részünk."],
-    ["box dark",3,47,35,"Egy üvegcsébe zárt örök havazás."],
-    ["box dark",54,81,43,"Még az arcomat is megcsókolta."],
-    ["box dark",3,90,44,"Én csak a tükröt néztem."]
+  [
+    ["box",2,2,49,"Frosta, huszonkét évvel korábban."],
+    ["box dark",3,39,44,"Eszembe jutott, hogyan búcsúztam el én."],
+    ["box dark",4,54,46,"Uther engem választott! Én leszek a királyné!"],
+    ["box dark",57,53,41,"Végre kiszabadulok a jég fogságából!"],
+    ["box dark",63,68,35,"Selymek, arany, fergeteges bálok… Irigykedjenek csak a szolgálók!"],
+    ["box dark",3,87,59,"Gyűlöltem őket, amiért lenéztek. Most én győztem a nővérem, Paulina fölött."]
   ],
-  [ // 13. oldal
-    ["box dark",3,3,41,"Hagytam, hogy szó nélkül kimenjen."],
-    ["box dark",53,39,44,"Még integetett. Sírt."],
-    ["box dark",3,47,38,"Én meg elfordítottam a fejem."],
-    ["box dark",3,59,32,"Szándékosan."],
-    ["box dark",3,72,37,"Akkor láttam utoljára."],
-    ["box dark",47,88,50,"A hideg üveg most égette a tenyerem."]
+  [
+    ["box dark",3,3,38,"Anyám mögém lépett."],
+    ["tr long",47,31,51,"Hogy mindig veled legyen egy részünk."],
+    ["box dark",2,44,33,"Színes jégkristályok. Egy üvegcsébe zárt örök havazás."],
+    ["box dark",3,65,24,"Lágyan arcon csókolt."],
+    ["box dark",53,88,44,"Én meg a nagy diadalomtól rá se hederítettem."]
   ],
-  [ // 14. oldal
-    ["box dark",3,3,33,"Először Lilly zöld selymét láttam meg."],
-    ["box dark",53,15,44,"Mögötte a három lányát."],
-    ["box dark",3,41,38,"Aztán végre őket."],
-    ["tr loud",57,40,40,"Anya!"],
-    ["west",60,52,37,"Csak óvatosan…"],
-    ["tl",46,88,49,"Ne menj el!"]
+  [
+    ["box dark",3,3,39,"Hagytam, hogy megtörten, egy szó nélkül menjen el."],
+    ["box dark",48,25,48,"Még akkor is integetett, amikor már beszálltam."],
+    ["box dark",3,46,35,"Sírt."],
+    ["box dark",3,57,38,"Én meg elfordítottam a fejem."],
+    ["box dark",3,87,36,"Szándékosan."],
+    ["box dark",49,84,49,"Akkor láttam utoljára. Egy szót sem szóltam hozzá. A bűntudat égetett, akár a hideg üveg."]
   ],
-  [ // 15. oldal
-    ["tl",3,18,51,"Mihez kezdünk itt nélküled?"],
-    ["west",60,29,37,"Erősek vagytok."],
-    ["",3,43,56,"Sokkal erősebbek, mint amit apátok látni akar bennetek."],
-    ["",3,54,34,"Átvészelitek."],
-    ["",3,65,41,"Mire itt is leesik az első hó…"],
-    ["west",66,77,31,"…újra látni fogjuk egymást."],
-    ["box dark",3,93,81,"Hazudtam nekik. Még mosolyogtam is."]
+  [
+    ["box dark",64,3,33,"Először Lilly zöld selymét láttam meg."],
+    ["box dark",61,17,36,"Mögötte a három lányát."],
+    ["box dark",3,43,40,"Aztán végre őket."],
+    ["tr",61,45,33,"Ne menj el!"],
+    ["west",66,55,32,"Csak óvatosan…"],
+    ["box dark",55,90,42,"Ösztönösen a hasam elé kaptam a kezem."]
   ],
-  [ // 16. oldal
-    ["tl",3,18,42,"Ezt neked és Martinnak hoztam."],
-    ["",54,32,43,"Látod? Nekem is van. Danzoo is kapott egyet."],
-    ["",3,46,48,"Hogy összekössön minket, amíg távol vagytok."],
-    ["east",3,61,36,"Drága kincs ez… Köszönöm."],
-    ["box dark",42,88,55,"Úgy szorítottam a farkasfejet, mint az imént anyám üvegcséjét."]
+  [
+    ["tl",2,19,45,"Mihez kezdünk itt nélküled?"],
+    ["box dark",67,15,31,"Megremegett a kezem az arcán."],
+    ["east",2,29,32,"Erősek vagytok."],
+    ["long",60,43,38,"Sokkal erősebbek, mint amit apátok látni akar bennetek."],
+    ["",3,55,30,"Átvészelitek."],
+    ["",2,65,39,"Mire itt is leesik az első hó…"],
+    ["",54,64,44,"…újra látni fogjuk egymást."],
+    ["box dark",3,92,79,"Majdnem magam is elhittem. Mosolyogva hazudtam."]
   ],
-  [ // 17. oldal
-    ["tl",2,24,44,"Gyönyörű ez a ruha, felség."],
-    ["east",2,39,39,"Köszönöm. Minek köszönhetem a látogatást, Lilly?"],
-    ["",51,58,47,"Annak örvendsz, hogy végre megüresedik a király ágya?"],
-    ["west",64,77,34,"Mókás kedvedben vagy."],
-    ["",39,89,58,"Pedig nehéz út áll előtted."]
+  [
+    ["west",42,10,29,"Ezt neked és Martinnak hoztam."],
+    ["",4,24,39,"Látod? Nekem is van."],
+    ["tr",58,50,40,"Danzoo is kapott egyet."],
+    ["long",2,60,44,"Hogy összekössön minket, amíg távol vagytok."],
+    ["west",74,73,25,"Drága kincs ez… Köszönöm."],
+    ["box dark",38,89,59,"A farkasfej hideg aranyába akartam zárni minden szeretetüket."]
   ],
-  [ // 18. oldal
-    ["tl",3,17,50,"Csak szerettem volna, ha a család méltón elbúcsúzik tőled."],
-    ["",55,21,43,"Szükséged lesz minden erődre Frosta falai között."],
-    ["tr",36,46,46,"Nekem ők adják az erőt."],
-    ["",49,57,48,"Ahogy neked is a tieid."],
-    ["east",3,71,42,"Még nem köszöntem meg, hogy kiálltál értünk a férjem előtt."],
-    ["",48,90,49,"Miért tetted, Lilly?"]
+  [
+    ["tl",3,25,43,"Gyönyörű ez a ruha, felség."],
+    ["east long",3,41,47,"Köszönöm. Minek köszönhetem a látogatást, Lilly?"],
+    ["long",32,60,62,"Annak örvendsz, hogy végre megüresedik a király ágya?"],
+    ["west",54,74,40,"Mókás kedvedben vagy."],
+    ["",50,89,47,"Pedig nehéz út áll előtted."]
   ],
-  [ // 19. oldal
-    ["box dark",3,3,37,"Mintha a saját fia volna."],
-    ["west",43,21,54,"Egy anya isten a gyermeke szemében."],
-    ["",44,33,53,"Bízom benne, hogy fordított helyzetben te is megtennéd értem."],
-    ["east",3,47,37,"Én is bízom benne, hogy így tennék…"],
-    ["",56,59,39,"Köszönöm."],
-    ["tl",3,80,54,"Amíg távol vagy, az életem árán is megvédem a gyermekeidet."],
-    ["tr",63,87,34,"Úgy legyen."]
+  [
+    ["west long",36,2,36,"Csak azt szerettem volna, ha a család méltóképpen búcsúzik el tőled."],
+    ["long",36,21,47,"Szükséged lesz minden erődre Frosta fagyos falai között."],
+    ["east",5,54,38,"Nekem ők adják az erőt."],
+    ["",54,61,44,"Ahogy neked is a tieid."],
+    ["east long",3,74,46,"Még nem köszöntem meg, hogy kiálltál értünk a férjem előtt."],
+    ["",33,91,48,"Megkérdezhetem… miért tetted?"]
   ],
-  [ // 20. oldal
-    ["",3,30,43,"Éljetek megbánás nélkül."],
-    ["",49,34,48,"Ne hagyjátok, hogy bánat nehezítse a szíveteket."],
-    ["west",51,48,46,"Békítsd meg a családunkat, anyám."],
-    ["",43,62,54,"Liona és én… mindketten meg akarjuk ismerni őket."],
-    ["west",49,81,48,"Bárcsak én is láthatnám veled a jeges tundrát, anyám!"]
+  [
+    ["box dark",2,3,35,"Mintha a saját fia volna."],
+    ["west",33,19,36,"Egy anya isten a gyermeke szemében."],
+    ["long",35,38,61,"Bízom benne, hogy fordított helyzetben te is ugyanezt tennéd értem."],
+    ["tr long",2,63,45,"Én is bízom benne, hogy így tennék… Köszönöm."],
+    ["tr long",50,62,48,"Leköteleztél. Amíg távol vagy, az életem árán is megvédem a gyermekeidet."],
+    ["tl long",2,90,54,"De reméljük, sosem lesz szükség ilyen áldozatra."],
+    ["tr",66,91,29,"Úgy legyen."]
   ],
-  [ // 21. oldal
-    ["box dark",3,23,42,"Még egy csók mindkettőjüknek."],
-    ["box dark",57,36,40,"És még egy pillantás a kapu felé."],
-    ["box dark",3,59,45,"A vacsora óta egy szót sem váltottunk."],
-    ["box dark",51,80,46,"Egy pillanatra azt hittem, elindul felém."],
-    ["box dark",60,91,37,"Nem mozdult."]
+  [
+    ["box dark",65,1,33,"Eddig méreg volt nekem Lilly. Most ő tűnt az egyetlen szövetségesemnek."],
+    ["br",2,2,30,"Éljetek megbánás nélkül."],
+    ["long",48,35,49,"Ne hagyjátok, hogy bánat nehezítse a szíveteket."],
+    ["west",42,48,36,"Békítsd meg a családunkat, anyám."],
+    ["long",38,60,42,"Liona és én… mindketten meg akarjuk ismerni őket."],
+    ["west long",48,78,50,"Bárcsak én is láthatnám veled a jeges tundrát, anyám!"]
   ],
-  [ // 22. oldal
-    ["tr",45,20,52,"Felség, készen állunk az indulásra."],
-    ["tl",3,29,39,"Köszönöm, Clarisse."],
-    ["box dark",3,60,55,"Martin még egyszer átölelte a testvéreit."],
-    ["box dark",3,82,41,"Clarisse Cox, az elit gárda egyetlen női kardforgatója."],
-    ["box dark",51,85,46,"Lance Selavir mellett aprónak tűnt. De gyorsabb volt egy nefilinnél is."]
+  [
+    ["box dark",3,2,29,"Még egy csók…"],
+    ["box dark",62,39,35,"…mindkettőjüknek."],
+    ["box dark",58,51,39,"A kék selyemkendőm mögül a kaput kerestem."],
+    ["box dark",3,66,44,"Az átkozott vacsora óta egy szót sem váltottunk."],
+    ["box dark",3,75,60,"Se búcsúcsók, se suttogás a hálószobában. A csend fala Limpia bástyáinál is magasabb volt."],
+    ["box dark",2,86,24,"Mintha megingott volna."],
+    ["box dark",74,91,24,"Nem mozdult."]
   ],
-  [ // 23. oldal
-    ["east",3,9,39,"Pár óra alatt átérünk a kontinensre?"],
-    ["west",59,34,39,"Fél óra sem kell, és Tél Kikötőjénél járunk."],
-    ["",3,46,52,"Onnan átkelünk a Monstros-szoroson."],
-    ["",44,65,53,"Ma éjjel már Frostában, Hópatak királyságában alszunk."],
-    ["",3,79,41,"Gondolom, nem számítanak ránk."],
-    ["",47,85,51,"Nem. Ezért egy pillanatra sem tágítunk ön mellől."]
+  [
+    ["east",33,2,34,"Felség, készen állunk az indulásra."],
+    ["tl",3,22,33,"Köszönöm, Clarisse."],
+    ["box dark",3,51,39,"Elengedtem a kezüket."],
+    ["box dark",52,50,45,"Martin még egyszer átölelte a testvéreit."],
+    ["box dark",34,62,47,"Clarisse Cox, az elit gárda egyetlen női kardforgatója. Akár egy bosszúálló istenség."],
+    ["box dark",3,87,52,"Lance Selavir mellett aprónak tűnt. De még a nefilineknél is gyorsabb volt."],
+    ["box dark",57,88,41,"Minden lépésében ott volt a halálos pontosság."]
   ],
-  [ // 24. oldal
-    ["box dark",3,29,44,"Felsegítettem Martint a hintóba."],
-    ["box dark",53,47,44,"A kocsis már a bak deszkáihoz láncolta magát a varázserejével."],
-    ["box dark",3,62,47,"Akkor az egyik Harparia hátrakapott."],
-    ["fx white",52,87,42,"Klakk!",-9]
+  [
+    ["west long",32,2,32,"Képesek leszünk pár óra alatt átkelni a kontinensre?"],
+    ["tr long",51,24,46,"Kevesebb mint fél óra, és Tél Kikötőjénél járunk."],
+    ["",3,39,45,"Onnan átszeljük a Monstros-szorost."],
+    ["long",47,53,51,"Mire leszáll az est, már Frosta földjén, Hópatak királyságában hajtjuk álomra a fejünket."],
+    ["",2,59,42,"Feltételezem, nem számítanak ránk."],
+    ["tr long",3,86,46,"Nem. Ezért, úrnőm, az embereim egy pillanatra sem tágítanak ön mellől."]
   ],
-  [ // 25. oldal
-    ["fx white",54,5,39,"Csatt!",-9],
-    ["box dark",3,41,54,"A szememmel sem tudtam követni a kezét."],
-    ["box dark",32,54,28,"A kardja a hüvelyben maradt."],
-    ["box dark",3,66,54,"A Harparia mégis visszahőkölt."],
-    ["box dark",30,92,41,"Aztán elengedtek."]
+  [
+    ["box dark",3,3,30,"Némán bólintottam."],
+    ["box dark",3,33,43,"Felsegítettem Martint a vörös bársonyülésre."],
+    ["box dark",54,54,44,"A kocsis már a bak deszkáihoz láncolta magát a varázserejével."],
+    ["box dark",3,85,39,"Ekkor az egyik Harparia hátrakapott."]
   ],
-  [ // 26. oldal
-    ["box dark",3,23,48,"Az üveghez simultunk. Hol vannak?"],
-    ["box dark",42,54,55,"Aztán megláttam két integető kezet."],
-    ["box dark",3,65,31,"Huszonkét éve anyám is így állt a hóban."],
-    ["box dark",47,90,50,"Most nem fordultam el."]
+  [
+    ["fx white",55,3,35,"Klakk!"],
+    ["box dark",2,30,31,"A mozdulat szelét éreztem. A kezét nem is láttam."],
+    ["box dark",64,40,33,"Egy villanás. Mintha meggörbült volna a tér."],
+    ["box dark",2,65,50,"Ki sem húzta a kardját. A Harparia mégis visszahőkölt."],
+    ["box dark",3,78,39,"Az öregek hátráltak. A madarak megérezték, hogy szabadok."],
+    ["box dark",51,90,46,"Úgy csattogtak a csőrök, mintha csontok törnének."]
   ],
-  [ // 27. oldal
-    ["box dark",3,3,44,"Egyetlen rántásra megbillent a világ."],
-    ["box dark",3,43,47,"Már át is törtük a felhőket."],
-    ["east loud",2,57,29,"Anya!"],
-    ["west",68,67,30,"Itt vagyok."],
-    ["box dark",45,89,52,"Addig öleltem, amíg elcsendesedett."]
+  [
+    ["box dark",3,3,31,"Az üveghez simultunk."],
+    ["box dark",63,24,33,"Hol vannak?"],
+    ["box dark",2,49,26,"Végre megláttuk őket."],
+    ["box dark",3,64,27,"Huszonkét éve anyám is így állt a hóban."],
+    ["box dark",44,91,47,"Most nem fordultam el."]
   ],
-  [ // 28. oldal
-    ["box dark",3,2,37,"Alattunk egyre kisebb lett a város."],
-    ["box dark",45,20,52,"Épp akkora, mint az a bádog babaház…"],
-    ["box dark",3,30,31,"…amit apámtól kaptam kislánykoromban."],
-    ["box dark",3,50,37,"Huszonkét évet hagytam magam mögött."],
-    ["box dark",54,72,43,"Még mindig az ikreket kerestem."],
-    ["box dark",40,90,57,"Pedig már a kaput se láttam."]
+  [
+    ["box dark",2,2,38,"Megbillent a világ. Mind a négy Harparia egyszerre rugaszkodott el."],
+    ["box dark",3,41,45,"A gyomrom a torkomban volt. Már át is törtük a felhőket."],
+    ["box dark",3,55,31,"A hirtelen nyomástól Martin felsírt."],
+    ["box dark",50,91,47,"Addig öleltem, amíg elcsendesedett."]
+  ],
+  [
+    ["box dark",3,3,36,"Limpia egyre zsugorodott alattunk."],
+    ["box dark",49,16,48,"Már csak akkora volt, mint az a bádog babaház…"],
+    ["box dark",3,40,37,"…amit apámtól kaptam kislánykoromban."],
+    ["box dark",64,59,33,"Minden szárnycsapással messzebb kerültem a gyerekeimtől."],
+    ["box dark",3,74,53,"Fojtogatott a gyász. Huszonkét év minden bukása, minden diadala…"],
+    ["box dark",61,88,36,"Már nem tudtam visszatartani a könnyeimet."]
   ]
 ];

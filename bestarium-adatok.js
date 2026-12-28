@@ -122,4 +122,9 @@ const bestarium = [
     text:'Tízezer évvel a Bukás után az emberek még elszigetelt törzsekben éltek. Egy napon egy lény érkezett a világmindenségből, és virágot tett a zöld mezőre. A szirmok közül az első sárkány emelkedett a magasba.',
     note:'A királynő üvöltése bejárta a világot. Az emberek egy részében felébredt a szunnyadó varázserő. Ugyanaz a mágia, amelyből új népek és városok születtek, a mélység szörnyetegeit is életre hívta.'
   }
+,
+  {"id":"rubybeetle","name":"Rubinszínű rovar","kind":"A vörös festék alapanyaga","text":"A szobalány gyűjti a kertben. Johanna márványmozsárban töri össze a fényes hátú apró bogarakat.","group":"beast","home":"Limpia · a palota kertje","gift":"Rubinvörös festék","note":"A szirmokkal színezett levendulás kenőcsbe nem kerül a rovarokból. Az ujjbegynyi bogarak a hajfestékhez kellenek."},
+  {"id":"petalsprite","name":"A zöld manók","kind":"A virágok gondozói","text":"A pár apró szárnyas lény kettőt csettint, és ismét kifeszülnek a lekókadt szirmok.","group":"mage","home":"Limpia · a palota kertje","gift":"Két csettintés","note":"Egy-egy virág fölött lebegnek, alig nagyobbak a rózsafejeknél."},
+  {"id":"rosegnome","name":"A kék gnóm","kind":"A rózsák ápolója","text":"A fehér szakállú, kék sapkás gnóm érintésére az elhervadt rózsa magához tér.","group":"mage","home":"Limpia · a palota kertje","gift":"Gyógyító érintés","note":"A virágtövek között is elfér. Johanna a lakosztálya ablakából figyeli a kertet."},
+  {"id":"hedgegnawer","name":"A sövényrágó","kind":"A bokrok formálója","text":"A lapos, szürke jószág a fogaival igazít egyenesre minden kiálló ágat.","group":"beast","home":"Limpia · a palota kertje","gift":"Mértani formára rágott sövény","note":"A térdelő szolgáló mellett ülő állat alacsonyabb a nyírott bokroknál. A pázsitot a szolgáló vágja."}
 ];

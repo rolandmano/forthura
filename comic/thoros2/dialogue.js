@@ -1,197 +1,275 @@
-// A buborékok helye és szélessége az oldal százalékában.
 const thoros2Alt = [
-  "A főnix illata. Thoros kezében vörös parfümös üveg. Mögötte lángoló főnix és egy zárt aranysisak.",
-  "A Völgy fölött világít a lebegő palota. Daran házában Thoros a tükre előtt egy apró, aranyfoglalatos fiolát szorít.",
-  "Arany csepp csordul egy lángvörös virág kelyhéből. A főnixkirálynő Lavos vulkánjaira néz. Az egykori lávafolyamokat jég borítja.",
-  "Egy hajómérnök kis csomagot nyújt át Thorosnak a kikötőben. Benne a parfüm. A hajó a háborgó óceánon hánykolódik.",
-  "Egy szőke fiú nekiszalad Thorosnak, majd elsiet a bársonyfüggöny mögé. Thoros visszafordul a tükörhöz. A fiolán arany főnix.",
-  "Thoros a fehér ruhájára fújja a parfümöt. Aranyszínű permet száll fel. Kilép a fényárban úszó terembe.",
-  "A csillárok alatt Thoros átvág a vendégseregen. Pecsételt levél cserél gazdát, a márványra bor ömlött.",
-  "Egy bíborruhás úr aranyat vizsgál. Egy öreg mágus kezét szolga támasztja meg. Egy nefilin és egy katona felkapja a fejét. Thoros figyel.",
-  "A vendégek megfordulnak Thoros után. Daran Gialsik ezüst- és aranyszínű párnákon ül. Lila köpenyén hímzett aranykehely.",
-  "Thoros meghajol Daran előtt. Mosolyogva bemutatkozik. Daran elbocsátó mozdulata félúton megáll.",
-  "Daran felismeri a parfümöt. Feláll, és gyanakodva néz le Thorosra. Thoros előveszi a kiürült fiolát.",
-  "Daran elkéri a fiolát. Thoros a tenyerébe helyezi. A kereskedő a csillárok fénye felé emeli az üvegcsét.",
-  "Daran közelebb lép. A fehér lepel lehull, a kapocs a levegőbe pattan. A vendégek összesúgnak. Daran árnyéka Thorosra vetül.",
-  "Daran a hajánál fogva hátrafeszíti Thoros fejét. A sárga szemben megcsillan a fény. A kereskedő kémkedéssel vádolja.",
-  "Daran megragadja Thoros csuklóját. A nagyteremből egy lila selyemmel bélelt szobába vezeti. Thoros lesüti a szemét.",
-  "Egy aranytallér a kisfiú tenyerében. A gyerek a bezárt árvaház előtt áll az esőben. A jelenben Daran félbeszakítja Thorost.",
-  "Thoros lehunyja a szemét. Holden Thodor kék tekintetét idézi fel. Daran hangja szakítja félbe az emléket.",
-  "Felborul egy borospohár. Thoros lehunyja a szemét, ujjai fehér selymet markolnak. Szent Meredy képe a repedt üvegablakon.",
-  "Egy elhagyott lant fekszik a teremben. A vendégek menekülnek. Thoros az ajtó felé kapja a fejét. A lila függöny résében aranypáncél villan.",
-  "Aranykesztyűs kéz markol Daran vállába. A katona a szőnyegre hajítja a borkereskedőt, majd tőrt ránt.",
-  "A katona Daran kilétét kérdezi. A borkereskedő feltartja a kezét a tőr láttán. A sisakos alak Thoroshoz fordul.",
-  "Daran rémülten várja a választ. Thoros a zúzódásaira és a vérfoltra néz. Lassan megrázza a fejét. Egyetlen pengevillanás.",
-  "Daran mozdulatlan keze mellett ott az üres fiola. Thoros könnyes szemmel néz fel. Az aranykatona nem veszi le a sisakját. Kimegy, és magára hagyja Thorost."
+  "A főnix illata. Thoros, a vörös fiola és a zárt aranysisak.",
+  "A lebegő palota alatt Daran háza fényárban úszik. Thoros a tükör előtt szorongat egy vörös üvegcsét.",
+  "A Tűztölcsér kelyhében arany csepp csillan. A főnixkirálynő alatt még izzik Lavos. A hegyeket aztán jég borítja.",
+  "A kikötőben a hajómérnök kis csomagot nyújt át Thorosnak. A dobozban aranyba foglalt fiola lapul. A hajót elnyelik a hullámok.",
+  "A tükör előtt egy kék ruhás, szőke fiú ütközik Thoros vállának. Hátra sem néz. Thoros visszafordul a tükörhöz.",
+  "Aranyszínű permet hull a fehér ruhára. Thoros félrehajtja a függönyt, és a vendégek közé lép.",
+  "A márványpadló felett lila füst kavarog. Követek, katonák és mágusok gyűltek össze a borkereskedő házában.",
+  "Thoros átvág a termen. Saruja a ragacsos kövön cuppan. A gyümölcs és a bor mellett füstölő ég. A zenészek mögött függöny zárul össze.",
+  "A bíborruhás úr az állánál fogva vizsgálja a szolgát. Az agg mágus csuklóját megtámasztják. Egy festett ajkú férfi a hímzést érinti. Az ősz nemes mosolyog.",
+  "Egy katona dobol a párnán. Aranygyűrűs kéz simul egy hátra. A kék bőrű nefilin a bársonyt markolja. A vendégek Thoros után fordulnak.",
+  "Daran Gialsik ezüst- és aranyszínű párnákon ül. Nádlevéllel legyezik. A köpenyén hímzett aranykehely.",
+  "Thoros meghajol, de közben Daran szemébe néz. A kereskedő beleszagol a levegőbe.",
+  "Thoros bemutatkozik. Daran elbocsátó mozdulata félúton megáll.",
+  "Daran feláll, és Thoros fölé magasodik. Thoros előveszi a rejtett üveget.",
+  "Thoros Daran kérges tenyerébe helyezi az üveget. Daran a fény felé emeli.",
+  "Daran a fiolán át néz a fénybe. Thoros feleletére hirtelen magához rántja.",
+  "Kipattan a kapocs. A fehér lepel a márványra hull. A vendégek összesúgnak.",
+  "Daran mosolya eltűnik. Belemarkol Thoros hajába, és hátrarántja a fejét.",
+  "Daran a sárga szem láttán Uther kémjét gyanítja Thorosban. Thoros hangja elcsuklik.",
+  "Daran elengedi Thoros haját, majd a csuklóját fogva a lila függöny mögé vezeti.",
+  "A lila köpeny a szőnyegre csúszik. Daran a széles ágyhoz szorítja Thorost.",
+  "Thoros felidézi a lopott aranytallért. Ötévesen egyedül marad az árvaház bezárt kapuja előtt.",
+  "Daran félbeszakítja Thorost. A lehunyt szem mögött felvillan Holden arca a Sárpatak utcai szobában.",
+  "Daran Thoros nevét kérdezi. Az üres üveg a szőnyegen hever. Daran ütésre emeli a kezét.",
+  "Holden emléke elmosódik. Thoros keze megmerevedik a selymen. A pohár felborul.",
+  "Thoros a férfi karjához nyúl. Újabb ütés csattan. Thoros száján vér, a könnyein át Szent Meredy képét látjuk.",
+  "A lant a kövön hever. Pohár törik. A vendégek menekülnek. Thoros az ajtó felé néz.",
+  "Aranypáncélos alak lép ki a függöny árnyékából. Kesztyűs keze Daran vállára zárul.",
+  "A katona lerántja Darant, és a kemény padlóhoz vágja. A zárt sisak a borkereskedő fölé hajol.",
+  "A katona tőrt ránt. Daran feltartja a kezét. A zárt sisak Thoros felé fordul.",
+  "Thoros Daran szemébe néz. Aztán a lepedőre pillant. Némán megrázza a fejét.",
+  "A penge felvillan. A vér a vértre és a selyemre fröccsen. A földön Daran mozdulatlan keze mellett ott az üres fiola.",
+  "Thoros felnéz. A rostély zárva marad. A katona kiviharzik a szobából. Thoros egyedül marad Daran holttestével."
 ];
 
 const thoros2Lettering = [
-  [],
-  [ // 1. oldal
-    ["box",3,2,43,"Limpia, a Völgy.<br>2210, a második nyár."],
-    ["box dark",53,17,44,"A bársonyon át is hallottam, hogy odakint már áll a bál."],
-    ["box dark",3,29,33,"Az ujjaim görcsbe álltak az üvegen."],
-    ["box dark",63,44,34,"Ennyi maradt."],
-    ["box dark",3,58,37,"Egyetlen estére elég Tűztölcsér."],
-    ["box dark",48,89,49,"Holnap már aranyért se kapnék egy cseppet sem."]
+  [ // Borító
+
   ],
-  [ // 2. oldal
-    ["box dark",3,18,38,"A virág kelyhéből sajtolták az olajat."],
-    ["box dark",47,31,50,"Valaha csak a főnixkirálynők viselhették ezt az illatot."],
-    ["box dark",45,53,52,"Azt mondják, a legmakacsabb férfit is térdre kényszerítette."],
-    ["box dark",3,66,47,"Aztán jégbe fagyott Lavos."],
-    ["box dark",51,86,46,"A vulkánok tövében egyetlen szál Tűztölcsér sem maradt."]
+  [ // 1
+    ["box dark",3,2,44,"Völgy, Limpia birodalma.<br>A forradalom után 2210-ben, a második nyáron."],
+    ["box dark",55,44,42,"A vastag bársonyon át is hallottam, hogy odakint már áll a bál."],
+    ["box dark",3,56,34,"Görcsbe álltak az ujjaim."],
+    ["box dark",3,83,46,"Ennyi Tűztölcsérem maradt."],
+    ["box dark",55,92,42,"Egyetlen estére elég."]
   ],
-  [ // 3. oldal
-    ["box dark",3,25,36,"Egy hajómérnöktől kaptam."],
-    ["box dark",46,36,51,"Ha kikötött a hajója, mindig felkeresett. Felejteni járt hozzám."],
-    ["box dark",3,49,32,"Ez volt az utolsó ajándéka."],
-    ["box dark",59,81,38,"Aztán elnyelte az óceán."]
+  [ // 2
+    ["box dark",3,3,39,"A virág kelyhéből sajtolták az olajat."],
+    ["box dark",42,29,35,"Valaha csak a főnixkirálynők viselhették ezt az illatot."],
+    ["box dark",3,55,46,"Azt beszélték, a legmakacsabb férfit is térdre kényszerítette."],
+    ["box dark",3,70,42,"Aztán jégbe fagyott Lavos, a vulkánok birodalma."],
+    ["box dark",53,88,44,"A Tűztölcsér kihalt. Többé egy csepp sem készül belőle."]
   ],
-  [ // 4. oldal
-    ["tr",48,19,32,"Vigyázz már!"],
-    ["box dark",3,32,34,"Még gyerek volt."],
-    ["box dark",53,59,44,"Utánafordultam. Már el is tűnt."],
-    ["box dark",3,77,32,"Megforgattam az üveget."],
-    ["box dark",57,89,40,"Az arany főnix szinte égette a tenyerem."]
+  [ // 3
+    ["box dark",3,1,54,"Egy hajómérnöktől kaptam."],
+    ["box dark",39,32,58,"Évek óta ismertem. Valahányszor kikötött a hajója, eljött hozzám felejteni."],
+    ["box dark",3,59,44,"Ez volt az utolsó ajándéka."],
+    ["box dark",3,70,37,"Aztán elnyelte az óceán."],
+    ["box dark",49,89,48,"Csak a legkülönlegesebb estéken vettem elő a fiolát."]
   ],
-  [ // 5. oldal
-    ["fx white",3,14,33,"Psszt!",-8],
-    ["box dark",46,19,51,"A leplemre fújtam belőle."],
-    ["box dark",3,29,30,"A maradékot a bőrömre."],
-    ["box dark",53,47,44,"Forró volt. Fűszeres. Könyörtelen."],
-    ["box dark",55,59,42,"A legjobb fegyveremet most használtam el."],
-    ["box dark",47,90,50,"„Este több aranyam lesz. Akkor majd eszem.”"]
+  [ // 4
+    ["br",49,2,27,"Vigyázz már!"],
+    ["box dark",3,26,44,"Olyan törékeny volt, olyan fehér. A lélegzetem is elállt."],
+    ["box dark",3,59,34,"Még gyerek volt."],
+    ["box dark",64,57,33,"Hátra se nézett."],
+    ["box dark",3,86,43,"Megforgattam az üveget. Az arany főnix szinte égette a tenyerem."]
   ],
-  [ // 6. oldal
-    ["box dark",3,3,44,"Daran Gialsik jól megválogatta a vendégeit."],
-    ["box dark",3,48,54,"A fél királyi udvar itt volt. Meg a külföldi követek, mágusok, katonák."],
-    ["box dark",3,87,43,"Daran minden kehely bor mögött új piacot látott."],
-    ["fx white",55,84,38,"Cupp.",-9]
+  [ // 5
+    ["fx white",4,5,28,"Psszt!",-7],
+    ["box dark",3,20,38,"A lepelruhámra fújtam belőle."],
+    ["box dark",61,35,36,"A maradékot a simára borotvált mellkasomra."],
+    ["box dark",57,51,40,"Forró volt, fűszeres és könyörtelen."],
+    ["box dark",3,68,33,"Ez volt a fegyverem. Ettől tűntem ki a többi szajha közül."],
+    ["box dark",54,88,43,"„Este több aranyam lesz. Akkor majd eszem.”"]
   ],
-  [ // 7. oldal
-    ["box dark",3,2,30,"Én is ismertem a vendégeket."],
-    ["box dark",48,16,49,"Egy pillantás. Ennyi kellett, hogy tudjam, ki fizet jól."],
-    ["box dark",3,26,26,"Kihez kell türelem."],
-    ["box dark",53,39,44,"Ki az, aki csak beszélni akar, amíg el nem sírja magát."],
-    ["box dark",3,60,45,"És kitől kell félni."],
-    ["box dark",54,89,43,"Aztán valami megváltozott."]
+  [ // 6
+    ["box dark",3,3,46,"Daran Gialsik gondosan megválogatta a vendégeit."],
+    ["box dark",47,47,50,"Itt volt a királyi udvar színe-java. A legtöbben külföldi nemesek voltak."],
+    ["box dark",3,59,46,"Mágusok és halandók. Követek, katonák."],
+    ["box dark",51,90,47,"Daran minden kehely borral új piacot és befolyást keresett."]
   ],
-  [ // 8. oldal
-    ["box dark",3,3,36,"Először a katona fordult utánam."],
-    ["box dark",57,21,40,"Aztán az egész terem."],
-    ["box dark",3,52,43,"A terem végében hatan lesték egyetlen ember kívánságát."],
-    ["box",48,69,49,"Daran Gialsik, a borkereskedő."],
-    ["box dark",53,88,44,"Ő beérte azzal, hogy nézzen. Mindig."]
+  [ // 7
+    ["box dark",3,2,52,"Némelyik szolga meztelenül hordta a tálcát. Másokon áttetsző fehér lepel volt."],
+    ["box dark",3,38,51,"Amit elrejtettem, az jobban izgatta őket."],
+    ["fx white",70,25,25,"Cupp!",-7],
+    ["box dark",3,51,51,"Térdig ért az ábrándfüst. A kő ragadt a bortól és a testnedvektől."],
+    ["box dark",61,54,36,"Izzadság, édes gyümölcs és keserű lidércbor szaga fojtogatott."],
+    ["box dark",3,90,51,"A bársony mögé újabb szolgát rántottak be."],
+    ["box dark",58,90,39,"A nyögéseket a zene sem tudta elnyomni."]
   ],
-  [ // 9. oldal
-    ["box dark",44,15,53,"Meghajoltam. A szemem végig rajta tartottam."],
-    ["east",3,32,36,"Mit szeretnél, kedvesem?"],
-    ["west",62,60,36,"Méltóképpen bemutatkozni az est urának."],
-    ["",3,79,31,"Megtörtént…"],
-    ["box dark",55,89,42,"Már intett, hogy menjek."]
+  [ // 8
+    ["box dark",3,20,42,"Egy pillantásból tudtam, ki fizet jól."],
+    ["box dark",51,21,46,"Ki méreget úgy, mint lovat a vásárban."],
+    ["box dark",3,60,41,"Kihez kell türelem."],
+    ["box dark",52,56,45,"A női ruhás férfi meg se moccant. Csak szaporábban lélegzett."],
+    ["box dark",3,89,46,"Ki az, aki csak beszélni akar, aztán elsírja magát."],
+    ["box dark",53,89,44,"Az ősz nemes a csók után már a magáénak hitte a fiút."]
   ],
-  [ // 10. oldal
-    ["box dark",3,13,39,"Aztán szagot fogott."],
-    ["west",48,24,49,"Honnan szerzett egy magadfajta szajha Tűztölcsért?"],
-    ["tr",42,55,36,"Ajándék."],
-    ["tr",3,88,60,"Az utolsó cseppeket öntöttem magamra."]
+  [ // 9
+    ["box dark",3,22,32,"És ki erőszakos."],
+    ["box dark",53,20,44,"Még gyerekeket is adtak nekik."],
+    ["box dark",66,29,31,"A katona még hozzá sem ért az előtte térdelő fiúhoz."],
+    ["box dark",64,43,33,"A nefilin a bársonyt markolta."],
+    ["box dark",3,72,35,"Túl hangosan nevettek. Túl lassan mozdultak."],
+    ["box dark",54,89,43,"Ahogy elsétáltam előttük, egyszerre mindenki engem nézett."]
   ],
-  [ // 11. oldal
-    ["east",3,15,37,"Megérinthetem?"],
-    ["box dark",53,31,44,"Most először hallottam kérni."],
-    ["",3,46,34,"A Főnix Királyság hagyatéka…"],
-    ["tl",3,82,52,"Tudod te, hogy a királynők illatát hordod a bőrödön?"],
-    ["tr",59,89,38,"Tudom, nemes uram."]
+  [ // 10
+    ["box dark",3,2,39,"A terem végében ott trónolt a házigazda."],
+    ["box dark",57,20,40,"Daran Gialsik, a borkereskedő."],
+    ["box dark",3,49,39,"Hat fiú leste minden rezdülését. Az egyik a lábát gyúrta, a másik legyezte."],
+    ["box dark",3,89,45,"A harmadik hátán tálca. Rajta bor és fekete szőlő."],
+    ["box dark",54,90,43,"Daran máskor beérte azzal, hogy nézzen."]
   ],
-  [ // 12. oldal
-    ["tl",43,15,54,"Kár lenne a többi vendégre pazarolni ezt a luxust."],
-    ["box dark",3,37,43,"Egy mozdulat. A leplem a földre hullott."],
-    ["box dark",48,58,49,"Zúgott a terem a suttogástól."],
-    ["",3,69,28,"Gyönyörű…"],
-    ["",3,81,39,"Dolgoztál már nekem?"],
-    ["tl",53,91,44,"Még soha, uram."]
+  [ // 11
+    ["box dark",3,26,44,"Meghajoltam. A szemem végig rajta tartottam."],
+    ["box dark",55,58,42,"Ő volt a legveszélyesebb."],
+    ["box dark",3,58,44,"Megnyalta a szája szélét, és mélyet szippantott."],
+    ["west",55,77,41,"Mit szeretnél, kedvesem?"]
   ],
-  [ // 13. oldal
-    ["tl",3,21,45,"Egymillió közül is felismernélek."],
-    ["",51,23,46,"Mintha maguk a Bajnokok alkottak volna…"],
-    ["",3,35,31,"Sárga szemek…"],
-    ["west",49,53,49,"Ki vagy te, fiú? Uther kémje?"],
-    ["",3,68,35,"Egy Lurthea-fattyú? Vagy valami isteni korcs?"],
-    ["tl",58,81,39,"Nem… Én csak egy fiú vagyok Sárospatak utcáiról."]
+  [ // 12
+    ["east",3,7,47,"Méltóképpen bemutatkozni az est urának."],
+    ["west",62,37,34,"Megtörtént…"],
+    ["box dark",63,55,33,"Már intett, hogy menjek."],
+    ["box dark",3,86,40,"Aztán szagot fogott."]
   ],
-  [ // 14. oldal
-    ["box dark",3,15,45,"A csókja után keserű lidércbort éreztem a számban."],
-    ["box dark",49,39,48,"A függöny mögött egyszerre csend lett."],
-    ["east",2,52,40,"Túl ravasz vagy te. Eddig senkinek se sikerült idecsalnia."],
-    ["",54,66,44,"Mióta vagy szajha?"],
-    ["west",55,88,42,"Gyerekkorom óta."]
+  [ // 13
+    ["box dark",3,2,42,"Úgy szimatolt, mint egy vadállat."],
+    ["tl",54,35,43,"Honnan szerzett egy magadfajta szajha Tűztölcsért?"],
+    ["east",40,68,26,"Ajándék."],
+    ["tr",54,89,43,"Az utolsó cseppeket öntöttem magamra."]
   ],
-  [ // 15. oldal
-    ["",3,2,34,"A családomat sosem ismertem."],
-    ["",54,23,43,"Ötévesen elloptam egy aranytallért."],
-    ["",3,49,38,"Kitettek érte az árvaházból."],
-    ["tl",3,77,32,"Azóta…"],
-    ["box dark",46,90,51,"Nem hagyta, hogy befejezzem."]
+  [ // 14
+    ["west",57,8,38,"Megérinthetem?"],
+    ["box dark",3,35,40,"Most először hallottam kérni."],
+    ["tl",4,82,44,"A Főnix Királyság hagyatéka…"],
+    ["",55,86,41,"Egy elfeledett, misztikus kincs."]
   ],
-  [ // 16. oldal
-    ["box dark",3,3,28,"Lehunytam a szemem."],
-    ["box dark",50,21,47,"És megint azt a katonát láttam."],
-    ["box dark",3,32,28,"Holden Thodort."],
-    ["box dark",3,53,43,"Tizennégy év alatt senki sem nézett úgy rám, ahogy ő."],
-    ["box dark",72,32,25,"Talán már a nevemet is elfelejtette."],
-    ["box dark",49,56,48,"És én mégis hű akartam maradni hozzá."],
-    ["",52,69,46,"Mintha a főnix tüzével hálnék. Megjutalmazlak érte."],
-    ["",3,82,22,"A neved?"],
-    ["tl",37,89,45,"Thoros Berendik."]
+  [ // 15
+    ["west long",61,5,36,"Tudod egyáltalán, fiú, hogy a királynők illatát hordod a bőrödön?"],
+    ["tr",51,51,41,"Tudom, nemes uram."],
+    ["box dark",3,83,44,"Daran híres volt az önmegtartóztatásáról."],
+    ["box dark",50,93,47,"Engem mégis magához rántott."]
   ],
-  [ // 17. oldal
-    ["loud",3,2,43,"Nézz rám!"],
-    ["box dark",56,15,41,"Menekülni akartam. Nem mozdult a lábam."],
-    ["box dark",3,27,42,"Kértem, hogy hagyja abba."],
-    ["box dark",68,39,29,"Csak nevetett."],
-    ["box dark",56,50,41,"Megerőszakolt."],
-    ["fx white",3,60,37,"Csatt!",-9],
-    ["box dark",3,73,28,"Vér ízét éreztem."],
-    ["box dark",53,88,44,"Szent Meredy, kérlek… legyen már vége."]
+  [ // 16
+    ["west long",51,5,46,"Kár lenne a többi vendégre pazarolni ezt a luxust."],
+    ["box dark",3,47,40,"Egyetlen mozdulat. A leplem a földre hullott."],
+    ["box dark",53,57,44,"Meztelenül álltam a terem közepén."],
+    ["box dark",3,76,48,"Égetett a tekintetük. A többi szajha féltékenyen összesúgott."]
   ],
-  [ // 18. oldal
-    ["box dark",3,2,42,"Valami hiányzott."],
-    ["box dark",53,21,44,"Elhallgatott a zene."],
-    ["fx white",3,33,33,"Csörr!",-9],
-    ["box dark",3,53,47,"Acél csattant. Valaki sikított."],
-    ["box dark",65,66,32,"Daran nem hallotta."],
-    ["box dark",3,88,35,"Én igen."]
+  [ // 17
+    ["west long",52,3,45,"Gyönyörű… Talán a legszebb teremtés, akit valaha láttam."],
+    ["west",55,18,42,"Dolgoztál már nekem?"],
+    ["",4,48.5,36,"Még soha, uram."],
+    ["",52,46,45,"Hiszek neked. Téged egymillió közül is felismernélek."],
+    ["tl",3,81,46,"Mintha maguk a Bajnokok alkottak volna…"]
   ],
-  [ // 19. oldal
-    ["loud",3,18,47,"Enyém a tűz!"],
-    ["fx white",56,32,40,"Reccs!",9],
-    ["fx",3,64,39,"Puff!",-9],
-    ["fx white",4,89,43,"Sssing!",-8]
+  [ // 18
+    ["",3,2,28,"Sárga szemek…"],
+    ["east",3,22,32,"Ki vagy te, fiú? Egy besúgó?"],
+    ["west",67,43,30,"Uther kémje?"],
+    ["",34,51,63,"Egy Lurthea-fattyú vagy valami isteni korcs?"],
+    ["east",3,71,23,"Nem…"],
+    ["east long",3,82,48,"Én… én csak egy fiú vagyok Sárospatak utcáiról."]
   ],
-  [ // 20. oldal
-    ["east",3,4,36,"Te vagy Daran Gialsik?"],
-    ["loud",57,15,40,"Válaszolj!"],
-    ["",57,27,31,"Nem!"],
-    ["tr",3,44,47,"Én… én csak vendég vagyok!"],
-    ["west",64,59,33,"Igazat mond?"],
-    ["box dark",3,77,43,"A rostély mögül gépiesen szólt a hang."]
+  [ // 19
+    ["box dark",62,12,35,"Engedett a szorítása."],
+    ["box dark",3,23,36,"Végignyalta a nyakam, aztán durván megcsókolt."],
+    ["box dark",61,50,36,"Émelyegtem a lidércbortól és a parfümtől."],
+    ["box dark",54,66,43,"Mögöttünk újra fellángolt a mulatság."],
+    ["box dark",3,89,46,"A lila és vörös selymek mögött fojtogató csend volt."]
   ],
-  [ // 21. oldal
-    ["box dark",3,16,50,"Most ő kapkodott levegő után. Pont úgy, mint az előbb én."],
-    ["box dark",62,32,35,"A bőrömön még ott volt az ujjai nyoma."],
-    ["box dark",3,46,38,"A lepedőn a vérem."],
-    ["box dark",61,57,36,"Nem szóltam."],
-    ["box dark",48,71,49,"Lassan megráztam a fejem."],
-    ["box dark",3,89,49,"A katona elvágta a torkát."]
+  [ // 20
+    ["west",53,7,42,"Mióta vagy szajha?"],
+    ["box dark",3,54,50,"A széles ágyra kényszerített."],
+    ["east long",3,65,47,"Láttam a szemedben. Ravaszabb vagy a többinél. Túl megfontolt."],
+    ["east long",3,82,47,"Senki sem volt még képes arra, hogy így idecsaljon magához."]
   ],
-  [ // 22. oldal
-    ["box dark",3,2,43,"A vér szaga elnyomta a Tűztölcsért."],
-    ["box dark",3,22,30,"Kérlek, vedd le a sisakod."],
-    ["box dark",61,31,36,"Hadd lássam, hogy te vagy az, Holden."],
-    ["box dark",3,42,37,"Ölelj át. Vigyél el innen."],
-    ["box dark",47,61,50,"A sisak a helyén maradt."],
-    ["box dark",51,85,46,"Rám se nézett."],
-    ["box dark",39,92,58,"Ketten maradtunk. Én és a halott."]
+  [ // 21
+    ["east",3,4,41,"Gyerekkorom óta…"],
+    ["east",3,15,42,"A családomat sosem ismertem."],
+    ["",3,46,37,"Ötévesen kitettek az árvaházból,"],
+    ["",54,58,43,"mert elloptam egy aranytallért."],
+    ["",3,85,23,"Azóta…"]
+  ],
+  [ // 22
+    ["box dark",54,5,41,"Az ujja az ajkamra simult."],
+    ["box dark",56,18,41,"Korgott a gyomrom az éhségtől. Őt nem zavarta."],
+    ["box dark",3,36,27,"Lehunytam a szemem."],
+    ["box dark",3,55,35,"Minden rám erőltetett csók mögött az ő arcát kerestem."],
+    ["box dark",3,67,34,"Holden Thodorét."],
+    ["box dark",3,87,49,"Abba kapaszkodtam, ahogy akkor rám nézett. Ahogy előtte még senki."]
+  ],
+  [ // 23
+    ["west long",56,5,41,"Olyan, mintha a főnix tüzével hálnék."],
+    ["west",54,18,43,"Ezért búsásan megjutalmazlak…"],
+    ["",3,34,37,"Mi is a neved, fiú?"],
+    ["east",6,57.4,32,"Thoros Berendik."],
+    ["east",31,65,24,"Thoros… megkapod a jussod."],
+    ["box dark",51,79.5,45,"Megpofozott, mintha csak játszana."],
+    ["tr",39,89.5,58,"Most pedig meg foglak baszni, és azt akarom, hogy végig a szemembe nézz."]
+  ],
+  [ // 24
+    ["box dark",3,3,44,"Talán már a nevemet is elfelejtette."],
+    ["box dark",54,19,43,"És én mégis hű akartam maradni hozzá. Tizennégy év alatt először."],
+    ["box dark",3,51,40,"Futni akartam. A tagjaim ólomból voltak."],
+    ["box dark",54,52,43,"Levegőt sem kaptam. Daran megerőszakolt."],
+    ["loud",3,63,48,"Finom! Jaj, de finom!"],
+    ["loud",56,69,41,"Nézz rám, te kurva!"],
+    ["",67,82,26,"Kérlek…"],
+    ["box dark",3,93,51,"Felsikoltottam. Ő csak nevetett."]
+  ],
+  [ // 25
+    ["loud",3,2,38,"Enyém a főnixszuka!"],
+    ["box dark",56,16,41,"Megsimítottam a karját. Eddig mindig segített."],
+    ["box dark",3,46,33,"Most hiába. Majd szétszakadtam."],
+    ["loud",63,31,33,"Nézz rám!"],
+    ["fx white",4,55,27,"Csatt!",-7],
+    ["box dark",3,63,42,"Vasízű volt a vér."],
+    ["box dark",59,83,38,"Szent Meredy, kérlek… Legyen már vége."]
+  ],
+  [ // 26
+    ["box dark",3,3,39,"Valami megváltozott."],
+    ["fx white",64,15,32,"Csörr!",-7],
+    ["box dark",3,27,37,"Elhallgatott a zene."],
+    ["box dark",50,58,47,"Acél csattant. Valaki sikított."],
+    ["box dark",3,72,31,"Daran semmit sem vett észre."],
+    ["box dark",3,89,29,"Én hallottam."]
+  ],
+  [ // 27
+    ["loud",3,4,53,"Beléd töltöm a magomat!"],
+    ["loud",56,15,41,"Enyém a tűz!"],
+    ["box dark",61,53,36,"A lila selyem mögül egy aranykatona lépett elő."],
+    ["box dark",3,93,47,"Megragadta Daran vállát."]
+  ],
+  [ // 28
+    ["box dark",3,26,40,"Lerántotta rólam."],
+    ["fx white",3,45,27,"Puff!",-7],
+    ["west",54,74,42,"Te vagy Daran Gialsik?"],
+    ["west loud",57,87,38,"Válaszolj!"]
+  ],
+  [ // 29
+    ["fx white",4,20,37,"Sssing!",-7],
+    ["east loud",3,34,24,"Nem!"],
+    ["east",3,55,45,"Én… én csak vendég vagyok!"],
+    ["box dark",55,71,42,"Csak a fém hideg csillogását láttam."],
+    ["west",61,80,35,"Igazat mond?"],
+    ["box dark",51,90,46,"Mély, gépies hang szólt a rostély mögül."]
+  ],
+  [ // 30
+    ["box dark",3,3,46,"Most ő kapkodott levegő után. Pont úgy, mint az előbb én."],
+    ["box dark",3,39,40,"A fehér lepedőn a vérem."],
+    ["box dark",53,48,44,"A csípőmön az ujjai lila nyoma."],
+    ["box dark",3,64,40,"A könnyem sója a vér ízével keveredett."],
+    ["box dark",3,77,32,"Gyűlöltem."],
+    ["box dark",3,88,39,"Nem szóltam. Lassan megráztam a fejem."]
+  ],
+  [ // 31
+    ["box dark",3,3,42,"A katona elvágta a torkát."],
+    ["box dark",3,16,42,"A vér az aranyvértre fröccsent, a selyemre, rám."],
+    ["box dark",56,26,41,"Már nem tudtam, melyik az enyém."],
+    ["fx white",3,43,29,"Puff!",-7],
+    ["box dark",3,72,37,"Daran üveges szeme az enyémbe nézett."],
+    ["box dark",3,84,36,"Mintha Satay démona máris ott állt volna fölötte, hogy benyújtsa a számlát."]
+  ],
+  [ // 32
+    ["box dark",3,3,39,"Vedd le a sisakod. Kérlek."],
+    ["box dark",3,16,37,"Hadd lássam, hogy te vagy az, Holden."],
+    ["box dark",59,39,38,"Ölelj át. Vigyél el innen."],
+    ["box dark",58,51,39,"A sisak a helyén maradt."],
+    ["box dark",3,65,34,"Rám se nézett."],
+    ["box dark",57,79,40,"Nehéz léptekkel kiviharzott."],
+    ["box dark",50,89,47,"Egyedül maradtam a halottal és a kihűlő vér szagával."]
   ]
 ];
