@@ -464,3 +464,18 @@
 [data-issue=lilly3] #key-art{object-position:50% 34%}@media(min-width:741px){[data-issue=lilly3] #key-art{left:auto;width:73%;max-height:49vw;mask-image:linear-gradient(transparent,black 7% 90%,transparent),linear-gradient(90deg,transparent,black 20%);mask-composite:intersect}}@media(max-width:740px){[data-issue=lilly3] #key-art{height:min(73vw,460px)}[data-issue=lilly3] .hero:before{background:linear-gradient(transparent min(51vw,320px),#0b0c1b min(73vw,460px))}}
 [data-issue=lilly3] #page-steps button{min-width:0;width:min(2.2vw,calc((100vw - 245px)/43))}
 @media(max-width:740px){[data-issue=lilly3] #page-steps button{width:4.7vw}}
+
+[data-issue=prixy4] .letter.long:not(.loud){font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+
+[data-issue=prixy5] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=prixy5] .letter.long:is(.tl,.tr)::after{bottom:max(84%,calc(100% - 1.4cqw))}
+[data-issue=prixy5] .letter.long:is(.bl,.br)::after{top:max(84%,calc(100% - 1.4cqw))}
+[data-issue=prixy5] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=prixy5] #key-art{object-position:73% 45%}
+[data-issue=prixy5] #page-steps button{min-width:0;width:min(2.2vw,calc((100vw - 245px)/50))}
+[data-issue=prixy5] #page-steps button:before{width:calc(100% - 2px)}
+@media(max-width:740px){[data-issue=prixy5] #page-steps button{width:4.7vw}}
+
+[data-issue=prixy6] .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+[data-issue=prixy6] #title-art{height:auto;aspect-ratio:auto}
+[data-issue=prixy6] #key-art{object-position:90% center}

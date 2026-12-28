@@ -285,6 +285,10 @@ const cast = [
   [29,"rationmother","Anya és gyermeke","A felső vájatok lakói","Az anya az üres kis tenyeret simogatva ígéri, hogy másnap több lesz a fejadag. Lorena az ő történetüket meséli el a helytartóknak."],
   [29,"rescuer","A féllábú bányász","A társai megmentője","A társait próbálta kimenteni egy mauronik karmai közül. Az egyik lábát elveszítette."],
   [29,"rationelder","Az öreg a gombával","Négy éhes száj","Egyetlen satnya sásnyagomba jutott mára. Az öreg remegő kézzel próbál négy egyforma részt levágni belőle."],
+  [30,"cellrats","A tömlöc patkányai","Égtorony mélyén","Az étel illatára egészen az ezüsttálcáig merészkednek. Flora egyetlen kézmozdulattal elzavarja őket."],
+  [30,"portplayers","A kikötői kártyások","Leonidas asztaltársai","A Fény kikötő füstös kocsmáiban éjszakánként körbeülik az asztalt. Leonidas a kártya minden trükkjét ismeri."],
+  [30,"orderjudges","A Főbírák","Az Ezüst Rend bírái","Prixy úgy véli, hogy a bátyja hiába számítana a Tanács bocsánatára, miután mindenki előtt megalázta a vörös deviánst."],
+  [30,"harbourgulls","A kikötő sirályai","A Fény kikötő madarai","A vitorlák fölött köröznek, amíg Leonidas a hajó oldalát súrolja."],
   [30,"courierboy","A zöld hajú fiú","Flora kiszemeltje","Az apjával érkezik híreket hozni. Flora már azt is megfigyelte, hogy amikor rámosolyog, a fogai olyan fehérek, mint a csiszolt kagyló."],
   [30,"skycourier","A hírvivő","A zöld hajú fiú apja","A fiával jár az Égtoronyba. Mindennap híreket hoznak, és a király kislánya mindennap várja őket."],
   [30,"lightcaptain","A hajóskapitány","A Fény kikötő tanúja","Azon az éjszakán ő fogadta Prixyt a mólón. A lány Leonidast kereste. A kapitánynak kellett elmondania, miért nem jött elé."],
@@ -867,10 +871,60 @@ const lorena2Profiles={
 };
 
 const prixy5Profiles={
-  prixy:{role:'Égtorony foglya',bio:'A fénycsíkokból próbálja kiszámolni, hány hete raboskodik. Éjszakánként a két fióka a karjába bújik, ő pedig Flora lépteit lesi.'},
-  sailor:{name:'Leonidas Darington',role:'A Fény kikötő hajósfiúja',bio:'Reggelente hajót súrolt, éjjel a kocsmákban kártyázott. Aztán egy délután letette a kefét, és odalépett a lányhoz, aki napok óta egyetlen hajót sem talált elég szépnek.'},
-  flora:{role:'A Saskirály lánya',bio:'Titokban vizet és kenyeret visz Prixynek. Ma a szerelemről akar hallani, de a toronyból elindult sereg sorsa sem hagyja nyugodni.'},
-  eaglewarden:{role:'A vérmágia ismerője',bio:'A vasrácson vízként jut át. Soras törvényeire hivatkozik, amikor Prixy számon kéri rajta a tiltott mágiát.'}
+  "prixy": {
+    "role": "Égtorony foglya",
+    "bio": "A fénycsíkokból próbálja kiszámolni, hány hete raboskodik. Éjszakánként a két fióka a karjába bújik, ő pedig Flora lépteit lesi."
+  },
+  "sailor": {
+    "name": "Leonidas Darington",
+    "role": "A Fény kikötő hajósfiúja",
+    "bio": "Reggelente hajót súrolt, éjjel a kocsmákban kártyázott. Aztán egy délután eldobta a kefét, és odalépett a lányhoz, aki napok óta egyetlen hajót sem talált elég szépnek."
+  },
+  "flora": {
+    "role": "A Saskirály lánya",
+    "bio": "Ma a szerelemről akar hallani. Azt is elárulja Prixynek, miért várja úgy a hírvivőt és a fiát. Hazafelé már azon töpreng, visszajöhet-e holnap."
+  },
+  "eaglewarden": {
+    "role": "A vérmágia ismerője",
+    "bio": "A vasrácson vízként jut át. Soras törvényeire hivatkozik, amikor Prixy számon kéri rajta a tiltott mágiát."
+  },
+  "bronzeeagle": {
+    "role": "A két fióka anyja",
+    "bio": "Bal szárnya még mindig lóg, de a lábán már biztosan áll. Először lép oda magától ahhoz, aki éjszakánként melegen tartja a kicsinyeit."
+  },
+  "blueeaglet": {
+    "role": "A zafírkék növendék",
+    "bio": "Pihéi helyén egyre több a fényes toll. Prixynek már erőt kell kifejtenie, ha odébb akarja tenni a szárnyát."
+  },
+  "royaleaglet": {
+    "role": "Az agancsos fióka",
+    "bio": "A halványlila pihék között két apró zöld agancs ágaskodik. Egyre ritkábban hallani a hangját, de ha simogatják az anyját, ő is odafurakodik."
+  },
+  "skytowerguards": {
+    "role": "A felvigyázó kísérete",
+    "bio": "A fekete vértes őr a rács túlsó oldalán marad. A nő intésére benyújt egy kis fémfogót."
+  },
+  "florentos": {
+    "name": "Prixy édesapja",
+    "role": "Prixy apja a Fény kikötőben",
+    "bio": "Lánya sikeres vizsgái után születésnapi ajándékot keres a Fény kikötőben. Napok óta mutogatja neki a szebbnél szebb hajókat."
+  },
+  "rohan": {
+    "role": "Soras királya",
+    "bio": "Flora szerint az apja több száz Vogul egységet küldött a csatatérre. Prixy úgy gondolja, Ahel már csak az ő támogatására számíthat."
+  },
+  "ahel": {
+    "role": "Prixy bátyja",
+    "bio": "Húga a cellában elképzeli, hogyan rendezkedhetett be a templombéli lakosztályában. A kép undorral tölti el, aztán váratlanul megsajnálja a bátyját."
+  },
+  "antleredeagle": {
+    "role": "A király aranysasa",
+    "bio": "A felvigyázó úgy meséli, hogy a párviadalukban ő zúzta össze a bronzsas szárnyát."
+  },
+  "eagleriders": {
+    "role": "A Vogul egységek",
+    "bio": "A király parancsára úton vannak a csatatér felé. Flora attól fél, hogy ha veszítenek, az egész torony odavész."
+  }
 };
 
 const rod5Profiles={
@@ -1091,6 +1145,9 @@ const rod6Profiles={
 };
 
 const prixy6Profiles={
+  florentos:{role:"A kiválasztás emléke",bio:"Prixy a meggyleves illatát az édesanyjához köti. Apja könnyeiről már nem tudja biztosan, mit jelentettek."},
+  uther:{role:"Limpia királya",bio:"A kézcsók emléke azok közé az udvari pillanatok közé tartozik, amelyekben Prixynek uralkodnia kellett az arcán."},
+  rohendar:{role:"A Mágus Tanács Tisztje",bio:"A felvigyázó tekintete előtt Prixynek eszébe jut, milyen érzés volt Rohendar hideg szemébe nézni."},
   "prixy": {
     "role": "Égtorony foglya",
     "bio": "A hetedik kőről lehulló vízcseppekből tudja, mikor jön az őrjárat. Már arra is megtanította magát, hogyan titkolja el, ha valaminek örül."
@@ -1255,4 +1312,18 @@ const lilly4Profiles={
   ginerva:{bio:'Azt suttogják a palotában, hogy a királyné hónapok óta egyedül virraszt. Lillynek erről Johanna új lakosztálya jut az eszébe.'},
   danzoo:{bio:'Olivia szótlan, bátortalan fiúnak látja. Lilly szerint a gyászoló hercegnek valakire lenne szüksége, akivel megoszthatja a trónöröklés terhét.'},
   liona:{bio:'Hilda szerint két perccel előbb született, mint Danzoo. Olivia igazságtalannak tartja, hogy ettől még a fiú örökli a koronát.'}
+};
+
+
+const prixy4Profiles={
+ prixy:{role:"Az Ezüst Rend fogva tartott Főháza",bio:"Még a csizmáját is fegyvernek nézi, amíg rá nem jön, mit őriz a cellatársa. Estére egy gyerek ígéretén múlik, ihat-e végre egy korty vizet."},
+ ahel:{role:"Prixy bátyja",bio:"Gyerekként a végtelen szigetek kalózairól kapott könyvet. Prixy álmában újra ott ül a születésnapi asztalnál."},
+ florentos:{bio:"Ahel születésnapján ők adják át a kalózkönyvet. Prixy ma sem érti, hogyan kerülhették el a figyelmüket fiuk kegyetlenségének jelei."},
+ grandma:{bio:"A vas mögött Prixy hiába próbál emlékbuborékot idézni. Nagyanyja arcát csak egy pillanatig látja, amikor lehunyja a szemét."},
+ sailor:{bio:"Rövid szerelmük emlékébe kapaszkodna Prixy, de a kikötő fényeivel együtt a fiú arca is hamar elmosódik."},
+ peris:{bio:"Az Égikertben ő mondta el Prixynek, hogy az agancsos óriás aranysasnak csak a király lehet a gazdája."},
+ rohan:{bio:"Soras uralkodója Ahellel és Perisszel együtt hagyta magára Prixyt. A kislány, aki fáklyával a rácshoz lopózik, a saját apjáról mesél."},
+ meredy:{bio:"A koromsötétben imbolygó távoli fényt Prixy egy pillanatra Szent Meredy hívásának véli."},
+ antleredeagle:{bio:"A kupolán látott madár jut Prixy eszébe a zöld agancsokról. Csak találgatja, mi közük lehet a fogoly anyához."},
+ skytowerguards:{bio:"A szokásos járőr helyett három vértes érkezik a felvigyázóval. A rácson kívül maradnak. Egyikük Trianhoz küldené a nőt."}
 };

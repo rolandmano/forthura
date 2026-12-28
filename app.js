@@ -80,8 +80,8 @@ const laterIssues={
   pirter:[32,41,45],
   ashrecruits:[31],
   zarauya:[31],
-  sailor:[30,37],
-  antleredeagle:[30,48],
+  grandma:[19],sailor:[19,30,37],
+  antleredeagle:[19,30,48],
   skytowerguards:[30,37,42,46],
   royaleaglet:[30,37],
   blueeaglet:[30,37,42,46],
@@ -116,11 +116,11 @@ const laterIssues={
   anhurt:[21],
   berington:[21,25,26,31,32,38],
   joko:[20],
-  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43,47],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44,47],
+  thomas:[2,5,7,9,10,11,12,13,14,15,18,20,21,24,26,27,29,33,43],uther:[2,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,20,21,22,24,25,27,31,32,33,36,37,38,39,40,44],ginerva:[2,5,9,12,13,14,15,17,18,20,21,24,26,27,33,36,43,47],danzoo:[4,5,9,12,13,15,17,18,20,21,22,24,27,33,36,39,40,43,44,47],
   liona:[5,9,12,15,17,18,20,24,27,33,36,40,43,44,47],martin:[5,9,12,15,17,20,24,27,33,36,43],ponzo:[5,7,12,20,40,43],doctor:[5,9,13,15,17,20,27,33],mothers:[5,9,12,13],guard:[9,12,14,15,17,41,43],silverbird:[5,6],seneca:[7,8,12,18,21,24,29,31],
   lilly:[8,12,13,15,17,18,27,40,41,44,45],mangus:[5,8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
-  prixy:[6,10,14,19,30,32,37,42,46,48],ahel:[6,10,14,19,30,32,37,48],rohendar:[6,10],florentos:[6,10,19,30],
-  divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46,48],noel:[10,32,48],eagleriders:[10,12,14,30,31,32,48],meredy:[5,9,10,13,14,16,21,24,34,40],dolor:[10,14,32,48],
+  prixy:[6,10,14,19,30,32,37,42,46,48],ahel:[6,10,14,19,30,32,37,48],rohendar:[6,10,37],florentos:[6,10,19,30,37],
+  divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46,48],noel:[10,32,48],eagleriders:[10,12,14,30,31,32,48],meredy:[5,9,10,13,14,16,19,21,24,34,40],dolor:[10,14,32,48],
   ered:[11,15,18,32,40],ashlord:[26,31,32,38,41],den:[11,18,21,25,26,31,32,38],holden:[11,14,16,17,21,22,24,25,26,27,31,32,38,45],rod:[11,12,14,17,18,21,24,25,26,31,32,38,45],
   julianna:[12,14,18,21,25,31,38,40,44],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42,48],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
   aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
@@ -136,6 +136,10 @@ laterIssues.danzoo=laterIssues.danzoo.filter(i=>i!==21);
 laterIssues.amethystarmy.unshift(21);
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter,legacy19=false){
+  if(filter===38&&["prixy","divine","flora","blueeaglet","bronzeeagle","eaglewarden","freckledguard","nestshadows","silverseekers","royaleaglet","lightcaptain","sailor","courierboy","skycourier"].includes(id))return 'cast/'+id+'-hetedik67.webp';
+  if(filter===31&&!legacy19&&["prixy","flora","sailor","rohan","ahel","florentos","skycourier","courierboy","lightcaptain","eagleriders","bronzeeagle","blueeaglet","royaleaglet","eaglewarden","skytowerguards","antleredeagle","cellrats","portplayers","orderjudges","harbourgulls"].includes(id))return 'cast/'+id+'-toll49.webp';
+  if(filter===9&&["lilly","mimi","heralda","olivia","mangus","attendant","ered","seneca","walter","senecawolf","fisharmy","horthy","sierra","serpents","frostans","escort","uther","villagers","parents","tavernguards","innkeeper"].includes(id))return 'cast/'+id+'-selyem56.webp';
+  if(filter===20&&['prixy','flora','eaglewarden','bronzeeagle','blueeaglet','royaleaglet','skytowerguards','ahel','peris','rohan','grandma','sailor','florentos'].includes(id))return 'cast/'+id+'-haj45.webp';
   if(filter===13&&["ginerva","peris","danzoo","liona","martin","uther","thomas","ponzo","julianna","rod","ludov","mages","silverfour","woodsmen","dontos","kukorica","loenda","forest","andrua","phoenixqueens","mangus","lilly","olivia","heralda","mimi","vazushi","lance"].includes(id))return 'cast/'+id+'-gyasz55.webp';
   if(filter===14&&["lilly","mangus","ginerva","meredy","akron","aqrobius","ziasz","pholine","tailez","embalmers","swornmother","mothers","septablessing","septajudgment","rainfolk","uther","doctor","labyrinthcourt","thomas","otis","sebastian","colt","heralda","olivia","mimi","danzoo","parents"].includes(id))return 'cast/'+id+'-lilly3.webp';
   if(filter===16&&["danzoo","ginerva","liona","uther","martin","mimi","olivia","heralda","lilly","witness","mangus","ered","foribius","richard","attendant","doctor","thomas","leva"].includes(id))return 'cast/'+id+'-torony62.webp';
@@ -181,7 +185,7 @@ function portraitPath(id,filter,legacy19=false){
     if(id==='thoros')return portraitPath(id,42);
     if(id==='olivia'||id==='liona')return portraitPath(id,19,true);
   }
-  if(filter===43&&id==='prixy')return portraitPath(id,31);
+  if(filter===43&&id==='prixy')return portraitPath(id,31,true);
   if(filter===42&&id==='thoros')return portraitPath(id,27);
   if(filter===42&&id==='lilly')return portraitPath(id,19,true);
   if(filter===41){
@@ -190,7 +194,7 @@ function portraitPath(id,filter,legacy19=false){
     if(['lilly','olivia','liona'].includes(id))return portraitPath(id,19,true);
   }
   if(filter===40&&id==='danzoo')return 'cast/danzoo-40.webp';
-  if(filter===38&&['prixy','sailor','ahel'].includes(id))return portraitPath(id,31);
+  if(filter===38&&['prixy','sailor','ahel'].includes(id))return portraitPath(id,31,true);
   if(filter===37&&["danzoo","liona"].includes(id))return "cast/"+id+"-ginerva7.webp?v=ikrek3";
   if(filter===37&&["ginerva","willem","peter","dansen","throneelder","darkhost","uther","martin","volumber","rhineris","rikard","dregon","radaous","margaret","volguard","lucius","frostnurses"].includes(id))return "cast/"+id+"-ginerva7.webp";
   if(filter===36){
@@ -237,6 +241,7 @@ function portraitPath(id,filter,legacy19=false){
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
 const chapterProfiles={22:rod3Profiles,17:thoros2Profiles,23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles,51:zakuraProfiles};
+chapterProfiles[20]=prixy4Profiles;
 chapterProfiles[15]=rod2Profiles;
 chapterProfiles[25]={
   ginerva:{bio:'Huszonkét éve nem járt Frostában. Az út végén már a katonái előtt is otthonának nevezi a földet, amelynek egyszer hátat fordított.'},
@@ -284,12 +289,12 @@ chapterProfiles[7]={
   rohendar:{bio:'A Mágus Tanács tisztje már távozott. Prixy még a fürdőben is maga előtt látja, amint a csizmája alatt szétroppan a korona.'}
 };
 chapterProfiles[9]={
-  lilly:{bio:'A legkisebb lányát próbálja megnyugtatni a hintóban. Tej faluban a sár lehúzza a drága selyemruháját. Eszébe jut, mit jelentett a szüleinek, ha uraság érkezett a faluba.'},
+  lilly:{bio:'A hintóban három lányával egy padon ül. Mimi hozzá bújik, mellette Olivia, a sarokban Heralda ül. Tej faluban a sár lehúzza a drága selyemruháját. Eszébe jut, mit jelentett a szüleinek, ha uraság érkezett a faluba.'},
   mangus:{bio:'A hintóban felidézi, hogyan harcolt a bátyja mellett Aqraba földjén. Amikor Seneca utolsó szavához ér, elcsuklik a hangja.'},
   seneca:{bio:'Mangus emlékeiben a király fehér farkason vezeti a rohamot. Aranykarddal indul a partról, a párviadalban pedig Walter saját szigonyát fordítja ellene.'},
   walter:{bio:'Mangus elbeszélése szerint a Cápaúr akkor is vissza tudott harapni, amikor Seneca már átdöfte az aranyszigonnyal.'},
   attendant:{bio:'A hintóban Mangus mellett ül. Egy pillanatra találkozik a tekintete Lillyével, de az asszony elfordul. Tej faluban két katona füttyögésére kell táncolnia.'},
-  olivia:{bio:'Senecáról kérdezi az apját. Tej faluban a fogadó egyetlen ágya láttán végleg elfogy a türelme.'},
+  olivia:{bio:'Mimi és Heralda között ülve Senecáról kérdezi az apját. Tej faluban a fogadó egyetlen ágya láttán végleg elfogy a türelme.'},
   heralda:{bio:'Az út elején a cipője ütemesen kopog. A fogadóban már Mimi kapaszkodik belé, amikor Olivia elviharzik.'}
 };
 chapterProfiles[8]={
