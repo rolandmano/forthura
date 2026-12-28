@@ -73,7 +73,7 @@ const issues=[
     lead:'A táskámban elfér egy hajó ára. Reggelre úton lehetnék Shinrába. Ehelyett lopott mellvértben masírozok ezer katona között, hátha valamelyik sisak alatt meglátom Holdent.'},
   {id:'ginerva5', title:'Huszonkét tél', dir:'comic/ginerva5', revision:'?v=ginerva5-fagyalja-v3', fullCover:true, previousPages:[0,1,4,6,8,11,13,17,19,21,22,23,25,28,31,33,35,37,38,40,43,45,47,49,50,52,55,59,61,62,64,65,68,70], text:ginerva5Lettering, alt:ginerva5Alt,
     lead:'A húgom nevetését ezer közül is felismertem volna. Aztán megkérdeztem tőle, hol van apa. Rhineris elfordult, és a trónterem felé indult.'},
-  {id:'marco', title:'A hegy éhsége', dir:'comic/marco', revision:'?v=3', fullCover:true, text:marcoLettering, alt:marcoAlt,
+  {id:'marco', title:'A hegy éhsége', dir:'comic/marco', revision:'?v=ehseg60ugras2', fullCover:true, expandedPages:[0,1,3,5,7,9,10,11,12,14,15,16,18,19,20,22,23,24,25,27,28,29,31,33,35,36,38,40,41,43,44,45,46,47,49,51,53,54,55,57,58,59], text:marcoLettering, alt:marcoAlt,
     previousPages:[0,1,3,4,5,7,9,11,12,13,14,15,17,18,19,21,23,24,25,26,27,28,29,31,33,35,37,38,40,41],
     lead:'Azt mondtam Sierrának, hogy inkább megyek a mauronikok közé, mint még egyszer Jaffarral. Most indulok a mauronikok közé. Jaffarral.'},
   {id:'lorena2', title:'Lakoma a parázson', dir:'comic/lorena2', revision:'?v=2', fullCover:true, text:lorena2Lettering, alt:lorena2Alt,
@@ -86,18 +86,18 @@ const issues=[
     lead:'Amíg odakint csatáztak, a saját fogam kocogását is hallottam. Amikor aztán elcsendesedett a vár, odakúsztam az ajtóhoz. Bárcsak ne néztem volna ki azon a résen.'},
   {id:'ginerva6', title:'A hóba írt eskü', dir:'comic/ginerva6', revision:'?v=ginerva6-hq1', fullCover:true, previousPages:[0,1,2,5,6,7,9,10,12,14,16,17,20,21,22,24,25,27,28,29,31,33,34,36,39,42,44,48,50,54], text:ginerva6Lettering, alt:ginerva6Alt,
     lead:'A fiam az ujjam köré kulcsolta a kezét. Megígértem neki, hogy mindentől megóvom. Akkor még nem tudtam, hányan táboroznak a Jégfolyónál.'},
-  {id:'marco2', title:'Két penge a hamuban', dir:'comic/marco2', revision:'?v=1', text:marco2Lettering, alt:marco2Alt,
-    lead:'Vakond azt mondta, még ő sem lát fel a Labirintusba. Most értem, miért. Ahányszor megállunk, a sötétben valami még lép egyet.'},
+  {id:'marco2', title:'Két penge a hamuban', dir:'comic/marco2', revision:'?v=hamuban46v1', fullCover:true, previousPages:[0,1,3,4,6,7,9,10,12,14,15,17,19,20,21,23,24,26,27,29,30,31,33,34,36,37,38,40,42,44], text:marco2Lettering, alt:marco2Alt,
+    lead:'Vakond félrebillentette a fejét. Hárman álltunk mozdulatlanul az oszlopok között. Valami mégis lépett egyet.'},
   {id:'lorena3', title:'A hegy szívverése', dir:'comic/lorena3', revision:'?v=5', fullCover:true, text:lorena3Lettering, alt:lorena3Alt,
     lead:'Hetven pajzs maradt köztünk. A túloldalon egy asszony a két fiát szorítja. Ha most a pajzsok mögé bújok, többé senki sem hisz nekem.'},
   {id:'ginerva7', title:'A fagy csókja', dir:'comic/ginerva7', revision:'?v=ginerva7-ikrek3', fullCover:true, previousPages:[0,1,2,5,7,9,11,13,15,17,18,20,22,24,26,29,32,33,36,38,40,42,45,49,51,53,57,59,61,63,65,67,69,71,73,76], text:ginerva7Lettering, alt:ginerva7Alt,
     lead:'Nálunk a csatába induló férfiaknak kezet csókolnak az asszonyok. Azt mondják, a csók hazahozza őket. Három napja Dregonnak is kezet csókoltam.'},
   {id:'prixy6', title:'A hetedik kő', dir:'comic/prixy6', revision:'?v=hetedik67v1', fullCover:true, previousPages:[0,1,2,4,6,8,10,11,13,14,16,17,19,22,23,25,26,28,30,32,33,35,37,39,41,43,45,47,49,52,53,55,58,60,62,64], text:prixy6Lettering, alt:prixy6Alt,
     lead:'Ezerkétszáz csepp egy őrjárat. Ma reggel ezerötszázig számoltam. Aztán meghallottam a csizmákat. A mieink sosem sietnek így.'},
-  {id:'rod6', title:'A király kegyelme', dir:'comic/rod6', revision:'?v=2', text:rod6Lettering, alt:rod6Alt,
-    lead:'Az első este közelebb húztam a széket az ágyamhoz, hogy Juliannának legyen hová ülnie. Három napja üres. Ma végre kopogtak.'},
-  {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=5', fullCover:true, text:danzoo5Lettering, alt:danzoo5Alt,
-    lead:'Gunther ott állt a szakadék túloldalán. Amikor leestem, visszatett a párkányra. Apám csak annyit mondott, hogy szelídítsem meg a farkast. Aztán hátat fordított és kisétált a kapun.'},
+  {id:'rod6', title:'A király kegyelme', dir:'comic/rod6', revision:'?v=kegyelem64-hollo', fullCover:true, previousPages:[0,1,6,9,11,14,17,19,21,24,27,30,34,36,39,40,43,44,47,49,51,55,58,60,63], text:rod6Lettering, alt:rod6Alt,
+    lead:'Rod az első este széket húzott az ágya mellé, hogy Juliannának legyen hová ülnie. Három napja üresen állt. Aznap reggel végre kopogtak.'},
+  {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=verem-68a-szem43', previousPages:[0,1,3,7,9,11,14,18,20,23,25,27,29,33,35,36,38,40,41,43,46,47,49,51,52,53,55,57,60,62,63,64,65,67,68], fullCover:true, text:danzoo5Lettering, alt:danzoo5Alt,
+    lead:'A harmadik lépésnél már a sarkam mögött se maradt kő. Gunther azt mondta, nézzek rá. A zakója vállán, az aranyhímzés mellett volt egy porszem.'},
   {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=2', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
     lead:'Az Anya már kérés nélkül is kikészíti nekem a három gyertyát. Ma reggel azt kérdezte, miért nem hozom magammal a lányaimat. Délután Heralda is kérdezett valamit. Mikor mehetünk haza?'},
   {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=2', fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
@@ -463,7 +463,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
+  letteringToggle.hidden=!['danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

@@ -1,34 +1,51 @@
 const marco2Alt = [
-  "Marco két vörös tőrért nyúl a lángoló könyvtár hamujában.",
-  "Marco a szűk kürtőben mászik. Megnézi a tenyerén maradt heget, majd megérinti ezüstmaszkját.",
-  "Marco átfér a sziklarésen. Jaffar rúnája világító szitakötőkre bomlik.",
-  "A három alak eltörpül a bazaltoszlopok között. Kék áram fut át Marco bokáján. Vakond a teret tapogatja le.",
-  "Marco faragást talál a zuzmó alatt. Jaffar fénye szárnyakat rajzol ki a kőből.",
-  "Tizenkét bajnok a domborművön. Az ég katonái Satay lidérceire vetik magukat.",
-  "Marco felnéz egy faragott óriásra. A Titán kiemelkedik a tengerből. Hegyek hasadnak ketté.",
-  "A győztesek megvető tekintete. Lévák őrzik a lebegő városokat. Vakond fölfelé figyel.",
-  "Marco lerázza a port. A csapat elindul. Egy sötét résből valami figyeli őket.",
-  "Karmok szántják végig a bazaltot. Marco hátrafordul. Jaffar a láncát markolja.",
-  "Karmos láb csapódik a vízbe. Vakond riadtan hátrafordul. Százával gyúlnak ki a vörös szempárok.",
-  "Egy scrull előugrik. Marco két kék kardot idéz, és elsuhan a támadó mellett.",
-  "Marco a falhoz húzódik. Jaffar kinyújtja a kezét. A padlóból lidérckezek törnek fel.",
-  "Vakond a scrull fölé lendül, a tőre markolatával üt, majd futásnak ered.",
-  "Kék töltés mar Marco karjába. Vakond kitér egy szárny elől. Jaffar pajzsa repedezik.",
-  "Egy hatalmas scrull zuhan le a mennyezetről. Marco pördülve kitér, majd a vésett falnak csapódik.",
-  "Kettéreped a kő. A három társ egymás felé kap, majd belezuhan a mélységbe.",
-  "Por csap fel az obszidiánról. Marco fényt idéz. Jaffar és Vakond felnéz.",
-  "Végtelen polcsorok tárulnak fel. Emlékkristály ül a tekercsek közt. Jaffar elámul.",
-  "Vakond ujjai között energia áramlik. Főnixre mutat. Marco egy könyvért nyúl.",
-  "Fény szivárog a vasajtó alatt. Hőhullám söpör végig a padlón. Jaffar felkiált.",
-  "Három vörös maszk bukkan elő. Egy pikkelyes vért villan. Az első mágus tüzet lő.",
-  "A lángcsóva eltalálja Marcót. Vasak közé zuhan. A mágus újabb tűzgömböt formál.",
-  "Tűz tükröződik az ezüstmaszkon. A töltés a szívhez húzódik. Kék gömbök gyulladnak ki.",
-  "A gömbökből kések záporoznak. A mágus tűzpajzzsal védekezik, a pengék gőzzé válnak.",
-  "A sárkánymágus Jaffar rúnáira figyel. Egy kék penge átjut. Marco az övéhez kap.",
-  "Marco előretör, ezüst villan a füstben. A vörös maszk a földre hull.",
-  "Marco átvág a füstön. Jaffar térdre rogyva küzd. A második támadót elnyeli az árnyék.",
-  "Kihuny Jaffar fénye. A lángok egyszerre elalszanak. A romok között halvány vörös fény dereng.",
-  "Két izzó tőr a hamuban. Fehér szemek és vörös hajtincsek. Marco és Jaffar a társuk mellett térdelnek."
+  "Marco és Vakond az égő könyvtárban. A vörös tőr mellett lila szitakötő világít.",
+  "A három társ felfelé kapaszkodik. Marco oldalába belenyilall a fájdalom. Vakond gyógyító fénye jut eszébe, majd a tenyerén húzódó vékony heget nézi.",
+  "Marco lassan ökölbe szorítja a kezét, ujjai az ezüstmaszk pereméhez érnek. A fém Lorena királynőre emlékezteti.",
+  "A szűk féregjáratban Vakond után Jaffar, majd Marco mászik. Az árnymágus lila rúnáiból fénylő szitakötők kelnek ki.",
+  "A csarnok óriási bazaltoszlopai eltűnnek a sötétben. Marco bakancsa jeges vízbe merül. A csuklójában kék töltés feszül.",
+  "Vakond vezeti a csapatot. Fehér szeme meg sem rezzen, ujjai a tér rezdüléseit követik. Marco oldalra pillant.",
+  "Marco véseteket fedez fel egy oszlop tövében. Végigsimít a kövön. Jaffar mellé lép, és közelebb irányítja a fényt.",
+  "Jaffar oldalra sandít. A rúnája megvilágítja a Bajnokok sorát, ő pedig ujjával követi a mintákat.",
+  "A véset megelevenedik. Meredy tollas szárnyú hírnökei aranyfegyverekkel csapnak le Satay arctalan lidérceire.",
+  "Marco egy sziklákkal borított óriást lát a domborművön. A történet Titánja a Holt Szigetek között magasodik fel.",
+  "Jaffar elkomolyodik. A csatában hegyek hasadnak szét, a folyó gőzzé válik. A győztesek megvetése kőbe vésve marad.",
+  "Vakond a mennyezet felé fordul. Elbeszélésében egy Léva repül a lebegő városok között. Fölötte a kőbe vésett győztesek.",
+  "Vakond kimondja, mit gondol a védelmezőikről. Marco leemeli kezét az oszlopról, megszorítja a csuklóját, majd a Labirintus felé fordul.",
+  "Hárman folytatják útjukat a vésetek között. Marco hátrafordul. A szitakötők fénye csak az üres járatot világítja meg.",
+  "Karmok szántják végig a bazaltot. A csapat megdermed. Jaffar a nyakláncát szorítja. Vakond félrebillenti a fejét.",
+  "Nedves léptek hallatszanak. Vakond figyelmezteti társait. Marco kérdésére Jaffar és Vakond egyszerre bólint.",
+  "Két vörös szempár gyullad ki, majd tíz, végül száz. Marco a maszkjához kap a bűztől.",
+  "A lila fénybe ugrik az első scrull. Két lábon rohan, szárnyai az oldalához verődnek. Marco ujjain kék szikrák gyúlnak.",
+  "Két kék kard sűrűsödik Marco kezébe. Egyetlen suhintás után a scrull feje elválik a testétől.",
+  "Marco a falnak veti a vállát. Jaffar előrelép, a kőből feltörő lidérckezek a mélybe rántják a scrullokat.",
+  "Vakond vörös pengéi fekete vért szórnak. Tőre markolatával lesújt, aztán futásra sürgeti a többieket.",
+  "A töltések Marco karjába marnak. Vakond kitér egy szárny elől, térmágiájával megtalálja a menekülőutat.",
+  "Jaffar futás közben tartja a pajzsot. Lidérckezek ragadják meg a támadók lábát. A mágus arca hamuszürke.",
+  "A mennyezetről egy óriási scrull zuhan Marco felé. A fegyveridéző pördülés közben vágja el a lény torkát.",
+  "Marco válla a vésett falnak ütődik. A padló megreped. Vakond felkiált, a társak egymásba kapaszkodnak.",
+  "Egymásba kapaszkodva zuhannak át a sötétségen, végül kemény, poros padlón érnek földet.",
+  "Marco nagy nehezen felemelkedik. Megrázza a csuklóját és gyenge fényt idéz. Társai a csiszolt fekete falakra merednek.",
+  "A kék fényben feltárulnak a Főnix Könyvtár mennyezetig érő polcai. A három harcos eltörpül közöttük.",
+  "Bőrkötésű könyvek, pergamentekercsek és emlékkristályok sorakoznak a polcon. Jaffar rúnái elhalványulnak.",
+  "Vakond tiszta energiát érzékel a falak helyén. Marco a polchoz lépne. Kérdése válasz nélkül marad.",
+  "Fojtott robbanás állítja meg Marco mozdulatát. Vörös fény szivárog át a vasajtón, majd hőhullám söpör végig a padlón.",
+  "A száraz tekercsek fellobbannak. Jaffar kiáltását elnyomja a tűz. Három vörös maszkos alak lép ki a füstből.",
+  "Marco felismeri a Blaze-ház pikkelyes vértjét. A három sárkánymágus szembekerül a három társsal.",
+  "A sárkányüvöltéssel kísért tűzcsóva mellbe találja Marcót. A porban végigcsúszva egy vashalomnak csapódik.",
+  "A támadó izzó plazmagömbbel közelít. Marco maszkja izzik, az utolsó töltések a szívéhez húzódnak.",
+  "Marco ökölbe szorítja, majd a magasba emeli mindkét kezét. Tucatnyi kékesszürke energiagömb gyullad ki a feje felett.",
+  "A gömbökből kések záporoznak. A hátráló sárkánymágus tűzpajzsán gőzzé válnak az első pengék. Marco kitart.",
+  "A sárkánymágus Jaffar rúnái felé néz. Egy kék kés átüti a pajzsot és a hasába fúródik. A férfi megtántorodik.",
+  "Marco feltápászkodik. Jobb kézzel az övén függő acéltőréért nyúl, és átvág a füstön.",
+  "Marco hátrarántja a vörös maszkos fejet, és egyetlen vágással végez támadójával. Vér fröccsen az ezüstmaszkra és a köpenyre.",
+  "Marco remegő kézzel elengedi ellenfelét. A rúnák utolsó sercegését követve két égő polc között jut el Jaffarhoz.",
+  "Jaffar térden állva szorítja a kőhöz a második támadót. Lidérckezek húzzák a mélybe. Az obszidián összezárul.",
+  "Jaffar keze lehanyatlik, a lila fény kialszik. A két férfi rémülten néz egymásra. A lángok egyszerre hunynak ki.",
+  "Marco a torkához kap. Felvillan benne Vakond két tőre a harmadik mágussal szemben. Most csak egy mozdulatlan test látszik.",
+  "Jaffar félresöpri az égett szövetet. A hamu alól előtűnik a két vörösen izzó tőr.",
+  "A fej oldalra billen. A fekete hajban megmaradt néhány piros tincs. A fehér szemek mozdulatlanok. Marco térdre roskad.",
+  "Marco felidézi Vakond szivárványszínű gyógyítását. A heget nézi, majd a hamuban térdelő két férfi tekintete találkozik."
 ];
 
 const marco2Lettering = [
@@ -36,152 +53,251 @@ const marco2Lettering = [
 
   ],
   [ // 1
-    ["box dark",3,4,51,"Lávakő Barlang Menedék, Lavos. 2210, a harmadik nyár."],
-    ["box dark",3,52,68,"Vakond összeforrasztotta a csontjaimat. A mauronikok karmainak helye még lüktetett."],
-    ["box dark",3,89,54,"A másik sebemet Lorena hagyta rajtam. Azt az ezüst alatt hordom."]
+    ["box dark",3,3,49,"Forradalom után 2210. esztendő, a harmadik nyár."],
+    ["box dark",3,13,43,"Lávakő Barlang Menedék, Lavos birodalma."],
+    ["box dark",3,30,49,"Vakond összeforrasztotta a sebeimet. A mauronikok karmainak jeges érintését mégis éreztem az oldalamban."],
+    ["box dark",3,73,39,"Szilánkokra törtek a kézcsontjaim."],
+    ["box dark",3,85,37,"Csak ez a vékony heg maradt."]
   ],
   [ // 2
-    ["box dark",3,22,55,"A járat mindkét oldalon súrolta a vállamat."],
-    ["box dark",3,55,44,"Órák óta Jaffar lila kalapját néztem."],
-    ["box dark",48,89,49,"Ha lassultunk, a szitakötői bevártak."]
+    ["box dark",58,28,39,"Már ökölbe tudtam szorítani a kezem."],
+    ["box dark",58,41,38,"Az ezüst hidege egy másik sebet juttatott eszembe."],
+    ["box dark",3,90,51,"Az sosem gyógyult be. Örökre Lorena akaratához láncolt."]
   ],
   [ // 3
-    ["box dark",3,3,57,"A Sötétség Labirintusa. Élő őrség a Tűz Fészke fölött."],
-    ["box dark",3,54,63,"A pengéimet az izmaim táplálják. Ha elfogy az erőm, a töltés belülről éget el."],
-    ["box dark",3,87,58,"Elöl Vakond a semmit pengette. Így kereste az idegen szívveréseket."]
+    ["box dark",3,2,43,"A féregjárat falai súrolták a vállamat."],
+    ["box dark",3,24,48,"Órák óta Jaffar lila kalapjának ingását néztem."],
+    ["box dark",3,67,43,"Minden lépésnél újabb rúnát rajzolt a levegőbe."],
+    ["box dark",3,88,56,"A jelek zümmögve szétrebbentek. A fényükben úgy csillogott a bazalt, mint a nedves, fekete bőr."]
   ],
   [ // 4
-    ["box dark",3,20,58,"Ahol elfogyott a zuzmó, a fal teli volt apró vésetekkel."],
-    ["box dark",3,54,43,"Egy toll. Aztán még egy."],
-    ["tl",3,86,66,"Ez a történet több ezer éves, Marco. Majdnem belehalt az összes ember és mágus."]
+    ["box dark",3,3,53,"A Sötétség Labirintusába értünk. A barlangot alapító varázslók a sötétség teremtményeivel népesítették be ezt a szintet."],
+    ["box dark",55,18,42,"Élő gátat emeltek a Tűz Fészke és a felszín közé."],
+    ["box dark",3,30,43,"Mintha megkövült óriások lába közt jártunk volna. Vártam, mikor mozdul meg az egyik."],
+    ["box dark",49,57,48,"A hideg a bakancsom talpán át is mart. Alig bírtam emelni a lábam."],
+    ["box dark",46,90,51,"A vérem és az izmaim táplálták a pengéimet. Ha kidőltem volna, a töltés belülről égetett volna el."]
   ],
   [ // 5
-    ["",3,21,51,"Nézd csak! A bajnokok. Mind a tizenkettő."],
-    ["",3,53,74,"A Bajnokok Korában még összeért az ég és a föld. Meredy az isteni palotából küldte őket Satay ellen."],
-    ["",50,89,47,"Ezer évig tartott a mészárlás."]
+    ["box dark",3,3,44,"Elöl Vakond szinte beleolvadt az árnyékba."],
+    ["box dark",3,39,40,"Néha megrezdült az ujja, mintha húrokat pengetne."],
+    ["box dark",3,86,48,"A mutánsok szívverését kereste. Vagy azt a fagyos fuvallatot, ami odafentről a halált hozhatta ránk."]
   ],
   [ // 6
-    ["tl",55,23,42,"Egy Titán. A Sötét Csillag korcsa."],
-    ["",3,54,69,"A Holt Szigetek mágiájából merítettek erőt, hogy szembeszálljanak az égiekkel."],
-    ["",3,86,55,"Úgy van. Az emberek inkább szörnyeteggé váltak, hogy szabadok lehessenek."],
-    ["",60,90,37,"Hegyek mozdultak el. Folyók párologtak el."]
+    ["box dark",58,3,39,"Az egyik oszlop tövében, ahol elfogyott a sárga zuzmó, apró véseteket pillantottam meg."],
+    ["box dark",3,51,41,"Jéghideg volt a kő."],
+    ["box dark",3,60,41,"Jaffar mellém lépett. Közelebb terelte az egyik rúnáját."]
   ],
   [ // 7
-    ["box dark",47,24,50,"A győztesek arcán csak megvetést láttam."],
-    ["",3,54,78,"A kövek nem felejtenek. A bajnokok építették a lebegő városokat. Ők teremtették a Lévákat, hogy többé ránk se kelljen nézniük."],
-    ["",3,87,69,"Mi meg idelent, a jégben még mindig azt meséljük magunknak, hogy megvédenek."]
+    ["east",3,4,44,"Ez a történet több ezer éves."],
+    ["east long",3,25,46,"Ebbe a háborúba majdnem belehalt minden ember és mágus."],
+    ["",3,42,39,"Nézd csak! Ezek itt a bajnokok."],
+    ["east",3,84,37,"Mind a tizenkettő."]
   ],
   [ // 8
-    ["box dark",3,21,54,"A tenyeremen maradt egy kevés a régi világból."],
-    ["tl",38,56,46,"Akkor tegyük a dolgunkat."],
-    ["box dark",3,88,47,"Akárhányszor hátranéztem, csak követ láttam."]
+    ["",3,3,38,"A Bajnokok Kora…"],
+    ["long",3,22,37,"Akkoriban a világ még nem ismerte a határt az ég és a föld között."],
+    ["long",3,43,37,"Meredy katonái, az isteni palota hírnökei azért jöttek, hogy gátat vessenek Satay sötétségének."],
+    ["long",52,85,45,"De lásd, mi lett a vége! Ezer évig tartott a mészárlás."]
   ],
   [ // 9
-    ["fx white",3,19,39,"KRRRSSS"],
-    ["tr far",3,54,36,"Mi volt ez?"],
-    ["tr",3,87,36,"Menjünk tovább."],
-    ["box dark",43,89,54,"A lila fényei idegesen vibráltak."]
+    ["east",13,13,28,"Egy Titán."],
+    ["",3,53,39,"A Sötét Csillag korcsai…"],
+    ["long",3,68,45,"A Holt Szigetek sötét mágiájából merítettek erőt, hogy szembeszálljanak az égiekkel."]
   ],
   [ // 10
-    ["fx white",3,21,37,"CSUPP"],
-    ["tr",41,51,56,"Scrullok. Ha most nem futunk, a csontjainkon fognak osztozni!"],
-    ["tr",3,58,35,"Készen álltok?"],
-    ["box dark",3,89,39,"Két pár szem. Tíz. Aztán már nem tudtam számolni."]
+    ["east",3,3,28,"Pontosan."],
+    ["east long",3,12,41,"Az emberek nem akarták többé a bajnokok büntetését nyögni."],
+    ["long",3,32,47,"Inkább szörnyeteggé váltak, hogy szabadok lehessenek."],
+    ["long",3,59,51,"Ez a csata, amit itt látsz, hegyeket mozgatott meg és folyókat párologtatott el."],
+    ["box dark",3,78,36,"Győztek. Az arcukon mégis csak megvetést láttam."]
   ],
   [ // 11
-    ["box dark",3,22,51,"A bűze előbb ért oda, mint a karmai."],
-    ["fx white",3,53,35,"SZZZ"],
-    ["box dark",3,89,48,"Az elsőt egyetlen vágással elintéztem."]
+    ["east",3,3,43,"A kövek nem felejtenek."],
+    ["east",3,15,46,"De a múltunk is csak egy börtön, Marco."],
+    ["long",3,42,41,"Ezek a bajnokok építették fel a lebegő városokat."],
+    ["long",3,54,41,"És ők teremtették a Lévákat, hogy soha többé ne kelljen ránk nézniük."],
+    ["east",3,89,43,"Elzárkóztak előlünk."]
   ],
   [ // 12
-    ["",3,21,42,"Jaffar! Tartsd őket távol!"],
-    ["box dark",3,54,34,"Egyet intett."],
-    ["box dark",3,89,43,"A mélyből száz kéz felelt."]
+    ["east long",3,4,43,"Mi pedig idelenn, a jég és a sötétség között próbáljuk elhitetni magunkkal, hogy még mindig ők a védelmezőink."],
+    ["box dark",3,46,36,"Bazaltpor tapadt a tenyeremre."],
+    ["box dark",3,56,53,"Régen hősökről és istenekről szólt ez a történet. Nekem már csak Lavos pusztulása jutott róla eszembe."],
+    ["tr",47,89,47,"Akkor tegyük a dolgunkat."]
   ],
   [ // 13
-    ["box dark",3,20,51,"Vakondból néha csak két vörös csíkot láttam."],
-    ["fx white",3,53,32,"TAKK"],
-    ["",3,88,54,"Mozogjunk! A falak mögött még ezren vannak!"]
+    ["box dark",3,3,48,"Egyre sűrűsödtek a vésetek. Régi csaták, elbukott királyságok…"],
+    ["box dark",49,28,48,"Felállt a szőr a tarkómon. Mintha ezer szempár fúródott volna a hátamba."],
+    ["box dark",3,74,53,"Akárhányszor hátranéztem, csak követ láttam. Talán a hely játszott az idegeimmel. A szívem tompán dörömbölt."],
+    ["fx white",63,86,31,"DOBB"]
   ],
   [ // 14
-    ["box dark",3,21,45,"A markolat már a csontomat marta."],
-    ["",3,55,26,"Balra!"],
-    ["",3,90,55,"Túl sokan vannak! Nem bírom örökké tartani a pajzsot!"]
+    ["fx white",3,5,38,"KRRRSSS"],
+    ["east",3,24,32,"Mi volt ez?"],
+    ["east",3,52,38,"Menjünk tovább."],
+    ["box dark",3,65,43,"Jaffar a nyakláncát szorongatta. A fényei idegesen vibráltak."],
+    ["box dark",3,83,39,"Vakond mintha számolta volna a neszeket."]
   ],
   [ // 15
-    ["box dark",54,23,43,"A szárnya faltól falig ért."],
-    ["box dark",3,54,49,"A pengém átment rajta. A lendület továbbvitt."],
-    ["fx white",3,86,37,"RECCS"],
-    ["",54,90,36,"Marco!"]
+    ["fx white",23,10,24,"CSUPP"],
+    ["east",3,23,26,"Scrullok."],
+    ["east long",3,39,51,"Ha most nem futunk, a csontjainkon fognak osztozni!"],
+    ["east",3,54,35,"Készen álltok?"]
   ],
   [ // 16
-    ["box dark",3,16,49,"Azt hittem, a vállam roppant."],
-    ["box dark",3,86,42,"A padló tört el."]
+    ["fx white",4,19,29,"SKRÍÍÍ"],
+    ["box dark",3,28,32,"Kettő. Aztán tíz."],
+    ["box dark",3,35,41,"Aztán már száz szempár nézett vissza rám."],
+    ["box dark",3,77,44,"Rothadó hús, alvadt vér, ázott bőr… Öklendeznem kellett a bűztől."]
   ],
   [ // 17
-    ["fx white",3,20,30,"PUFF"],
-    ["",3,52,38,"Mindenki… ép?"],
-    ["box dark",3,88,52,"A saját szívverésem hangosabb volt, mint odafent a vijjogás."]
+    ["box dark",3,3,45,"Az első egyenesen nekem rontott."],
+    ["box dark",3,47,45,"Cafatos szárnyai úgy csapódtak az oldalához, mint a vizes rongyok."],
+    ["fx white",3,71,26,"SZZZ"]
   ],
   [ // 18
-    ["box dark",3,22,34,"Kén helyett régi papír illatát éreztem."],
-    ["box dark",3,54,52,"Könyvek. Tekercsek. Kristályokba zárt emlékek."],
-    ["",3,88,50,"Az Árny Isten nevére… Ez nem lehet igaz."]
+    ["box dark",3,3,34,"Mire elért, már mindkét kezemben penge volt."],
+    ["fx white",3,42,26,"SSHÁÁ"],
+    ["box dark",3,90,46,"Hang nélkül vált le a feje. Csak a vágás helye sercegett."]
   ],
   [ // 19
-    ["",3,21,44,"Marco… Érzem, ahogy áramlik. Megtaláltuk."],
-    ["",3,53,61,"A Főnix Könyvtár. Amiről Lorena beszélt. Itt lehet az is…"],
-    ["",3,89,48,"Honnan tudjuk, hogy tényleg ez az?"]
+    ["box dark",3,3,43,"A falnak vetettem a vállam, hogy ne keríthessenek be."],
+    ["loud east",3,21,41,"Tartsd őket távol!"],
+    ["box dark",3,87,51,"Jaffar intésére megelevenedtek az árnyékok. A kő alól nyúltak a scrullok után."]
   ],
   [ // 20
-    ["fx white",3,20,38,"DUMM"],
-    ["box dark",3,54,49,"A hő végigszaladt az obszidiánon."],
-    ["",3,88,36,"Csapda!"]
+    ["box dark",3,33,46,"Néha csak a fekete vér permetéből tudtam, merre jár Vakond."],
+    ["fx white",3,53,23,"TAKK"],
+    ["loud east",3,70,35,"Mozogjunk!"],
+    ["east long",3,80,46,"A falak mögött még ezren vannak! Ha itt maradunk, ez a csarnok lesz a sírunk!"]
   ],
   [ // 21
-    ["box dark",3,21,39,"Hárman jöttek át a füstön."],
-    ["box dark",3,54,50,"A pikkelyekről megismertem a házat."],
-    ["box dark",3,88,54,"Solon Blaze a legjobb sárkánymágusait küldte értünk."]
+    ["box dark",3,3,44,"A por égette a tüdőmet. A markolatból már a csontjaimba mart a töltés."],
+    ["loud east",3,50,23,"Balra!"],
+    ["box dark",3,87,48,"Vakond már kitapogatta az utat az oszlopok között."]
   ],
   [ // 22
-    ["box dark",3,20,29,"Elkéstem."],
-    ["fx white",3,54,37,"CSÖRR"],
-    ["box dark",3,88,57,"Mire levegőt kaptam, már a következőt gyúrta a tenyerében."]
+    ["box dark",3,3,45,"Jaffar rúnái úgy zúgtak a fejünk fölött, mint a feldühödött darazsak."],
+    ["box dark",3,45,45,"Minden ujjmozdulatára újabb lidérckezek rántották a mélybe az üldözőinket."],
+    ["loud east",3,61,43,"Túl sokan vannak!"],
+    ["east",3,78,46,"Nem bírom a pajzsot örökké tartani!"]
   ],
   [ // 23
-    ["box dark",3,21,41,"Égetett az ezüst."],
-    ["box dark",3,54,57,"Az utolsó töltések a szívemhez húzódtak. Ha ott maradnak, végem."],
-    ["box dark",3,89,47,"Felemeltem mindkét kezem."]
+    ["box dark",3,3,42,"Ez a mennyezetről jött. A szárnya faltól falig ért."],
+    ["box dark",3,89,47,"A torkát még átvágtam. A lendület továbbvitt."]
   ],
   [ // 24
-    ["fx white",3,20,37,"SÍÍÍ"],
-    ["box dark",3,54,53,"Az első tucat pengét elpárologtatta."],
-    ["box dark",3,88,58,"Aztán még egy tucatot. Minden egyes kést éreztem a csontjaimban."]
+    ["fx white",16,32,28,"RECCS"],
+    ["loud east",51,46,25,"Marco!"],
+    ["box dark",51,85,45,"A titkos járat padlója egyszerűen elporladt alattunk."]
   ],
   [ // 25
-    ["box dark",3,21,49,"Egy pillanatra Jaffar fényei felé nézett."],
-    ["fx white",3,55,33,"PUFF"],
-    ["box dark",3,88,51,"A mágiám elfogyott. Egyetlen késem maradt."]
+    ["box dark",3,4,43,"Csak néhány másodperc volt. Mintha a semmibe zuhantunk volna."],
+    ["fx white",3,86,31,"PUFF"]
   ],
   [ // 26
-    ["box dark",3,21,30,"Acélból."],
-    ["fx white",3,54,34,"SSUH"],
-    ["box dark",43,89,54,"A kezem még akkor is remegett, amikor ő már nem mozdult."]
+    ["box dark",3,3,48,"A vijjogás alig szűrődött át a kövön. A szívverésemet hangosabban hallottam."],
+    ["east",3,18,38,"Mindenki… ép?"],
+    ["box dark",3,51,47,"A derengésben fekete vasat és csiszolt obszidiánt láttam. Mindent vastagon belepett a por."]
   ],
   [ // 27
-    ["box dark",3,20,46,"Az utolsó rúnák sercegését követtem."],
-    ["box dark",3,54,39,"Jaffar már térden volt."],
-    ["box dark",3,88,58,"A vörös maszk még egyszer felvillant. Aztán összezárult fölötte a kő."]
+    ["box dark",3,3,43,"Addig azt hittem, megint egy vájatba estünk."]
   ],
   [ // 28
-    ["box dark",3,24,59,"Solon elárult minket. Lavosban többé senki sem volt biztonságban."],
-    ["box dark",3,57,53,"Egyszerre aludt ki az összes láng."],
-    ["box dark",3,88,48,"A harmadik mágusnak nyoma sem volt."]
+    ["box dark",3,3,44,"Eltűnt a kén és a sár szaga. Édeskés, dohos illat ült meg a polcok között."],
+    ["box dark",3,25,43,"Ezernyi könyv. Tekercsek. Kristályokba zárt emlékek."],
+    ["east",3,65,44,"Az Árny Isten nevére…"],
+    ["east",3,80,38,"Ez nem lehet igaz."]
   ],
   [ // 29
-    ["box dark",3,22,39,"Két vörös penge. Pár szál vörös haj."],
-    ["box dark",3,59,42,"A szemét nem érte a tűz."],
-    ["tl",62,77,33,"Vakond…"],
-    ["box dark",3,90,62,"Pár perce még szivárványszínű fénnyel forrasztotta össze a kezem."]
+    ["east long",3,3,43,"Marco… A falak helyén tiszta energiát érzek. Áramlik."],
+    ["east",3,19,36,"Megtaláltuk."],
+    ["east long",3,38,47,"Ez a Főnix Könyvtár. Az a hely, amiről Lorena beszélt. Itt lehet az is…"],
+    ["east",3,72,46,"Honnan tudjuk, hogy valóban az?"]
+  ],
+  [ // 30
+    ["fx white",3,5,31,"DUMM"],
+    ["box dark",3,32,41,"A robbanás a vasajtók mögül jött."],
+    ["box dark",3,86,40,"A forróság végigfutott az obszidiánon."]
+  ],
+  [ // 31
+    ["box dark",54,3,43,"A régi papír illatát egy pillanat alatt elnyomta a fanyar füst."],
+    ["loud east",3,35,29,"Csapda!"],
+    ["box dark",3,88,38,"Hárman léptek elő a füstből."]
+  ],
+  [ // 32
+    ["box dark",3,4,32,"A pikkelyekről megismertem a házat."],
+    ["box dark",3,35,43,"Sárkánymágusok. Solon Blaze legjobb gyilkosai."],
+    ["box dark",3,86,44,"Az első már emelte is mindkét kezét."]
+  ],
+  [ // 33
+    ["fx white",3,4,35,"GRRÁÁ"],
+    ["box dark",56,27,41,"A mauronikok és a scrullok után már túl lassú voltam."],
+    ["box dark",3,59,34,"Elkéstem a hárítással."],
+    ["fx white",4,85,35,"CSÖRR"]
+  ],
+  [ // 34
+    ["box dark",3,3,42,"Elhomályosult a látásom. Ő már a következő gömböt formálta."],
+    ["box dark",3,43,39,"Égett a tüdőm. Az ezüst szinte sütötte az arcomat."],
+    ["box dark",3,67,43,"Az utolsó töltések a szívemhez húzódtak."],
+    ["box dark",3,82,44,"Ha nem engedem ki mindet, előbb végeznek velem, mint a tűz."]
+  ],
+  [ // 35
+    ["box dark",3,4,32,"Összeszedtem minden erőmet."]
+  ],
+  [ // 36
+    ["fx white",46,3,25,"SÍÍÍ"],
+    ["box dark",3,54,46,"Az első tucat pengét elpárologtatta a pajzsa."],
+    ["box dark",3,86,41,"Már repült is a következő tucat. Mindegyiket éreztem a csontjaimban."]
+  ],
+  [ // 37
+    ["box dark",3,3,44,"Egy pillanatra Jaffar rúnái felé nézett."],
+    ["fx white",72,35,24,"PUFF"],
+    ["box dark",3,74,40,"Kialudt a tűz a kezében."],
+    ["box dark",3,87,36,"Nekem sem maradt több töltésem."]
+  ],
+  [ // 38
+    ["box dark",3,3,44,"Ólomsúlyúnak éreztem magam. De ezt a mozdulatot annyiszor gyakoroltam…"],
+    ["box dark",57,34,40,"Egyetlen valódi tőrt hordtam az övemen."],
+    ["box dark",3,87,24,"Acélból."]
+  ],
+  [ // 39
+    ["box dark",66,4,31,"Még fel sem nézett, már mögötte voltam."],
+    ["fx white",70,55,27,"SSUH"],
+    ["box dark",65,75,32,"Kihunyt a szemében a vörös fény. A tűz még visszacsillant benne."]
+  ],
+  [ // 40
+    ["box dark",54,4,43,"Már nem mozdult. Az én kezem még mindig remegett."],
+    ["box dark",26,33,37,"Ellöktem magamtól."],
+    ["box dark",53,62,44,"A füsttől alig láttam. Egy tompa puffanást hallottam, aztán Jaffar rúnáinak sercegését."]
+  ],
+  [ // 41
+    ["box dark",3,3,44,"Jaffar már térden volt. Minden maradék erejével a padlóhoz szorította a másodikat."],
+    ["box dark",3,74,46,"Még egyszer felvillant a vörös maszk."],
+    ["box dark",53,89,44,"Aztán összezárult fölötte a kő."]
+  ],
+  [ // 42
+    ["box dark",3,23,43,"Jaffar utolsó rúnája is kialudt."],
+    ["box dark",27,57,50,"Mindketten tudtuk, mit jelent Solon Blaze árulása. Lavosban többé senki sem volt biztonságban."],
+    ["box dark",3,71,42,"Egyszerre aludt ki az összes láng."],
+    ["box dark",3,79,46,"Csak a szénné égett pergamen és a forró vas sercegett."]
+  ],
+  [ // 43
+    ["box dark",3,25,43,"Fojtogatott az égett hús és a mágia szaga."],
+    ["box dark",47,35,30,"Ott láttuk utoljára a tőröket."],
+    ["box dark",25,54,47,"A harmadik mágusnak nyoma sem volt."],
+    ["box dark",3,86,42,"A porladó könyvek között egyetlen, felismerhetetlenné égett test feküdt."]
+  ],
+  [ // 44
+    ["box dark",3,3,41,"Jaffar keze reszketett, ahogy félresöpörte az égett szövetet."],
+    ["box dark",3,41,36,"Elgyengült a lábam."]
+  ],
+  [ // 45
+    ["box dark",65,3,32,"Ahogy a feje oldalra billent, megláttam a piros tincseket."],
+    ["box dark",3,58,42,"A szemét nem emésztette el a tűz."],
+    ["east",3,74,30,"Vakond…"]
+  ],
+  [ // 46
+    ["box dark",58,25,39,"Pár perce még ő forrasztotta össze a csontjaimat."],
+    ["box dark",62,37,35,"Ő volt a szemünk. Rá bíztuk az életünket a Labirintusban."]
   ]
 ];

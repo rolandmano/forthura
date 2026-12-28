@@ -134,8 +134,18 @@ for(const id of Object.keys(lilly7Profiles)) (laterIssues[id]??=[]).push(49);
 for(const id of Object.keys(zakuraProfiles)) (laterIssues[id]??=[]).push(50);
 laterIssues.danzoo=laterIssues.danzoo.filter(i=>i!==21);
 laterIssues.amethystarmy.unshift(21);
+for(const id of Object.keys(rod6Profiles)){
+  if(cast.some(([i,key])=>key===id&&i<38)&&!laterIssues[id]?.includes(38)) (laterIssues[id]??=[]).push(38);
+}
+for(const id of ['liona','thomas']){
+  if(!laterIssues[id].includes(39))laterIssues[id].push(39);
+  laterIssues[id].sort((a,b)=>a-b);
+}
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter,legacy19=false){
+  if(filter===29&&["marco","sierrastaff","lorena","jaffar","vakond","miners","oldminer","bittenminer","phoenixwatch","mauronik","greatmauronik","wraiths","lavosmages","runewolves"].includes(id))return 'cast/'+id+'-29.webp?v=ehseg60v1';
+  if(filter===39 && Object.hasOwn(rod6Profiles,id))return 'cast/'+id+'-kegyelem64.webp';
+  if(filter===35&&["marco","jaffar","vakond","scrulls","startitan","blazemages","wraiths","champions","satayshades","leva","lorena"].includes(id))return 'cast/'+id+'-35.webp';
   if(filter===38&&["prixy","divine","flora","blueeaglet","bronzeeagle","eaglewarden","freckledguard","nestshadows","silverseekers","royaleaglet","lightcaptain","sailor","courierboy","skycourier"].includes(id))return 'cast/'+id+'-hetedik67.webp';
   if(filter===31&&!legacy19&&["prixy","flora","sailor","rohan","ahel","florentos","skycourier","courierboy","lightcaptain","eagleriders","bronzeeagle","blueeaglet","royaleaglet","eaglewarden","skytowerguards","antleredeagle","cellrats","portplayers","orderjudges","harbourgulls"].includes(id))return 'cast/'+id+'-toll49.webp';
   if(filter===9&&["lilly","mimi","heralda","olivia","mangus","attendant","ered","seneca","walter","senecawolf","fisharmy","horthy","sierra","serpents","frostans","escort","uther","villagers","parents","tavernguards","innkeeper"].includes(id))return 'cast/'+id+'-selyem56.webp';
@@ -159,7 +169,7 @@ function portraitPath(id,filter,legacy19=false){
     (filter===10&&['danzoo','ginerva','joben','liona','martin','royalguard','uther'].includes(id))||
     (filter===11&&['prixy','ahel','selena'].includes(id))||
     (filter===13&&['ginerva','peris','julianna','thomas','ludov','lance'].includes(id)))return `cast/${id}-uj${filter}.webp`;
-  if((filter===8&&['rod','holden','uther'].includes(id))||(filter===29&&id==='marco'))return `cast/${id}-${filter}.webp`;
+  if(filter===8&&['rod','holden','uther'].includes(id))return `cast/${id}-${filter}.webp`;
   if((filter===3&&['danzoo','liona'].includes(id))||(filter===4&&['prixy','ahel'].includes(id))||(filter===5&&id==='lilly'))return `cast/${id}-${filter}.webp`;
   if(filter===2&&['thomas','spancer','lender','forest','eagle','ravens','uther','ginerva','ludov'].includes(id))return 'cast/'+id+'-2.webp';
   if(filter===1&&['julia','amanda','lorena','soldier','escape','frost'].includes(id))return 'cast/'+id+'-1.webp';
@@ -190,10 +200,10 @@ function portraitPath(id,filter,legacy19=false){
   if(filter===42&&id==='lilly')return portraitPath(id,19,true);
   if(filter===41){
     if(id==='danzoo')return portraitPath(id,40);
-    if(id==='julianna')return portraitPath(id,39);
+    if(id==='julianna')return portraitPath(id,26);
     if(['lilly','olivia','liona'].includes(id))return portraitPath(id,19,true);
   }
-  if(filter===40&&id==='danzoo')return 'cast/danzoo-40.webp';
+  if(filter===40&&["danzoo","gunther","liona","thomas","uther","joben","pitwolf","lampkeeper","ropekeeper"].includes(id))return 'cast/'+id+'-verem.webp?v=verem-68a';
   if(filter===38&&['prixy','sailor','ahel'].includes(id))return portraitPath(id,31,true);
   if(filter===37&&["danzoo","liona"].includes(id))return "cast/"+id+"-ginerva7.webp?v=ikrek3";
   if(filter===37&&["ginerva","willem","peter","dansen","throneelder","darkhost","uther","martin","volumber","rhineris","rikard","dregon","radaous","margaret","volguard","lucius","frostnurses"].includes(id))return "cast/"+id+"-ginerva7.webp";

@@ -266,6 +266,8 @@ const cast = [
   [27,"burnguard","Az égett arcú katona","Dregon trónja mellett","A bal arcán régi égés nyoma húzódik. Amikor Fagyalján két uralkodó áll egymással szemben, ő mondja ki, melyiküknek engedelmeskedik."],
   [27,"margaret","Margaret Volumber","Ginerva nagyanyja","A családi történetek szerint háromszor verte vissza a portyázókat. Mellvértes portréja ma is kissé ferdén függ a falon."],
   [27,"volguard","A Volumber-ház katonái","Fagyalja védői","Bőrpáncélban sorakoznak fel a trón előtt. A királyné kíséretében érkezett aranyvértesek minden mozdulatukat figyelik."],
+  [28,"lavosmages","Lavos sorkatonái","Az acélba töltött varázserő","A sereg mágusai nehéz acélfegyverekbe vezetik az erejüket. Marco edzés közben azt mérlegeli, meddig bírná a küzdelmet, ha a saját töltései elfogynának."],
+  [28,"runewolves","Az árnyékfarkasok","Jaffar életre kelt rúnái","A mágus ujjaival a levegőbe rajzolja őket. Ahol a lilán izzó farkasok a kőpáncélhoz érnek, a bazalt belülről porlad hamuvá."],
   [28,"marco","Marco","Az ezüstmaszkos fegyveridéző","Egyetlen markolathoz sem kell az övére néznie. Elég kinyújtania a kezét, és a kék szilánkok pengévé állnak össze. Azt gyakorolja, hogyan maradjon életben, ha egyszer elfogy az ereje."],
   [28,"jaffar","Jaffar","Az árnymágus","Mentaillat és lila fény kíséri. Ugyanazokból a rúnákból formál játékos szitakötőt és éhes árnyékfarkast. Tudja, mibe került Marcónak az ezüstmaszk."],
   [28,"vakond","Vakond","A száműzött térmágus","A pupilla nélküli fehér szemek előtt a kőfal sem akadály. Az orrgyilkos egykor megtagadta Lorena parancsát. Most egyedül ő ismeri az utat a tárnák mélyére."],
@@ -324,8 +326,14 @@ const cast = [
   [37,"freckledguard","A szeplős őr","Trian helyettese","Remegett a keze, amikor a tálat áttolta a rács alatt. Távozáskor a válla fölött visszanézett a folyosó végébe."],
   [37,"nestshadows","A sorasi árnyharcosok","A felvigyázó animorfjai","Flora észrevette, hogy a tollasok levonultak az alsó szintekre. A falak mentén mozdulatlanul várnak a sötétben."],
   [37,"silverseekers","Divine katonái","Az Ezüst Rend eltűnt harcosai","Nem hitték el, hogy a Főházasszony halott. Az otthon hagyott társaik sem tudják, meddig jutottak a keresésében."],
+  [38,"rodhealer","Rod gyógyítója","A palota gyógyítója","Kétszer kéri Rodot, hogy emelje fel a karját. Amikor meghallja a szék reccsenését, visszasiet az ajtóhoz."],
+  [38,"sorasvogul","A számszeríjász Vogulja","Soras óriássasa","Egyetlen szárnya kitakarja Rod elől az eget. Amikor zöld fény villan a szárnyai közt, a lovas elejti a számszeríját."],
+  [38,"sagarhouse","Sagar háza népe","Rod elképzelésében","Rod maga elé képzeli, hogyan adják majd kézről kézre a levelet, ha új úrnőjük hírt küld haza."],
   [38,"councilpage","A palotai szolgáló","Uther küldötte","Megáll a küszöbön. Megvárja, amíg Rod kiegyenesedik, és csak akkor adja át a király üzenetét."],
   [38,"councilguards","A tanácsterem őrei","Az Aranygárda két katonája","Egyikük a kilincsért nyúl. Rodnak épp annyi ideje marad, hogy levegye a kezét a kötésről."],
+  // verem-68a
+  [39, "mourner40", "Az ősz gyászoló", "A temetés egyik vendége", "Danzoo emlékeiben a gyászolók még megszorítják a kezét és kimondják Thomas nevét. Az ősz férfi is ott áll a ravatal mellett."],
+  [39, "doorstaff40", "A palota ajtónállói", "Limpia palotájának szolgálói", "Danzoo észreveszi, hogy amikor ajtót nyitnak neki, már csak a saját nevén szólítják."],
   [39, "pitwolf", "A fehér farkas", "Seneca egykori hátasa", "Aqrabába Senecát vitte, később Utherrel indult csatába. Ha elfordítja a fejét, a nyakán szétnyílik a szőr egy régi heg fölött."],
   [39, "lampkeeper", "A lámpás idomár", "A verem első idomárja", "Mielőtt félrehúzza a kaput, még szól a királynak, hogy a farkas az ételhez sem nyúlt. A kezén látszik, mennyire fél. A hangján alig."],
   [39, "ropekeeper", "A köteles idomár", "A verem második idomárja", "A kapunál csak a társára néz. Amikor a lámpás fénye megindul a ketrec belseje felé, utánamegy a kötéllel."],
@@ -763,6 +771,11 @@ const lilly5Profiles={
   }
 };
 const danzoo5Profiles={
+  liona:{role:"Danzoo ikernővére",bio:"Gyerekkorukban a tető peremén azzal hencegett, hogy csukott szemmel is végigmegy. Danzoo a hasadék fölött idézi fel az emléket."},
+  thomas:{role:"Danzoo néhai bátyja",bio:"A saját ünnepségén észrevette, hogy az öccse féloldalasan ül. A vacsorán megmutatta neki, honnan tépte ki a szúrós cérnát a saját ingéből."},
+  lampkeeper:{role:"A verem első idomárja",bio:"Az étel érintetlen. Az ősz idomár figyelmezteti a királyt, majd amikor a farkas a fiút a falhoz szorítja, a lámpással magára vonja az állat figyelmét."},
+  ropekeeper:{role:"A verem második idomárja",bio:"A társa után indul. A kötél hurkai egymásba csúsznak a karján. A kapu helyett Danzoo felé veti magát."},
+  pitwolf:{role:"Seneca és Uther egykori hátasa",bio:"Uther szerint ez a farkas vitte Senecát Aqrabába. A hatalmas fehér állat nyakán régi heg húzódik. A király már a tekintetéből tudja, merre tereli majd a fiát."},
   "danzoo": {
     "role": "Limpia trónörököse",
     "bio": "A tükör előtt már fel tudja emelni a karját. Azt még nem tudja, miért jön érte személyesen az apja."
@@ -853,6 +866,10 @@ const ginerva5Profiles={
 };
 
 const marcoProfiles={
+  marco:{role:'A Főnix Királynő fegyveridézője',bio:'Az ezüstmaszk az arcához forrt. Akaratával két pengét is táncoltat a levegőben, mégis újra és újra fegyvertelenül gyakorol. Tudni akarja, mire számíthat, ha kimerülnek a töltései.'},
+  jaffar:{role:'Az árnymágus',bio:'Már Lorena előtt áll, amikor Sierra még csak a többieket keresi. A rúnáiból hol szitakötőket, hol farkasokat formál. Marco szerint túlságosan is élvezi, hogy ismeri az álarc titkát.'},
+  vakond:{role:'A száműzött térmágus',bio:'Évekkel ezelőtt nyíltan megtagadta Lorena parancsát. Most a királynőnek szüksége van rá. A szűk vájatokban olyan járatokat is érez a kövön át, amelyekbe senki más nem merészkedett.'},
+  miners:{role:'A Sötét Vájogok munkásai',bio:'A műszak végén a tárna szájánál várják azokat, akik még nem tértek vissza. Jaffar megjegyzésére felmordulnak, aztán némán néznek a három mágus után.'},
   lorena:{role:'A Főnix Királynő',bio:'A hegy gyomrából rossz hírek érkeznek. Lorena még a száműzött Vakondot is visszahívja, hogy megmentse a menedéket.'},
   sierrastaff:{role:'Lorena intézője',bio:'A párától alig lát a szemüvegén át, amikor beront Marco edzőtermébe. Egy hajszálon múlik, hogy át tudja adni az üzenetet.'},
   mauronik:{role:'A Sötét Vájogok vasevői',bio:'A vad példányok átfúrták magukat a szintek között. A háziasított állatok is megfertőződtek, és most már a mágia is vonzza őket.'}
@@ -1001,6 +1018,8 @@ const ginerva6Profiles={
 };
 
 const marco2Profiles={
+  leva:{role:"A lebegő városok őrzői",bio:"Vakond szerint a Bajnokok azért teremtették a Lévákat, hogy az ég lakóinak többé az emberekre se kelljen nézniük."},
+  mauronik:{role:"A Sötét Vájogok ragadozója",bio:"Vakond már összeforrasztotta Marco sebeit, de a karmok jeges érintését a fegyveridéző még mindig érzi."},
   "marco": {
     "role": "A fegyveridéző",
     "bio": "Vékony heg emlékezteti rá, hogy a kezében nemrég minden csont szilánkokra tört. Kék pengéit a saját testéből táplálja. Az övén egyetlen acéltőrt hord."
@@ -1015,7 +1034,7 @@ const marco2Profiles={
   },
   "lorena": {
     "role": "Lavos királynője",
-    "bio": "Tőle hallottak a Főnix Könyvtárról. Marco minden alkalommal rá gondol, amikor az ezüst álarc pereméhez ér."
+    "bio": "Tőle hallottak a Főnix Könyvtárról. Az ezüst álarc hideg pereme egy régi sebet idéz fel Marcóban, amely örökre a királynő akaratához köti."
   },
   "solon": {
     "role": "A Blaze-ház ura",
@@ -1023,7 +1042,7 @@ const marco2Profiles={
   },
   "champions": {
     "role": "Meredy tizenkét katonája",
-    "bio": "Az isteni palota hírnökei évszázadokon át háborúztak. A győzelmüket megörökítő véseten Marco egyetlen mosolyt sem talál."
+    "bio": "Az isteni palota hírnökei ezer éven át háborúztak. A győzelmüket megörökítő véseten Marco egyetlen mosolyt sem talál."
   },
   "wraiths": {
     "role": "Az árnyékkezek",
@@ -1132,6 +1151,18 @@ const ginerva7Profiles={
 };
 
 const rod6Profiles={
+  councilpage:{"role":"Uther küldötte","bio":"Amikor észreveszi, milyen nehezen megy Rodnak a járás, a mennyezet díszeit kezdi nézegetni."},
+  councilguards:{"role":"A tanácsterem őrei","bio":"Ketten állnak az ajtóban. A kesztyű csikordulása figyelmezteti Rodot, hogy ideje kihúznia magát."},
+  ashcutters:{"role":"A figyelő favágó","bio":"A kapu előtt még a fejszéjét is letette, hogy hallja, mit mondanak a király emberei."},
+  foresttrackers:{"role":"A Varmirt kereső mágusok","bio":"Rod emlékszik, hogyan bizonygatta Berington, hogy egész Erdőséget átforgatják a vezérért."},
+  peris:{"role":"Soras követe","bio":"Rod felidézi a napot, amikor Peris a király előtt beszélt. Ma üres a helye."},
+  goldenguard:{"role":"A visszatérő lovasok","bio":"Rod még akkor is számon tartotta a megmaradt lovasokat, amikor az ágak eltakarták előle az aranyvérteket."},
+  numpille:{"role":"Szárnyas hátas","bio":"Az egyik Numpille megbotlik. Úgy csap ki a szárnyával, mintha még elkaphatná kizuhanó lovasát."},
+  ashrecruits:{"role":"Az ezer sorkatona","bio":"A Kereszt-rengeteg előtt nyílt terepre vezényelték őket. Rod nem tudja, közülük hányan értek vissza."},
+  eagleriders:{"role":"Soras lovasai","bio":"A régi szövetséges katonái még a jelvényeiket sem vették le. Rod a kék köpeny csatját is fel tudja idézni."},
+  rodhealer:{"role":"A palota gyógyítója","bio":"Kétszer kéri Rodot, hogy emelje fel a karját. Amikor meghallja a szék reccsenését, visszasiet az ajtóhoz."},
+  sorasvogul:{"role":"Soras óriássasa","bio":"Egyetlen szárnya kitakarja Rod elől az eget. Amikor zöld fény villan a szárnyai közt, a lovas elejti a számszeríját."},
+  sagarhouse:{"role":"Rod elképzelésében","bio":"Rod maga elé képzeli, hogyan adják majd kézről kézre a levelet, ha új úrnőjük hírt küld haza."},
   rod:{role:'A Háború Mestere',bio:'Az egyik levélben a fiától vár hírt. A másikban tanúskodna a hadvezér ellen. Egyiket sem sikerül befejeznie.'},
   julianna:{name:'Julianna Thodor',role:'Rod lánya',bio:'Három napja nem látogatta meg a sebesült apját. Amikor végre egy teremben állnak, szó nélkül elsétál mellette.'},
   uther:{role:'Limpia királya',bio:'Beringtont már meghallgatta. Most Rodra kerül a sor. A trónjáról néz le rá, kezében Ashay apró tornyával.'},
