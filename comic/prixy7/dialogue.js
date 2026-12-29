@@ -67,9 +67,13 @@ const prixy7Lettering = [
   [
     ["west",58,5,21,"Flora?"]
   ],
-  [],
   [
-    ["east",6,6,37,"Alig ismerlek meg."]
+    ["box dark",68,36,29,"Ezúttal megállt a lámpás a rácsom előtt."],
+    ["box dark",3,70,29,"A kabátujjáról ismertem föl. Aztán megkoccant a pilótaszemüvege csatja."]
+  ],
+  [
+    ["east",6,6,37,"Alig ismerlek meg."],
+    ["box dark",77,69,21,"Ki akartam mondani a nevét, de a hangom elakadt."]
   ],
   [
     ["east",3,36,39,"Hallottam, hogy Flora többször járt nálad."],
@@ -105,16 +109,24 @@ const prixy7Lettering = [
     ["box dark",28,3,42,"Miért hinne nekem? Mire ideért, hány embertől hallhatta ugyanazt a történetet?"],
     ["east long",2,38,37,"Divine-t hajnalban vitték el. Élt. Ha megtalálod, ő is elmondhatja, mikor ért oda Flora."]
   ],
-  [],
-  [],
+  [
+    ["box dark",53,71,43,"Az első lépésnél még azt hittem, visszafordul. Aztán már csak egy jelre vártam."]
+  ],
+  [
+    ["box dark",3,75,33,"Mit felelt volna, ha még időben megkérdezem, hisz-e nekem?"]
+  ],
   [
     ["east",38,6,22,"Jó reggelt."],
+    ["box dark",28,35,38,"A koppanásra az üres tál felé néztem. Azt hittem, megint a sasnak hoztak enni."],
     ["east",10,72,43,"A tea még forró. Megvárhatja, amíg hűl."]
   ],
   [
-    ["box dark",56,3,41,"Azt hittem, csak az éhség játszik velem. De már nem érdekelt. Csak enni akartam."]
+    ["box dark",56,3,41,"Azt hittem, csak az éhség játszik velem. De már nem érdekelt. Csak enni akartam."],
+    ["box dark",71,36,26,"A kötésen is átütött a meleg. Az egyik ujjamban mégsem éreztem semmit."]
   ],
-  [],
+  [
+    ["box dark",77,46,21,"Meg akartam köszönni. Végül csak ettem tovább."]
+  ],
   [
     ["west",67,35,30,"Mit tettél bele?"],
     ["box dark",34,71,33,"Méreg. Hát ezért kaphattam végre rendes ételt."]

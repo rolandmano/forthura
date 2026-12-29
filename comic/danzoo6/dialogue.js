@@ -82,12 +82,16 @@ const danzoo6Lettering = [
     ["tl long",59,45,38,"Fönt a lévák járőröznek. Inkább menj vissza a szobádba."],
     ["tr",3,55,38,"Az előbb megegyeztünk, hogy veled megyek."]
   ],
-  [],
   [
-    ["east",17,10,19,"Liona?"]
+    ["box dark",35,3,32,"A koppanásról az a reggel jut eszembe. A vérem akkor az ingem könyökéig csorgott."]
   ],
   [
-    ["br",58,16,33,"Hát ez nem romantikus?"]
+    ["east",17,10,19,"Liona?"],
+    ["box dark",58,36,36,"Egész nap azt hittem, ha sehol máshol nincs helye, ide visszajön."]
+  ],
+  [
+    ["br",58,16,33,"Hát ez nem romantikus?"],
+    ["box dark",3,88,28,"Ha Liona itt volna, már a párkányon ülne."]
   ],
   [
     ["east long",3,8,42,"Évek óta feljárok ide. Lionával kezdtük. Néha egész reggel itt ültünk."],
@@ -128,9 +132,15 @@ const danzoo6Lettering = [
     ["tr",3,24,28,"Lionáé. Megtalálod?"]
   ],
   [],
-  [],
-  [],
-  [],
+  [
+    ["box dark",57,70,39,"Most már a farkasra kell hagyatkoznom. Remélem, tényleg Liona nyomát követi."]
+  ],
+  [
+    ["box dark",3,38,33,"Azt hittem, egy boszorkány háza előtt fű se nő. Itt még eper is érik."]
+  ],
+  [
+    ["box dark",81,63,17,"A szeme. Megint sárga."]
+  ],
   [
     ["east",32,3,28,"Tudtam, hogy utánam jössz."],
     ["tr",53,89,21,"Megvagy."]
@@ -163,7 +173,10 @@ const danzoo6Lettering = [
     ["east",45,70,17,"Gyere."]
   ],
   [
-    ["east",26,4,23,"Köszönöm, Serila."]
+    ["east",26,4,23,"Köszönöm, Serila."],
+    ["box dark",67,53.5,30,"A körmei még feketék. Az én ujjaimon meg ott a megszáradt vér."]
   ],
-  []
+  [
+    ["box dark",60,86,37,"Serila szerint csak én védhetem meg. De mi lesz, ha az a fekete pont visszatér a szememben?"]
+  ]
 ];
