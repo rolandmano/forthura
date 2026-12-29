@@ -98,10 +98,10 @@ const issues=[
     lead:'Rod az első este széket húzott az ágya mellé, hogy Juliannának legyen hová ülnie. Három napja üresen állt. Aznap reggel végre kopogtak.'},
   {id:'danzoo5', title:'A verem', dir:'comic/danzoo5', revision:'?v=verem-68a-szem43', previousPages:[0,1,3,7,9,11,14,18,20,23,25,27,29,33,35,36,38,40,41,43,46,47,49,51,52,53,55,57,60,62,63,64,65,67,68], fullCover:true, text:danzoo5Lettering, alt:danzoo5Alt,
     lead:'A harmadik lépésnél már a sarkam mögött se maradt kő. Gunther azt mondta, nézzek rá. A zakója vállán, az aranyhímzés mellett volt egy porszem.'},
-  {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=2', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
+  {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=lilly5-11-kez', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
     lead:'Az Anya már kérés nélkül is kikészíti nekem a három gyertyát. Ma reggel azt kérdezte, miért nem hozom magammal a lányaimat. Délután Heralda is kérdezett valamit. Mikor mehetünk haza?'},
-  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=2', fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
-    lead:'Gyerekkoromban mindig kivártam, amíg az utolsó Harparia is eltűnik a felhőben. Most itt áll előttem az egyik, és csak arra tudok gondolni, hogy ha még egyet lépek, elfogy a lábam alól a kő.'},
+  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=eg68b', previousPages:[0,1,4,8,9,13,15,17,19,23,26,28,29,30,32,35,36,40,42,44,45,46,47,49,50,52,54,56,58,60,61,62,64,66,67], fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
+    lead:'Gyerekkoromban mindig kivártam, amíg az utolsó Harparia is eltűnik a felhőben. Most az egyik három lépésre állt tőlem. Azt néztem, hányszor perdül még a kulacs, mielőtt elfogy alóla a kő.'},
   {id:'prixy7', title:'A saját szememmel', dir:'comic/prixy7', revision:'?v=2', fullCover:true, text:prixy7Lettering, alt:prixy7Alt,
     lead:'A lámpás fénye ezúttal megállt a rács előtt. Peris leült mellé a kőre. Azt hittem, azt fogja kérdezni, hogyan halt meg a húga. Azt kérdezte, miért járt le hozzám.'},
   {id:'danzoo6', title:'Csak te', dir:'comic/danzoo6', inserts:[{at:8, files:['glimpse','recognize']},{at:12, files:['search']}], revision:'?v=5', fullCover:true, text:danzoo6Lettering, alt:danzoo6Alt,
@@ -463,7 +463,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
+  letteringToggle.hidden=!['thoros6','danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

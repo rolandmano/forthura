@@ -10,7 +10,7 @@ const lilly5Alt = [
   "Egy másik folyosó, egy behúzott függöny mögött. Lilly egy udvari inas fülébe súg. A fiú felpillant rá, aztán rögtön a földre néz. Az inas súg valamit. Lilly egy nevet visszakérdez, olyan halkan, hogy csak a szája mozdul. Lilly kilép a függöny mögül. A folyosón két szolgáló várja meg, amíg elhalad. Csak azután folytatják a beszélgetést.",
   "Lilly mélyen meghajol Uther előtt. A király az asztala mellől fogadja. Az arca felderül, amikor a nő fölnéz. Uther mosolyogva mutat a mellette álló székre. Lilly leül. Pontosan tudja, melyik névvel kezdje.",
   "Délután. Lilly a lakosztályában bontja ki a haját. Heralda az ablak mellett áll, és odalent a palotaudvarra behajtó kocsikat nézi. Lilly még egy hajtűt kivesz, mielőtt a lány felé fordul.",
-  "Emlékkép a Völgyből. Két lány ül Heralda mellett az iskola udvarán. Az egyik átkarolja a vállát, miközben a másik elé csúsztatja a füzetét. Heralda ceruzával végigvezeti az ujjukat egy soron. Az egyik lány úgy tesz, mintha figyelne. A másik már másolja a választ. Később ugyanaz a két lány karonfogva indul el. Heralda még a padon ül. Három füzetet tart az ölében.",
+  "Emlékkép a Völgyből. Két lány ül Heralda mellett az iskola udvarán. Az egyik átkarolja a vállát, miközben a másik elé csúsztatja a füzetét. Heralda a nyitott füzet fölé hajol. Az egyik lány a tenyerébe támasztja az arcát, a másik már másolja a választ. Később ugyanaz a két lány karonfogva indul el. Heralda még a padon ül. Három füzetet tart az ölében.",
   "Heralda megfordul az ablaknál. Egy pillanatra még reménykedve néz az anyjára. Lilly a fésülködőasztalra teszi a hajtűt. Megcsörren a többi között. Lilly a szék támlájára teszi a kezét.",
   "Az ajtóban árnyék jelenik meg. A folyosóról beeső fényből először csak az aranyfarkas látszik Olivia vállán. Lilly és Heralda egyszerre kapják oda a fejüket. Olivia beljebb lép. Egyikük sem hallotta, hogy odajött.",
   "Olivia megáll a nővére mellett. Végig az anyjához beszél. Olivia most ránéz. Heralda az anyjához fordul. Várja, hogy Lilly közbevágjon.",
@@ -118,11 +118,19 @@ const lilly5Lettering = [
     ["east long",2,38,36,"Írok neked. Olyat, amit egyedül is el tudsz olvasni."]
   ],
   [
+    ["box dark",39.8,0.7,30.1,"A lányomra néztem. Megkönnyebbültem, hogy elmegy. Nem aggódtam, fájdalmat sem éreztem."],
+    ["box dark",2.1,20,33.1,"Végre véget ért az istenek irgalmatlan játéka. Többé nem kellett látnom őt, aki az apjára emlékeztetett."],
+    ["box dark",5.2,34.5,33.8,"Karjait felém nyújtotta. Talán anyai szeretetet várt, de azt nem tudtam megadni neki."],
     ["east",17,70,27,"Indulhatnak."]
   ],
-  [],
   [
-    ["east",6,54,29,"Joben délre vár."]
+    ["box dark",3,4,43,"Fájdalmat okoztam neki, pedig nem érdemelte meg. Az egyetlen hibája az volt, hogy a lányomnak született."],
+    ["box dark",11,91.2,41,"De ahogy a kocsi kigurult, végre fel tudtam lélegezni."]
+  ],
+  [
+    ["east",6,51.4,29,"Joben délre vár."],
+    ["box dark",2,57.4,52,"Olivia elégedetten távozott, miután a kocsi kigurult. A mosolya egy pillanatra megfagyasztotta bennem a lelket."],
+    ["box dark",51,93.2,47,"Mintha a tükörképemet láttam volna."]
   ],
   [
     ["box dark",3,76,48,"Flint ilyenkor már aludt volna. Bármekkora szorultságban voltunk, neki mindig maradt annyi esze, hogy aludjon, amíg lehet."]
@@ -148,16 +156,33 @@ const lilly5Lettering = [
     ["box memory",47,68,50,"Attól fél. Először azt találd ki, mitől fél."]
   ],
   [
-    ["fx white",67,30,30,"ÁÁÁÁ!",-12]
+    ["box dark",2.5,17.4,34,"Még Flint szavain járt az eszem."],
+    ["fx white",67,30,30,"ÁÁÁÁ!",-12],
+    ["box dark",64.3,81.7,33.2,"A sikoly a folyosóról jött. Mire az ajtóhoz értem, újra csönd volt."]
   ],
   [
+    ["box dark",73.8,20.5,23.5,"A forduló mögül zihálást hallottam."],
+    ["box dark",42,36.6,29,"A lepedős lány volt az. Ezúttal kereste a tekintetemet."],
     ["east",2,70,22,"Mi történt?"]
   ],
-  [],
-  [],
-  [],
   [
-    ["east",25,40,22,"Úrnőm…"]
+    ["box dark",61.5,22.3,36,"Megismertem a legkisebb kulcsot. Ponzó mindig azt húzta elő külön."],
+    ["box dark",2,34.9,24,"Vártam, hogy legalább egy ujja megmozduljon."]
   ],
-  []
+  [
+    ["box dark",2.4,4.2,30.3,"Először a szőke haját ismertem föl. Egy pillanatig még a vacsoraasztalnál láttam magam előtt Lionát."],
+    ["box dark",74.7,24,22.8,"A sárgát kerestem a szemében. A feketeség a szemhéjáig ért."]
+  ],
+  [
+    ["box dark",40.4,1.3,29,"Ki akartam mondani a nevét. Elakadt a hangom."],
+    ["box dark",2.4,65,47,"A karma megkoccant a kövön. Mire odafordítottam a gyertyát, már a falon mászott. A boltozat alatt vesztettem szem elől."]
+  ],
+  [
+    ["box dark",68,4.5,29.3,"Arra tartottam a gyertyát, amerre eltűnt. Vártam, hátha megmozdul még valami."],
+    ["east",25,40,22,"Úrnőm…"],
+    ["box dark",60,85,37.5,"A lány hangjára tértem magamhoz. Addig észre sem vettem, hogy visszatartottam a lélegzetem."]
+  ],
+  [
+    ["box dark",3,84,47,"Amit láttam, újabb fegyver volt a kezemben. Ha jól használom, félreállíthatom Lionát."]
+  ]
 ];

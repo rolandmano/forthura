@@ -121,7 +121,7 @@ const laterIssues={
   lilly:[8,12,13,15,17,18,27,40,41,44,45],mangus:[5,8,12,13,15,18,20],attendant:[8,15],heralda:[8,12,13,15,17,18,40],olivia:[8,12,13,15,17,18,27,40,43,44],frostans:[8,15,17,18,24],walter:[8,21],
   prixy:[6,10,14,19,30,32,37,42,46,48],ahel:[6,10,14,19,30,32,37,48],rohendar:[6,10,37],florentos:[6,10,19,30,37],
   divine:[10,32,37,42,46],silverguard:[10],rohan:[10,14,19,30,32,37,42,46,48],noel:[10,32,48],eagleriders:[10,12,14,30,31,32,48],meredy:[5,9,10,13,14,16,19,21,24,34,40],dolor:[10,14,32,48],
-  ered:[11,15,18,32,40],ashlord:[26,31,32,38,41],den:[11,18,21,25,26,31,32,38],holden:[11,14,16,17,21,22,24,25,26,27,31,32,38,45],rod:[11,12,14,17,18,21,24,25,26,31,32,38,45],
+  ered:[11,15,18,32,40],ashlord:[26,31,32,38,41],den:[11,18,21,25,26,31,32,38],holden:[11,14,16,17,21,22,24,25,26,27,31,32,38,45],rod:[11,12,14,17,18,21,24,25,26,31,32,38,41,45],
   julianna:[12,14,18,21,25,31,38,40,44],mimi:[12,13,15,17,18,40],peris:[12,14,19,31,32,42,48],kukorica:[12],ludov:[12],forest:[12],lance:[12,17,20],motherpriest:[12],
   aqrobius:[13],ziasz:[13,18,23],pholine:[13],tailez:[13],parents:[13],
   silverfour:[14,21],assassin:[14],mages:[14],
@@ -196,8 +196,8 @@ function portraitPath(id,filter,legacy19=false){
     if(id==='olivia'||id==='liona')return portraitPath(id,19,true);
   }
   if(filter===43&&id==='prixy')return portraitPath(id,31,true);
-  if(filter===42&&id==='thoros')return portraitPath(id,27);
-  if(filter===42&&id==='lilly')return portraitPath(id,19,true);
+  if(filter===42&&["thoros","woundedleaf","pirter","ashlord","rod","nuvillagate","valleygate","harpariahandler","courtgardener","gidion","gidionwife","guard","goldenguard","valleyexile","secretguest","waterpage","sunnychildren","lilly","trunkvalets","harparia","ashcart","ashcarter","applemerchant","breadhouse","laundrywoman","rootmouse","nuvillamounts"].includes(id))return 'cast/'+id+'-eg68.webp?v=2';
+
   if(filter===41){
     if(id==='danzoo')return portraitPath(id,40);
     if(id==='julianna')return portraitPath(id,26);

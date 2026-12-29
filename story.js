@@ -349,10 +349,17 @@ const cast = [
   [41,"valleygate","A völgyi kapuőr","A Büszkeségek Völgyének őre","A szekerek már a kapu előtt sorakoznak. Egy pillantás Rayos vértjére, és az őr int a társainak, hogy engedjék át a lovakat."],
   [41,"harpariahandler","A felszállóhely katonája","A Harpariák kísérője","Rayos kérésére közelebb vezet egy madarat. Addig tartja a kengyelt, amíg Thoros biztosan ül a nyeregben."],
   [41,"courtgardener","A kertész","Az első udvar gondozója","A sekély víz a palota kertje felé fut. A kertész félrehúzza a locsolóedényét a három poros utazó elől."],
-  [41,"valleyexile","A nefilin asszony","Thoros emléke a Völgyből","Amikor az aranyvértesek kirángatják az utcára, még ég odabent a lámpája. Mire Thoros újra kinéz, csak egy cipőt lát a köveken."],
-  [41,"secretguest","A távozó nemes","A Sárospatak utca vendége","A köpenye még a széktámlán lóg, de ő már az ajtónál áll. Mielőtt kilépne, megnézi, üres-e a folyosó."],
+  [41,"valleyexile","A félnefilin asszony","Thoros emléke a Völgyből","A kendő alól kicsúszik a haja. Visszafordul a fél pár cipőért. Reggelre a cipőben megáll az esővíz."],
+  [41,"secretguest","A távozó nemes","A Sárpatak utca vendége","Éjjel a nevén szólítja Thorost. Másnap átnéz fölötte, és két alma árát kérdezi."],
   [41,"waterpage","A csarnok szolgálója","A palota szolgálatában","Gidion felesége int neki. Mire a vendégek újra útnak indulnak, Rayos már ivott egy pohár vizet."],
-  [41,"sunnychildren","Az udvaron játszó gyerekek","Thoros álma a békéről","Egyikük mezítláb szalad, a másik egy kendőt húz maga után. Az utca végén tárva-nyitva áll a kapu."],
+  [41,"sunnychildren","Az udvaron játszó gyerekek","Thoros álma a békéről","A lisztes orrú gyerek megosztja a kenyeret a kisebbel. Az öregkor is Thoros elképzelése."],
+  [41,"ashcart","Az asszony és az alvó gyerek","A kapu előtt várakozók","Az asszony a kendőjét csavarja. Amikor a szekér megrándul, visszaigazítja a gyerek feje alá az üres liszteszsákot."],
+  [41,"ashcarter","Az ashayi kocsis","A feltorlódott szekereknél","A két pokrócot szállító kocsis újra elmagyarázza az őröknek, melyik házban lakott, mielőtt útnak indult."],
+  [41,"applemerchant","Az almaárus","A piaci árus","Thoros emlékében az ő standjánál kérdezi meg az éjjeli vendég, mennyibe kerül két alma."],
+  [41,"breadhouse","A ház lakói","Thoros elképzelt jövője","Az udvarról felkiáltanak az ablakba, hogy tegyék le hűlni a kenyeret. A gyerekeket vacsorára várják vissza."],
+  [41,"laundrywoman","A lepedőt leszedő asszony","Egy gyerekkori emlék","Gyerekként Thoros még a madarak után néz. Az asszony káromkodva lehúzza a szakadt lepedőt a kötélről."],
+  [41,"rootmouse","A tisztás kis állata","Éjszakai látogató","Rayos egy falatot dob a parázson túlra. A sötétből egy apró állat fut érte. Alig rezdül utána a fű."],
+  [41,"nuvillamounts","A nuvillai lovak","Két úti hátas","A sötét lovon Pirter ül. A másik ló Rayost és mögötte Thorost viszi le a köves lejtőn."],
   [42,"teaboy","A teát hozó fiú","Reggeli Égtoronyban","A rács elé teszi a tálcát, aztán hátrébb húzódik. Megvárja, amíg Prixy magától nyúl a csészéért."],
   [43,"serila","Serila","A Boszorkányerdő lakója","Futóbab kúszik a kunyhója ereszéig. Amikor az ajtó kinyílik, Serila még egy csészét tesz az asztalra. A herceget már a nevén szólítja."],
   [43,"palacevoice","A hang az ajtó mögül","Éjszakai levéldiktálás","A király hajnalig vár választ. Mielőtt a levél útnak indul, a diktáló még egyszer hallani akarja az utolsó mondatot."],
@@ -661,6 +668,7 @@ const prixy7Profiles={
   }
 };
 const thoros6Profiles={
+  rod:{role:"Az átadott levél",bio:"Thoros egyetlen mozdulatra emlékszik. Amikor Rodnak megmutatta a fekete lapot, épp így nyúlt a gallérjához."},
   "thoros": {
     "role": "Ashay egyik túlélője",
     "bio": "Télkikötőből hajóval indulna Holdenhez. Pontosan tudja, hol kell elválnia az útitársaitól. Aztán Rayos leszáll a lóról."
