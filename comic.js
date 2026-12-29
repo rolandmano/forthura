@@ -100,7 +100,7 @@ const issues=[
     lead:'A harmadik lépésnél már a sarkam mögött se maradt kő. Gunther azt mondta, nézzek rá. A zakója vállán, az aranyhímzés mellett volt egy porszem.'},
   {id:'lilly5', title:'Három gyertya', dir:'comic/lilly5', revision:'?v=lilly5-11-kez', fullCover:true, text:lilly5Lettering, alt:lilly5Alt,
     lead:'Az Anya már kérés nélkül is kikészíti nekem a három gyertyát. Ma reggel azt kérdezte, miért nem hozom magammal a lányaimat. Délután Heralda is kérdezett valamit. Mikor mehetünk haza?'},
-  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=eg68b', previousPages:[0,1,4,8,9,13,15,17,19,23,26,28,29,30,32,35,36,40,42,44,45,46,47,49,50,52,54,56,58,60,61,62,64,66,67], fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
+  {id:'thoros6', title:'Ugyanaz az ég', dir:'comic/thoros6', revision:'?v=eg68b-kapu32-pad57-lilly65', previousPages:[0,1,4,8,9,13,15,17,19,23,26,28,29,30,32,35,36,40,42,44,45,46,47,49,50,52,54,56,58,60,61,62,64,66,67], fullCover:true, text:thoros6Lettering, alt:thoros6Alt,
     lead:'Gyerekkoromban mindig kivártam, amíg az utolsó Harparia is eltűnik a felhőben. Most az egyik három lépésre állt tőlem. Azt néztem, hányszor perdül még a kulacs, mielőtt elfogy alóla a kő.'},
   {id:'prixy7', title:'A saját szememmel', dir:'comic/prixy7', revision:'?v=2', fullCover:true, text:prixy7Lettering, alt:prixy7Alt,
     lead:'A lámpás fénye ezúttal megállt a rács előtt. Peris leült mellé a kőre. Azt hittem, azt fogja kérdezni, hogyan halt meg a húga. Azt kérdezte, miért járt le hozzám.'},

@@ -5,7 +5,7 @@ const thoros6Alt = [
   "A két adramingolyó még a táskában van. Pirter egyetlen lámpásra mutat Nuvilla tornyán. Thoros tovább tartja a sebesültet.",
   "A sebesült a kövek fugájába kapaszkodik. Int, hogy Thoros hagyja a kötést. A kukucskálóban fény gyullad.",
   "Pirter leengedi a kezét a csatról. Az őr a kopott lépcsőre világít, aztán levezeti őket a pincébe.",
-  "Pirter pokrócot terít le. Thoros a falhoz segíti a katonát. A horpadt vért csatja beleakadt az ingbe.",
+  "Pirter pokrócot terít le. Thoros a falhoz segíti Rayost, majd segít kioldani az ingébe akadt mellvértcsatot.",
   "A levél Ashay tróntermét idézi. A hüvely a padlóhoz koccan. A katona még a markolatot fogja, Thoros a vászonért nyúl.",
   "Thoros friss vásznat igazít a régi kötés helyére. A katona észreveszi a mosolyát. A mécses két oldalán egymást nézik.",
   "A katona megérinti, majd elengedi Thoros csuklóját. A mécses felé fordulva fülig pirul.",
@@ -31,7 +31,7 @@ const thoros6Alt = [
   "Rayos egy falatot dob a parázson túlra. Egy apró erdei egér szalad érte. A repedt gyökér nyitott tenyérre emlékeztet.",
   "Thoros képzeletében egy asszony a konyhaablakhoz szól. A lisztes orrú gyerek megosztja a kenyeret, majd kiszalad a nyitott kapun.",
   "A gyerek estére hazatér. Thoros elképzeli, hogy megöregszik, és békében hunyja le a szemét. Az erdőben virrad.",
-  "Szekerek torlódnak a Völgy kapujánál. A nedves kendőből víz csorog az asszony lábára. Visszaigazítja a liszteszsákot az alvó gyerek feje alá.",
+  "Pirter a szekérsor mellett lovagol a Völgy kapuja felé. A Rayos mögött ülő Thoros lenéz az egyik szekérre, ahol egy gyerek üres liszteszsákon alszik. A lovasok a kapu lépcsőjéhez közelednek.",
   "Pirter a sor mellett léptet. Az őr meglátja a levelet, aztán a kadétcsatot. A lovasokat átengedik, a kocsis tovább magyarázkodik.",
   "A házak és a lépcső között elágazik az út. Thorost egy ferde zsalu a régi szobájára emlékezteti.",
   "Thoros lecsúszik a lóról. Pirter visszaadja a táskát, és a fehér zászlók felé mutat.",
@@ -53,10 +53,10 @@ const thoros6Alt = [
   "Az őr végigméri a köpenyt és a horpadt vértet. Pirter tiltakozik. Az őr továbbra is útjukat állja.",
   "Thoros hátralép. Gidion Colt és a felesége érkezik. A palotaőr végre utat enged.",
   "Gidion felesége a pad felé fordul. Rayos leül. Az asszony odahívja a szolgálót, és a pohárra mutat.",
-  "Gidion megszorítja Pirter alkarját. Felidézik, hogyan dolgoztak együtt az ashayi mágiahárítón.",
+  "Gidion megszorítja Pirter alkarját. Felidézik, hogyan dolgoztak együtt az ashayi mágiahárítón. Mögöttük Thoros áll, Rayos a kék párnás padon ül.",
   "Gidion elengedi Pirtert. Dén felől kérdez. Thoros a köztük maradt üres helyet nézi.",
   "Gidion az őrre pillant, aztán lehajol Pirterhez. Rayos vizet kap. A pohár talpáról víz cseppen a pad mellé.",
-  "Gidion mindhármukat meghívja. A felesége vizet kínál Rayosnak. Thoros meglátja az asszony hegyes fülét.",
+  "Gidion mindhármukat meghívja. Rayos a padon ül, kezében a pohárral. Gidion felesége lehajol hozzá, és megkérdezi, kér-e még vizet. Thoros meglátja az asszony hegyes fülét.",
   "Az ajtórésből látszik, ahogy aranyvértesek hurcolnak el egy félnefilin asszonyt. A hátrahagyott cipőben reggelre megáll az esővíz.",
   "Az őr fejet hajt Gidion felesége előtt. Thoros félreáll a kancsóval érkező szolgáló elől. A márványon sáros nyom marad.",
   "A Sárpatak utcai vendég sáros csizmáját a zsámolyra teszi. Hajnalban kikémlel, majd a saját nyomába lép.",
@@ -64,7 +64,7 @@ const thoros6Alt = [
   "Gidion árnyéka Thorosra vetül. A Mester a kadétvért után a fiú szemébe néz.",
   "Thoros kihúzza magát. Mielőtt válaszolhatna, a csarnok túlsó végén ajtó nyílik. Lilly két lakájjal érkezik.",
   "Lilly félrehúzza a köpenyét, és Pirterhez lép. Az intéző felegyenesedik. Lilly mindhármukhoz fordul.",
-  "Lilly int Rayosnak, hogy maradjon ülve. Pirter a jelentését sürgeti. Lilly őt a csarnokban marasztalja.",
+  "Lilly a pad mellett állva int Rayosnak, hogy maradjon ülve. A katona kezében még ott a pohár. Lilly Pirter felé fordul. Az intéző sürgeti a jelentést, Lilly állva válaszol, és a csarnokban marasztalja.",
   "Az egyik lakáj a lépcsőhöz indul, a másik kivárja, hogy Rayos letegye a poharat. Lilly a gallértól Thoros szeméig emeli tekintetét, majd távozik.",
   "Rayos feláll. Thoros leereszti a vállát, Rayos ráteszi a kezét. Ezúttal nem kapja el a tekintetét.",
   "Rayos mosolyogva állja Thoros tekintetét. Thoros kiszabadítja a pántot Rayos tenyere alól, és az első foknál váró lakájhoz szól."
@@ -76,7 +76,7 @@ const thoros6Lettering = [
   ],
   [ // 1
     ["long box",3,12,46,"Forradalom után 2210. esztendő, a harmadik nyár. Limpia, Teknős-hegység."],
-    ["box dark",3,29,38,"Sokáig hallottam, ahogy a kő egyre messzebbről koppan."],
+    ["box dark",3,25,44,"A katona talpa alól kicsúszott egy kő. Ahogy gurult lefelé a lejtőn, egyre halkabban koppant a sziklákon."],
     ["box dark",3,90,40,"Aztán egyszerre az egész súlya rám nehezedett."]
   ],
   [ // 2
@@ -105,13 +105,13 @@ const thoros6Lettering = [
   [ // 6
     ["box dark",54,1,43,"Két pokrócot kaptunk, vizet meg egy csík tiszta vásznat."],
     ["box dark",3,28,44,"A szárazabbikra egyedül akart leülni. Félig sikerült."],
-    ["box dark",3,90,40,"Kétszer is elakadt a csat. Remegett a keze."]
+    ["box dark",3,88,44,"Rayos mellvértjének csatja beleakadt az ingébe. Remegett a keze, így segítettem kioldani."]
   ],
   [ // 7
     ["box dark",3,22,42,"A trónteremben is remegett. Dandarion mellől néztem föl, akkor láttam meg a levelet."],
     ["fx white",5,45,21,"Kopp",-7],
     ["box dark",3,86,37,"Azt hittem, mond valamit Ashayról."],
-    ["box dark",48,88,49,"Én is mondhattam volna. Pont azt, amit később ő mondott nekem."]
+    ["box dark",48,88,49,"Meg akartam köszönni Rayosnak, hogy kihozott Ashayból."]
   ],
   [ // 8
     ["east",3,4,26,"Szólj, ha fáj."],
@@ -125,17 +125,17 @@ const thoros6Lettering = [
     ["box dark",3,76,42,"Olyan könnyen ért hozzám, hogy bármikor elhúzhattam volna a kezem."]
   ],
   [ // 10
-    ["box dark",3,3,41,"Már a nyelvemen volt, hogy Thomas. Ashayban egyszer már szerencsét próbáltam vele."],
+    ["box dark",3,3,41,"Már majdnem azt mondtam, hogy Thomas vagyok. Ashayban az álnév mellé azt is ki kellett találnom, hol szolgálok."],
     ["east",6,21,21,"Thoros."],
-    ["box dark",3,54,40,"Itt még azt se kérdezték, melyik egységhez tartozom. A pokróc ráért."],
+    ["box dark",3,54,40,"Rayos bólintott. Visszaültem mellé, és akkor a várról kezdett beszélni."],
     ["long",3,69,28,"Még mindig nem fér a fejembe, hogy elvesztettük a várat."],
     ["long tr",33,87,64,"A Dandarionok évszázadok óta tartották Ashayt. Nálunk gyerekkoromban mindig azt mondták, ha nagy a baj, menj a várba."]
   ],
   [ // 11
-    ["box dark",3,3,42,"Csak azt láttam magam előtt, ami a raktár ajtajának résén át látszott a várból."],
+    ["box dark",3,3,42,"Rayos szavairól az ostrom jutott eszembe. A várat a raktár ajtajának résén át láttam."],
     ["east",42,28,26,"Te hol harcoltál?"],
-    ["box dark",3,48,35,"A keleti szárnynál. A kadét elhitte. Csakhogy Rayos ott szolgált."],
-    ["box dark",53,53,44,"Átvezényeltek? Ki adta ki a parancsot?"],
+    ["box dark",3,48,35,"Majdnem rávágtam, hogy a keleti szárnynál. Ashayban egy kadét már elhitte ezt."],
+    ["box dark",53,53,44,"Rayos viszont ott szolgált. Neki azt is meg kellett volna mondanom, ki vezényelt át."],
     ["long west",62,84,35,"Tegyem közelebb a vizet? Innen nem éred el."]
   ],
   [ // 12
@@ -190,7 +190,7 @@ const thoros6Lettering = [
   [ // 23
     ["box dark",3,2,68,"Már rajta volt a vért. Elmeséltem, mennyit fizethetek a gazdának, ha télen megint megsüllyed a lépcső."],
     ["long tl",3,25,43,"Hogy cserélnék ki azt a gerendát? Ahhoz a fél házat szét kéne szedni."],
-    ["long tr",53,53,45,"Mindegy, uram. Csak ne nekem kelljen fogni a végét, amíg ráállnak."],
+    ["long tr",53,53,45,"Fél ház? Akkor végre csak fél lakbért fizetek, uram."],
     ["box dark",3,84,44,"Rég másról beszéltünk, mire észrevettük, hogy kivilágosodott. Már régen el kellett volna indulnia."]
   ],
   [ // 24
@@ -236,13 +236,12 @@ const thoros6Lettering = [
   ],
   [ // 31
     ["box dark",3,3,32,"Vissza is jött."],
-    ["box dark",3,19,39,"Mi mindent kellene ehhez elfelejteniük azoknak, akik most odalent élnek?"],
+    ["box dark",3,19,39,"Mi kellene ahhoz, hogy a gyerekeknek ne kelljen a háborútól félve felnőniük?"],
     ["box dark",3,64,37,"Még egyszer magam elé idéztem a lisztes orrát. Vajon milyen öregen hunyná le a szemét…"],
     ["box dark",3,85,48,"…ha egyetlen éjszakán se kellene kivárnia, amíg elhalkul a csizmák kopogása?"]
   ],
   [ // 32
-    ["box",3,3,40,"A Büszkeségek Völgye előtt"],
-    ["box dark",3,91,45,"Nekikoccant a feje a deszkának. Meg se ébredt."]
+    ["box",3,3,40,"A Büszkeségek Völgye előtt"]
   ],
   [ // 33
     ["box dark",3,2,32,"Azt hittem, hátraküld."],
@@ -255,7 +254,7 @@ const thoros6Lettering = [
     ["box dark",56,24,41,"A mellékutcákon át kiérnék a kikötőbe. A sarkon megkérdezhetném, mikor indul hajó északra."],
     ["box dark",3,44,29,"A pékség illata… Most futná egy egész veknire."],
     ["box dark",3,74,42,"A zsalu pont úgy állt, mint a Sárpatak utcában. Akár a székem is ott lehetne."],
-    ["box dark",55,83,42,"Mióta nem kellett már megvárnom azt a három dobbanást?"]
+    ["box dark",55,83,42,"Amikor Dandarion jött, mindig kivártam az utolsó három lépését a lépcsőn. Milyen rég volt már."]
   ],
   [ // 35
     ["box dark",3,29,41,"Még a földön is úgy ingott a lábam, mintha lovon ülnék."],
@@ -298,7 +297,7 @@ const thoros6Lettering = [
   [ // 42
     ["long west",49,3,48,"A lovat még meg lehet állítani. Ezzel mit csinálok, ha elindul, mielőtt rendesen ülnék rajta?"],
     ["long east",3,34,47,"Előre ülsz, én meg mögéd. Megvárjuk, amíg rendesen megfogod a nyerget."],
-    ["long tl",28,85,47,"Segítene fölszállni? Egy hátason mennénk ketten."]
+    ["long tl",28,85,47,"Segítene fölszállni? Ketten mennénk egy hátason."]
   ],
   [ // 43
     ["box dark",49,19,47,"Ugyanaz a gyerek voltam, aki még mindig ott állt a lepedő alatt."],
@@ -350,7 +349,7 @@ const thoros6Lettering = [
     ["box dark",3,53,45,"Ahogy elengedte magát, a kötés szélén megsötétedett a vászon."]
   ],
   [ // 54
-    ["box dark",55,3,40,"Most először láttam így felengedni Pirtert."],
+    ["box dark",60,2,38,"Most először láttam így felengedni Pirtert."],
     ["long west",49,36,48,"Ashayban láttalak utoljára. Déntől jött a felkérés, hogy építsünk mágiahárítót a várnak."],
     ["long",50,51,47,"Veled jártam végig a falat, hogy lássam, hová fér el."],
     ["long east",3,75,54,"Emlékszem. Dén minden reggel kijött megnézni, meddig jutottatok."],
@@ -367,7 +366,7 @@ const thoros6Lettering = [
     ["box dark",3,83,39,"Még a cseppeket is hallottam, ahogy a pad mellé hullottak."]
   ],
   [ // 57
-    ["long west",30,14,53,"Ha végeztél nála, gyertek el hozzánk enni. Mind a hárman."],
+    ["long tl",2,21.2,54,"Ha végeztél nála, gyertek el hozzánk enni. Mind a hárman."],
     ["long",3,39,29,"Nálunk legalább végig tudjuk mondani, amit elkezdtünk."],
     ["east",3,53,33,"Kér még vizet?"],
     ["box dark",4,90,38,"Félnefilin volt. A Mester felesége."]
@@ -409,9 +408,9 @@ const thoros6Lettering = [
     ["long tl",35,87,43,"A lakájok megmutatják a szobáikat."]
   ],
   [ // 65
-    ["long tl",19,21,56,"Magának tiszta kötést is hoznak, katona. Maradjon ülve, kérem. Mindjárt fölsegítik."],
-    ["long west",47,50,49,"Nem szállásért jöttem, úrnőm. Jelentenem kell a királynak, amíg van mit kezdenie a hírrel."],
-    ["long tr",26,86,46,"Tudom, Pirter. Maradjon a csarnokban. Szólok, hogy fogadja."]
+    ["long west",30,11,34,"Magának tiszta kötést is hoznak, katona. Maradjon ülve, kérem. Mindjárt fölsegítik."],
+    ["long west",40,42,39,"Nem szállásért jöttem, úrnőm. Jelentenem kell a királynak, amíg van mit kezdenie a hírrel."],
+    ["long east",22,80,36,"Tudom, Pirter. Maradjon a csarnokban. Szólok, hogy fogadja."]
   ],
   [ // 66
     ["box dark",30,14,49,"Mintha már a leszállás előtt tudta volna, hogy hárman jövünk."],

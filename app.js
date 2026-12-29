@@ -196,7 +196,7 @@ function portraitPath(id,filter,legacy19=false){
     if(id==='olivia'||id==='liona')return portraitPath(id,19,true);
   }
   if(filter===43&&id==='prixy')return portraitPath(id,31,true);
-  if(filter===42&&["thoros","woundedleaf","pirter","ashlord","rod","nuvillagate","valleygate","harpariahandler","courtgardener","gidion","gidionwife","guard","goldenguard","valleyexile","secretguest","waterpage","sunnychildren","lilly","trunkvalets","harparia","ashcart","ashcarter","applemerchant","breadhouse","laundrywoman","rootmouse","nuvillamounts"].includes(id))return 'cast/'+id+'-eg68.webp?v=2';
+  if(filter===42&&["thoros","woundedleaf","pirter","ashlord","rod","nuvillagate","valleygate","harpariahandler","courtgardener","gidion","gidionwife","guard","goldenguard","valleyexile","secretguest","waterpage","sunnychildren","lilly","trunkvalets","harparia","ashcart","ashcarter","applemerchant","breadhouse","laundrywoman","rootmouse","nuvillamounts"].includes(id))return 'cast/'+id+'-eg68.webp?v=3';
 
   if(filter===41){
     if(id==='danzoo')return portraitPath(id,40);

@@ -353,7 +353,7 @@ const cast = [
   [41,"secretguest","A távozó nemes","A Sárpatak utca vendége","Éjjel a nevén szólítja Thorost. Másnap átnéz fölötte, és két alma árát kérdezi."],
   [41,"waterpage","A csarnok szolgálója","A palota szolgálatában","Gidion felesége int neki. Mire a vendégek újra útnak indulnak, Rayos már ivott egy pohár vizet."],
   [41,"sunnychildren","Az udvaron játszó gyerekek","Thoros álma a békéről","A lisztes orrú gyerek megosztja a kenyeret a kisebbel. Az öregkor is Thoros elképzelése."],
-  [41,"ashcart","Az asszony és az alvó gyerek","A kapu előtt várakozók","Az asszony a kendőjét csavarja. Amikor a szekér megrándul, visszaigazítja a gyerek feje alá az üres liszteszsákot."],
+  [41,"ashcart","A szekéren alvó gyerek","Várakozó a Völgy kapujánál","Thoros a nyeregből pillantja meg. A gyerek egy üres liszteszsákon alszik a kapu előtt várakozó szekéren."],
   [41,"ashcarter","Az ashayi kocsis","A feltorlódott szekereknél","A két pokrócot szállító kocsis újra elmagyarázza az őröknek, melyik házban lakott, mielőtt útnak indult."],
   [41,"applemerchant","Az almaárus","A piaci árus","Thoros emlékében az ő standjánál kérdezi meg az éjjeli vendég, mennyibe kerül két alma."],
   [41,"breadhouse","A ház lakói","Thoros elképzelt jövője","Az udvarról felkiáltanak az ablakba, hogy tegyék le hűlni a kenyeret. A gyerekeket vacsorára várják vissza."],
