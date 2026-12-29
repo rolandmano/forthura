@@ -142,7 +142,7 @@ const lilly6Lettering = [
     ["box dark",4,72,44,"Pár éjszaka alatt Ivan elmondta, mire várt a családja a Valkűrök bukása óta. A Thodorokban hát nem csalódtam."]
   ],
   [
-    ["box dark",4,6,45,"Ha Danzoo él, a lányom története egyetlen szaván múlik. Ha meghalt, idebent Julianna már egyedül beszélhet a királlyal."],
+    ["box dark",4,6,45,"Ha Danzoo él, elmondhatja Uthernek, ki lökte le. Mi lesz, ha Oliviát nevezi meg? Ha a fiú halálhírét hozzák, Julianna már ott van a király mellett. Ő súghatja meg neki elsőként, mit tegyen."],
     ["box dark",3,78,43,"Azt már tudtam, ki mit veszíthet ezen az éjszakán."]
   ],
   [

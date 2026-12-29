@@ -155,8 +155,12 @@ const prixy8Lettering = [
   [
     ["east long",3,3,43,"A csapattal idefentről jöttünk be érted. A járatot az alsó szintről is el lehet érni."]
   ],
-  [],
-  [],
+  [
+    ["box dark",3,74,27,"Minden fokon megvártuk egymást. A kanyaron túl elhalt mögöttünk a csizmák zaja."]
+  ],
+  [
+    ["box dark",37,42,36,"A kezem még mindig a falat kereste. Most csak a szél ért a tenyeremhez."]
+  ],
   [
     ["box dark",3,81,41,"Nem hittem, hogy még egyszer innen nézem majd a várost. Azt végképp nem, hogy ha följövök a mélyből, Divine is itt áll velem."]
   ],

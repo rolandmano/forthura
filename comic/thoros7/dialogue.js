@@ -53,14 +53,17 @@ const thoros7Lettering = [
     ["tr long",48,39,50,"Lilly úrnő kérésére hoztam ezeket. Ha megengedik, előbb megnézem, hol kell rajtuk igazítani."],
     ["east long",2,81,48,"Kezdjük magával. Mutassa meg, meddig tudja kényelmesen emelni a karját."]
   ],
-  [],
+  [
+    ["box dark",3,36,22,"A pincében még átázott a kötése. Most végre száraz volt."]
+  ],
   [
     ["tl",2,31,39,"Ebben még le is tudok ülni."],
     ["tr",69,37,29,"Ez volt a terv."],
     ["tl",42,86,37,"Most maga következik."]
   ],
   [
-    ["tl",45,53,44,"Forduljon egy kicsit az ablak felé, kérem."]
+    ["tl",45,53,44,"Forduljon egy kicsit az ablak felé, kérem."],
+    ["box dark",74,72,24,"Már vártam, hogy a szememről kérdezzen. Joben csak a mérőszalagért nyúlt."]
   ],
   [
     ["box dark",32,86,66,"A testemből éltem. Tudtam, mit kezdjek vele, ha néznek. Most az első gondolatom az volt, hogy eltakarjam magam."]
@@ -190,8 +193,11 @@ const thoros7Lettering = [
     ["box dark",2,36,49,"Egy ideje már csak a száját néztem. Szinte semmit sem hallottam abból, amit mond."],
     ["box dark",3,63,43,"Attól féltem, hogy beleszerettem. És hogy ha még egyszer összepakolok, megint egyedül indulok el, mielőtt megkérdezném, jönne-e velem Oázisba."]
   ],
-  [],
   [
+    ["box dark",3,3,28,"Egy pillanatig attól féltem, elhúzza a kezét. Aztán rám nézett."]
+  ],
+  [
+    ["box dark",30,60,32,"A selyem átmelegedett az arcom alatt. Rayos keze még mindig a derekamon pihent."],
     ["east",24,74,35,"Téged vártalak."]
   ]
 ];
