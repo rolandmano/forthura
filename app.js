@@ -141,6 +141,7 @@ for(const id of ['liona','thomas']){
   if(!laterIssues[id].includes(39))laterIssues[id].push(39);
   laterIssues[id].sort((a,b)=>a-b);
 }
+for(const id of Object.keys(thoros8Profiles)) (laterIssues[id]??=[]).push(51);
 const appearances=(chapter,id)=>[chapter,...(laterIssues[id]||[])];
 function portraitPath(id,filter,legacy19=false){
   if(filter===29&&["marco","sierrastaff","lorena","jaffar","vakond","miners","oldminer","bittenminer","phoenixwatch","mauronik","greatmauronik","wraiths","lavosmages","runewolves"].includes(id))return 'cast/'+id+'-29.webp?v=ehseg60v1';
@@ -173,6 +174,7 @@ function portraitPath(id,filter,legacy19=false){
   if((filter===3&&['danzoo','liona'].includes(id))||(filter===4&&['prixy','ahel'].includes(id))||(filter===5&&id==='lilly'))return `cast/${id}-${filter}.webp`;
   if(filter===2&&['thomas','spancer','lender','forest','eagle','ravens','uther','ginerva','ludov'].includes(id))return 'cast/'+id+'-2.webp';
   if(filter===1&&['julia','amanda','lorena','soldier','escape','frost'].includes(id))return 'cast/'+id+'-1.webp';
+  if(filter===52&&Object.hasOwn(thoros8Profiles,id))return 'cast/'+id+'-52.webp';
   if(filter===51&&['zakura','zork','zikka','omega'].includes(id))return 'cast/'+id+'-51.webp';
   if(filter===50){
     if(id==='lilly'||id==='pirter')return portraitPath(id,46);
@@ -250,7 +252,7 @@ function portraitPath(id,filter,legacy19=false){
   if(id==='prixy'&&filter===15)return 'cast/prixy-7.webp';
   return `cast/${id}.webp${id==='leva'?'?v=4':''}`;
 }
-const chapterProfiles={22:rod3Profiles,17:thoros2Profiles,23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles,51:zakuraProfiles};
+const chapterProfiles={22:rod3Profiles,17:thoros2Profiles,23:thoros3Profiles,24:lorenaProfiles,26:rod4Profiles,27:thoros4Profiles,28:ginerva5Profiles,29:marcoProfiles,30:lorena2Profiles,31:prixy5Profiles,32:rod5Profiles,33:thoros5Profiles,34:ginerva6Profiles,35:marco2Profiles,36:lorena3Profiles,37:ginerva7Profiles,38:prixy6Profiles,39:rod6Profiles,40:danzoo5Profiles,41:lilly5Profiles,42:thoros6Profiles,43:prixy7Profiles,44:danzoo6Profiles,45:lilly6Profiles,46:thoros7Profiles,47:prixy8Profiles,48:danzoo7Profiles,49:ahelProfiles,50:lilly7Profiles,51:zakuraProfiles,52:thoros8Profiles};
 chapterProfiles[20]=prixy4Profiles;
 chapterProfiles[15]=rod2Profiles;
 chapterProfiles[25]={

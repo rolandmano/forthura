@@ -392,8 +392,71 @@ const cast = [
   [50,"zaksister","Zakura húga","Az elveszített testvér","A nővére az édesanyjukkal együtt idézi fel. A veszteségükről még magában is alig tud beszélni."],
   [50,"arkwoman","Az asszony a megállóban","Arkanória lakója","Az esőben megigazítja a kisfiú csuklyáját. Zakura az autó ablakán át látja őket."],
   [50,"arkboy","A kisfiú a megállóban","Arkanória lakója","Az esőben is két kézzel szorítja a kis fémmadarat. Felnéz a fölé hajoló asszonyra."],
-  [50,"arksmiths","A hídépítők","Arkanória mesterei","Éjjel is dolgoznak a sérült hídon. Kalapácsaik fénye visszaverődik a vizes kövekről."]
+  [50,"arksmiths","A hídépítők","Arkanória mesterei","Éjjel is dolgoznak a sérült hídon. Kalapácsaik fénye visszaverődik a vizes kövekről."],
+  [51,"underboy","A kisfiú az oszlop mögött","Az első őr","Azt mondja a húgának, hogy már kettőt is evett. A saját fél gyümölcsét felkínálja Thorosnak, az egészet pedig elteszi holnapra. Mielőtt elalszik, egyetlen ígéretet kér."],
+  [51,"undergirl","A vörös hajú kislány","A kisfiú húga","Amikor végre gyümölcsöt kap, az első kérdése az, hogy a bátyjának jutott-e. Emlékszik rá, mit ígért neki tegnap és tegnapelőtt."],
+  [51,"bakeryboy","A szeplős kisfiú","Tél a pékség mögött","Thoros már a nevére sem emlékszik. Arra viszont igen, hogyan szuszogott mellette, és hogy egy darab kenyeret félretett reggelre."],
+  [51,"valleystreet","A Völgy utcagyerekei","Thoros emléke","A vödröt cipelő gyereknek mindkét kezére szüksége van, hogy elbírja a vizet. A sikátorban egy bekötött szemű lány és egy mankós fiú húzódik meg. Amikor meglátja a kimerült herceget, Thorosnak ők is eszébe jutnak."],
+  [51,"guardianvision","A Fellegvár angyala","Thoros gyermekkori álma","Amikor a hideg kövön feküdt, a kis Thoros azt képzelte, hogy az angyalok leszállnak érte, és hazaviszik. A szárnyas alakot így látta álmában."],
+  [51,"hearthbeggar","A koldus a tűznél","Egyetlen éjszakára","Megengedte a kis Thorosnak, hogy megmelegedjen a tüzénél. Reggelre a kisfiú ismét egyedül maradt."]
 ];
+const thoros8Profiles={
+  "thoros": {
+    "name": "Thoros Berendik",
+    "role": "Az őrségváltás",
+    "bio": "A fiú azt kérdezi tőle, mit kell tennie egy gyümölcsért. Thorosnak csak ekkor jut eszébe, hogy egy havas estén maga is pontosan ezt kérdezte Edmundtól."
+  },
+  "woundedleaf": {
+    "name": "Rayos",
+    "role": "Ashay gárdistája",
+    "bio": "Először a fehér farkast figyeli, aztán a kőbe faragott gyerekeket. Amikor a kisfiú tiltakozik, hogy nem aludt el az őrhelyén, Rayos katonásan igazat ad neki."
+  },
+  "danzoo": {
+    "name": "Danzoo Lurthea",
+    "role": "Limpia trónörököse",
+    "bio": "Megörül a gondolatnak, hogy esetleg más is örökölheti a trónt. A kezén átfutó erő Thomasra emlékezteti. A sötét lépcső mélységét egy gyümölccsel próbálja megmérni."
+  },
+  "liona": {
+    "name": "Liona Lurthea",
+    "role": "A fésű emléke",
+    "bio": "Tizenkét éves koráig ő is azt hitte, hogy képtelen varázsolni. Thorosnak elmeséli, mi minden lebegett a szobájában azon a reggelen, amikor először ébredt fel benne a mágia."
+  },
+  "goldvisor": {
+    "name": "A sebhelyes aranykatona",
+    "role": "A zárt rostély mögött",
+    "bio": "Azon az éjszakán megkímélte Thoros életét. A palotában leveszi a sisakját, és szó nélkül néz a távolodó férfi után. Néhány perccel később már fegyveresekkel közeledik."
+  },
+  "pitwolf": {
+    "name": "A fehér óriásfarkas",
+    "role": "A kék nyomok",
+    "bio": "Először Danzoo elé áll, aztán megszimatolja Thorost, és végignyalja az arcát. Mancsainak nyoma a vaksötétben is elvezeti a társaságot a labirintusig."
+  },
+  "holden": {
+    "name": "Holden Thodor",
+    "role": "Egyetlen éjszaka",
+    "bio": "A palota folyosóján Thorosnak eszébe jut a Sárpatak utcai ajtó. Sokáig abban reménykedett, hogy később is Holden volt az, aki megkímélte az életét."
+  },
+  "edmund": {
+    "name": "Edmund",
+    "role": "A kenyér ára",
+    "bio": "A hóesésben friss kenyeret nyújtott a kis Thorosnak. Most egy másik gyerek kérdése idézi fel a szavait."
+  },
+  "secretguest": {
+    "name": "A távozó nemes",
+    "role": "A piaci találkozás",
+    "bio": "A léptek hangjára a ruháját igazgatta. Másnap az almák mellett úgy ment el Thoros előtt, mintha soha nem találkoztak volna."
+  },
+  "goldenguard": {
+    "name": "Az aranyvértesek",
+    "role": "A felvonónál",
+    "bio": "A katona hívására sietnek a folyosó végéhez. Az ajtó az orruk előtt csukódik be."
+  },
+  "kitchenmaids": {
+    "name": "A konyhalányok",
+    "role": "A szolgálók szárnyában",
+    "bio": "A kőlépcső alatt gőzölgő kenyér és rézedények között sietnek a dolgukra. Thoros már egy felé forduló arcban is veszélyt lát."
+  }
+};
 const zakuraProfiles={
   "zakura": {
     "name": "Lady Zakura",
