@@ -1,0 +1,16 @@
+name: Pages runner probe
+on:
+  push:
+    branches: [codex/pages-runner-probe]
+permissions: {}
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-22.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 2
+    steps:
+      - name: Confirm runner availability
+        run: uname -sm
