@@ -121,7 +121,9 @@ const issues=[
   {id:'zakura', title:'A rend ára', dir:'comic/zakura', inserts:[{at:4,files:['rebuild','opening']}], revision:'?v=6', fullCover:true, text:zakuraLettering, alt:zakuraAlt,
     lead:'Nyolc éve dobáltak meg minket kövekkel. Ma este elég volt levennem a maszkomat, és mindenki félreállt az utamból.'},
   {id:'thoros8', title:'Őrségváltás', dir:'comic/thoros8', revision:'?v=4', fullCover:true, text:thoros8Lettering, alt:thoros8Alt,
-    lead:'Egész gyermekkoromban az angyalokat vártam. Most pedig odalent valaki engem várt.'}
+    lead:'Egész gyermekkoromban az angyalokat vártam. Most pedig odalent valaki engem várt.'},
+  {id:'ahel2', title:'Pirkadatig', dir:'comic/ahel2', revision:'?v=6', fullCover:true, text:ahel2Lettering, alt:ahel2Alt,
+    lead:'Remélem, szeretsz beszélgetni, Boldazar.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -465,7 +467,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['thoros6','danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','prixy7','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura','thoros8'].includes(issue.id);
+  letteringToggle.hidden=!['thoros6','danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','prixy7','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura','thoros8','ahel2'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

@@ -398,8 +398,45 @@ const cast = [
   [51,"bakeryboy","A szeplős kisfiú","Tél a pékség mögött","Thoros már a nevére sem emlékszik. Arra viszont igen, hogyan szuszogott mellette, és hogy egy darab kenyeret félretett reggelre."],
   [51,"valleystreet","A Völgy utcagyerekei","Thoros emléke","A vödröt cipelő gyereknek mindkét kezére szüksége van, hogy elbírja a vizet. A sikátorban egy bekötött szemű lány és egy mankós fiú húzódik meg. Amikor meglátja a kimerült herceget, Thorosnak ők is eszébe jutnak."],
   [51,"guardianvision","A Fellegvár angyala","Thoros gyermekkori álma","Amikor a hideg kövön feküdt, a kis Thoros azt képzelte, hogy az angyalok leszállnak érte, és hazaviszik. A szárnyas alakot így látta álmában."],
-  [51,"hearthbeggar","A koldus a tűznél","Egyetlen éjszakára","Megengedte a kis Thorosnak, hogy megmelegedjen a tüzénél. Reggelre a kisfiú ismét egyedül maradt."]
+  [51,"hearthbeggar","A koldus a tűznél","Egyetlen éjszakára","Megengedte a kis Thorosnak, hogy megmelegedjen a tüzénél. Reggelre a kisfiú ismét egyedül maradt."],
+  [52,"silverred","A vörös hajú elitkatona","Az Ezüst Rend nefilinje","A másik kettő már az erdőt figyeli, ő még mindig Ahelt. Néhány emberével szívesen ott maradna mellette."],
+  [52,"silverblue","A kék hajú elitkatona","A sebesültek szószólója","A gyógyítók sátrát nézi. Ha felváltva cipelik a sebesülteket, velük együtt is tartani tudják az iramot."],
+  [52,"silvergreen","A zöld hajú elitkatona","A kitörés élén","Az ő emberei törnek át elsőként a déli magaslaton. Abban bízik, hogy a fák között a mágusok is nehezebben boldogulnak velük."],
+  [52,"ravenalumnus","A kitüntetett nefilin","A Mágus Tanács fiatal mágusa","Ahel adta át a kitüntetését az akadémián. Mire észbe kap, már mindketten tisztelegnek, pedig most a sorfal ellentétes oldalán állnak."],
+  [52,"ravenmother","A kitüntetett mágus édesanyja","Az akadémiai ünnepség vendége","Az első sorból figyelte a fiát. Ahel még most is emlékszik, milyen nehéz volt túlharsognia a sírását."],
+  [52,"ravenaid","A fiatal mágus társa","A magaslat őrsége","Vállon ragadja a fiatal nefilint. Kettejük ereje kell hozzá, hogy leemeljék a gerendát sérült társuk lábáról."],
+  [52,"ravenwounded","A gerenda alá szorult katona","A magaslat sebesültje","Egy felborult szekér mögött reked. Két társa a vállán viszi le a magaslatról."],
+  [52,"ravenscout","A hírnök","A déli magaslat hírei","Három elitcsapatot azonosítottak. A hírre Boldazar arra inti az embereit, hogy senki se próbáljon hősködni."],
+  [52,"ravenson","A fiatal nefilin fiú","Boldazar egyik mágusa","Egy órát töltött ugyanazon a széken, amelyen most Ahel ül. Az édesanyja már az ágyából sem tud egyedül felkelni."],
+  [52,"ravenfather","A nefilin családapa","Boldazar másik mágusa","A felesége és a kislánya Ezüst Városban él. A társával együtt engedélyt kért a hazatérésre."]
 ];
+const ahel2Profiles={
+  "ahel": {
+    "name": "Ahel Florento",
+    "role": "Az Ezüst Rend főháza",
+    "bio": "Mindenkit név szerint végig akar venni a békeegyezményben. Ha Boldazar elég türelmes, talán pirkadatig is eltarthat az alku."
+  },
+  "boldazar": {
+    "name": "Boldazar",
+    "role": "A hadtest harmadik parancsnoka",
+    "bio": "A magaslaton két kupát és egy kancsó erdőségi bort készített az asztalra. A tisztjei óva intették attól, hogy személyesen találkozzon Florentóval."
+  },
+  "sofler": {
+    "name": "Sofler",
+    "role": "A főház tanácsosa",
+    "bio": "Pirkadatra még nem készülnek el a város mágusai. Amikor meghallja, miről akar tárgyalni a főház, őt is elhagyja a bátorsága."
+  },
+  "lorena": {
+    "name": "Lorena Heart",
+    "role": "A Főnixkirálynő",
+    "bio": "Ahelnek elég lehunynia a szemét, hogy újra érezze az arcán Lorena haját. A királynő akkor is Vörösvirágnak szólította."
+  },
+  "prixy": {
+    "name": "Prixy Florento",
+    "role": "Ahel húga",
+    "bio": "Ahel a régi diadémmal emlékszik rá. Még mindig le akarja győzni, de most először a városért is tenni akar valamit."
+  }
+};
 const thoros8Profiles={
   "thoros": {
     "name": "Thoros Berendik",
