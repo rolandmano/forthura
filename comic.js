@@ -123,7 +123,9 @@ const issues=[
   {id:'thoros8', title:'Őrségváltás', dir:'comic/thoros8', revision:'?v=4', fullCover:true, text:thoros8Lettering, alt:thoros8Alt,
     lead:'Egész gyermekkoromban az angyalokat vártam. Most pedig odalent valaki engem várt.'},
   {id:'ahel2', title:'Pirkadatig', dir:'comic/ahel2', revision:'?v=6', fullCover:true, text:ahel2Lettering, alt:ahel2Alt,
-    lead:'Remélem, szeretsz beszélgetni, Boldazar.'}
+    lead:'Remélem, szeretsz beszélgetni, Boldazar.'},
+  {id:'prixy9', title:'Rege kapuja', dir:'comic/prixy9', revision:'?v=26', expandedPages:Array.from({length:186},(_,n)=>n>=118?n+1:n), fullCover:true, text:prixy9Lettering, alt:prixy9Alt,
+    lead:'Akkor állj mellém, amikor meglát.'}
 ];
 let cursor=0, saved=0, big=false, pair=wide.matches, returnFocus;
 let issue,storageKey,lastPage,nums;
@@ -416,6 +418,16 @@ function loadIssue(){
       if(old>0 && issue.expandedPages[old])localStorage.setItem(storageKey,issue.expandedPages[old]);
       localStorage.setItem(storageKey+'.bovites2','1');
     }
+    if(issue.id==='prixy9' && lastPage>=194 && !localStorage.getItem(storageKey+'.magenta')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>=161 && old<=186) localStorage.setItem(storageKey,old<=167?161:old+8);
+      localStorage.setItem(storageKey+'.magenta','1');
+    }
+    if(issue.id==='prixy9' && lastPage>=200 && !localStorage.getItem(storageKey+'.rege200')){
+      const old=Number(localStorage.getItem(storageKey));
+      if(old>=191 && old<=194) localStorage.setItem(storageKey,old+6);
+      localStorage.setItem(storageKey+'.rege200','1');
+    }
     if(issue.id==='prologus'&&!localStorage.getItem(storageKey+'.orokseg')){
       const old=Number(localStorage.getItem(storageKey));
       const pages=[0,1,3,5,8,13,15,19,23];
@@ -467,7 +479,7 @@ function loadIssue(){
     saved=Number(localStorage.getItem(storageKey));
   }catch{}
   for(const el of [$('#comics'),reader])el.dataset.issue=issue.id;
-  letteringToggle.hidden=!['thoros6','danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','prixy7','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura','thoros8','ahel2'].includes(issue.id);
+  letteringToggle.hidden=!['thoros6','danzoo5','rod6','prixy6','prixy5','prixy4','lilly3','danzoo3','lilly4','thoros5','rod2','rod4','danzoo4','rod3','thoros4','rod5','rod','thoros','thoros2','thoros3','marco','marco2','prologus','thomas','danzoo','prixy','lilly','ginerva','prixy2','lilly2','danzoo2','prixy3','ginerva2','ginerva3','ginerva4','ginerva5','ginerva6','ginerva7','lorena','prixy7','danzoo6','lilly6','thoros7','prixy8','danzoo7','ahel','lilly7','zakura','thoros8','ahel2','prixy9'].includes(issue.id);
   if(reader.classList.contains('lettering-hidden'))letteringToggle.click();
   all('.issues a').forEach((a,i)=>i===index?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   $('#issue-number').textContent=pad(index+1)+'. szám';

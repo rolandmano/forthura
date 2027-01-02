@@ -408,8 +408,138 @@ const cast = [
   [52,"ravenwounded","A gerenda alá szorult katona","A magaslat sebesültje","Egy felborult szekér mögött reked. Két társa a vállán viszi le a magaslatról."],
   [52,"ravenscout","A hírnök","A déli magaslat hírei","Három elitcsapatot azonosítottak. A hírre Boldazar arra inti az embereit, hogy senki se próbáljon hősködni."],
   [52,"ravenson","A fiatal nefilin fiú","Boldazar egyik mágusa","Egy órát töltött ugyanazon a széken, amelyen most Ahel ül. Az édesanyja már az ágyából sem tud egyedül felkelni."],
-  [52,"ravenfather","A nefilin családapa","Boldazar másik mágusa","A felesége és a kislánya Ezüst Városban él. A társával együtt engedélyt kért a hazatérésre."]
+  [52,"ravenfather","A nefilin családapa","Boldazar másik mágusa","A felesége és a kislánya Ezüst Városban él. A társával együtt engedélyt kért a hazatérésre."],
+  [53,"regebaker","A regéi pék","Az első cipók","Pirkadatkor kiborítja a deszkára a friss kenyeret. A bódé mellett egy csuklyás nő lassítja meg a lépteit."],
+  [53,"regefruit","A gyümölcsárus","A piac szélén","Még alig jár valaki a téren, amikor színek szerint halomba rendezi a gyümölcsöt."],
+  [53,"regebread","Az anya a péknél","Az utolsó ezüstök","Kétszer számolja meg az aprópénzt, mielőtt választ. Két gyereke az asztal szélénél várja."],
+  [53,"regechildren","A péknél váró gyerekek","Testvérek a piacon","Az asztal épp a szemük magasságában van. Édesanyjuk a kisebbik cipóra mutat."],
+  [53,"regegate","A kapuőr","A szekerek irányítója","A kapu szűkületében próbál helyet csinálni a szekereknek. A főbírónak azt javasolja, hogy vegyék le az oldalfalakat."],
+  [53,"regesergeant","A kikiáltó katona","A kapuív alatt","Két kezével tölcsért formál, hogy a kocsik mögött is hallják. A gyerekeket kéri előre."],
+  [53,"regeelder","Az öregember","Az útra figyel","A tömeg már befelé indul. Ő még mindig az Ezüst Város felé vezető utat nézi."],
+  [53,"regemother","Az asszony a szekérnél","A ponyva mellett","A szekér fölé emeli a gyerekét. Prixy a ponyvától már nem látja, ki veszi át."],
+  [53,"vigilmother","A gyászoló anya","A közkatona édesanyja","Mire kinyitják a templom kapuját, a hadvezér már ott térdel előtte."],
+  [53,"windowjudge","A főbíró az ablaknál","A tanácskozás résztvevője","Az ezüstfonatos főbíró vág a vén szavába. Amikor a fehér szakállas főbíró kérdésére senki sem felel, hátradől. A sereget holnap is Ahelre bízná, a várost egyetlen éjszakára sem."],
+  [53,"tablejudge","A főbíró az asztal végén","A tanácskozás résztvevője","A fehér szakállas főbíró az asztal túlsó végéről kérdezi, ki tudná ezt utánacsinálni. Egyetlen nevet kér. Ha kap egyet, ő maga mutatja be az új hadvezért a hídon várakozóknak."],
+  [53,"bridgecircle","Az ívhíd mágusai","Ezüst Város védői","Amikor az első sor térdre rogy, a mögöttük állók a válluknak támasztják a kezüket."],
+  [53,"rainbowboy","A kisfiú a kapunál","A szivárvány tanúja","Egy katona a vállára emeli, hogy ő is lássa az eget. Később egy bögrével tér vissza hozzá."],
+  [53,"rainbowguard","A kisfiút védő katona","A kapu alatt","A kisfiút magához szorítja, amikor Dolor elkiáltja magát. A romok között attól fél, hogy túl nagy súllyal nehezedett rá."],
+  [53,"beamsoldier","A gerendát tartó katona","A mentésnél","Végig szóval tartja Prixyt, míg a lány a gerenda alatt kúszik. Később az ablakpárkánynál látják egymást viszont."],
+  [53,"beamsecond","A bajtárs","A gerenda másik végén","Divine velük együtt emeli a gerendát. Később egy asszonyt próbálnak átsegíteni az ablakon."],
+  [53,"beamwoman","Az asszony a ponyva alatt","A bódék romjainál","Amikor Prixy közel hajol hozzá, a válla fölött átnyúl a másik két ember felé."],
+  [53,"wellman","Az integető férfi","A kútnál","Az elsők között veszi észre a lovasokat. Integet, hogy a magasból is lássák, merre vannak a sebesültek."],
+  [53,"regevogul","A regéi Vogulok","Soras óriássasai","A villám először a torkukban lobban föl. Olyan mélyen repülnek, hogy a szárnyvégük a cserepeket súrolja."],
+  [53,"cartarcher","A számszeríjász","A gyümölcsösbódé fölött","A lövés után még egyszer visszanéz a bódéra. Két ujjal húzza ki a következő vesszőt a nyereg mellett lógó tegezből."],
+  [53,"regebay","A gazdátlan pej","Az elszabadult hátas","A kantárszára egy törött kerék küllői közé akad. Divine a zablánál fogva nyugtatja meg."],
+  [53,"windowhelper","Az asszony az ablaknál","A piactér szélén","A két katona át akarja segíteni a párkányon. Pillanatokkal később már ő hajol le hozzájuk, hogy eloltsa a tüzet."],
+  [53,"regescort","Dolor kísérete","A Regéből kivezető úton","A főbíró a sikátor felé inti a lila köpenyeseket. A kanyarból Prixy még három lovast lát mögötte."],
+  [53,"regedriver","A kocsis","Az utolsó kanyar","Az üres szekérrel visszafelé indul. Fölemelkedik a bakról, amikor az út mentén egymás után fordulnak ki a fák a földből."],
+  [53,"regesheets","Az asszony az emeleten","A leszakadt homlokzat","Összecsomózza a lepedőket, és a szoba széléről leereszti őket az utcára."],
+  [53,"regesearcher","A mezítlábas férfi","A törött üvegen","Megáll minden földön fekvő nefilin mellett. Félresimítja a hajat az arcukból. Aztán keres tovább."],
+  [53,"regeshout","A segítségért kiáltó","A ledőlt asztalok alatt","A piacra vezető utcán is hallani, ahogy a törmelék alól segítségért kiált."],
+  [53,"regebolt","A kormos arcú katona","A gerenda mellett","A villám után még sikerül talpra állnia. Csak három lépést tud megtenni, mielőtt eltalálja a vessző."],
+  [53,"regesaver","A sebesültet cipelő férfi","A pékség falánál","A hátán viszi a sebesültet. A villámot még kikerülik. A sarok fölött két lovas fordul feléjük."],
+  [53,"regewounded","A sebesült a pékségnél","Menekülés a fal mellett","A hátába csapódik az első vessző. A férfi, aki fölvette a hátára, még ekkor is továbbviszi."],
+  [53,"regefruitwounded","A sebesült asszony","A gyümölcsös standnál","Prixy a jajgatására figyel fel. Az asszony a megégett bal vállát szorítja, miközben valaki tiszta kendőt hoz neki."],
+  [53,"regebreadwounded","Az ősz férfi","A kenyerek mellett","A villám megégeti a jobb alkarját. Egy fiatalabb férfi segít neki felülni a pékség előtt."],
+  [53,"regefallen","Az elesett őr","Rege piacterén","A villám a pékség előtt éri. Mire Prixy észreveszi, egy asszony már lepedőt terít rá."]
 ];
+const prixy9Profiles={
+  "peris": {
+    "name": "Peris Kékszárny",
+    "role": "Soras diplomatája",
+    "bio": "Prixy emlékeiben Peris lélekszakadva érkezik az Égikertbe. Azt állítja, hogy elfogták Thomas gyilkosát. Prixy azonnal látni akarja a foglyot."
+  },
+  "prixy": {
+    "name": "Prixy Florento",
+    "role": "A hazafelé vezető út",
+    "bio": "A csuklyája alól a friss cipókat nézi. Gyerekkorában mire fölért a templom lépcsőjén, a kenyér két csücskét már le is tépte."
+  },
+  "divine": {
+    "name": "Divine",
+    "role": "A hetedik ezüstlovas",
+    "bio": "Megfogja Prixy köpenyének ujját. Tudja, hogy elég egyetlen pillantás a főbírótól, és az egész város értesül a hazatérésükről."
+  },
+  "dolor": {
+    "name": "Dolor",
+    "role": "Az Ezüst Rend főbírája",
+    "bio": "A kapunál még azt számolja, hány sebesültet tudnak kihozni a bíróságról. Aztán meglát valakit, akinek a virrasztásán ő maga is ott volt."
+  },
+  "ahel": {
+    "name": "Ahel Florento",
+    "role": "A főbíró emlékeiben",
+    "bio": "Egy pohár vízzel ül a bíróság lépcsőjén. A nadrágja kiszakadt a térdén. Dolor csak akkor látja meg a tenyerét, amikor Ahel föláll."
+  },
+  "assassin": {
+    "name": "A merénylő",
+    "role": "A fesztivál emlékében",
+    "bio": "A tömegből rontott Prixyre a tőrrel. Most a pék asztalánál jut eszébe a lánynak."
+  },
+  "violetguard": {
+    "name": "A lila vértes",
+    "role": "A fesztivál emlékében",
+    "bio": "Előbb ért a támadóhoz, mint Divine. Prixynek egy pillanatra a márványra hulló penge is eszébe jut."
+  },
+  "rohendar": {
+    "name": "Madam Rohendar",
+    "role": "A Százszín Templom emlékében",
+    "bio": "Dolor beszél, de Prixy a Tiszt szavait hallja. A mondatot még a fesztivál előtt mondta neki."
+  },
+  "lightcaptain": {
+    "name": "A hajóskapitány",
+    "role": "A Fény kikötő tanúja",
+    "bio": "Az esőben vette le kalapját, amikor Prixy Leonidast kereste. A mérgezés hírére Prixynek a kapitány hangja jut eszébe."
+  },
+  "rohan": {
+    "name": "Rohan Fosterlick",
+    "role": "Soras királya",
+    "bio": "A tömlöcben a megállapodásukról kérdezte Ahelt. A palástjából előkerülő tőrön Prixy megismerte a lepkéket."
+  },
+  "eaglewarden": {
+    "name": "A sasarcú felvigyázó",
+    "role": "Égtorony emlékében",
+    "bio": "Ahel figyelmeztetését ő olvasta föl a fogolynak. A pecsétről Prixy annyit tud, amennyit tőle hallott."
+  },
+  "nestshadows": {
+    "name": "A sorasi árnyharcosok",
+    "role": "A folyosó két végén",
+    "bio": "Divine már csak három lépésre járt Prixytől, amikor előbújtak a sötétből."
+  },
+  "wingedhorses": {
+    "name": "Az ezüstszárnyas lovak",
+    "role": "A második hágó",
+    "bio": "A keresők a hintónál jóval lejjebb, két szikla között találtak rá az egyik lóra."
+  },
+  "highpriest": {
+    "name": "A főpap",
+    "role": "A szentély rendje",
+    "bio": "Két kézzel kapaszkodik a pad támlájába. Amióta az eszét tudja, az első két sorban az Óházak ültek."
+  },
+  "silverguard": {
+    "name": "Az ezüstlovasok",
+    "role": "A templomban",
+    "bio": "Két ezüstpáncélos várja, hogy a főpap elengedje a padot. A hely az édesanyáknak kell."
+  },
+  "oldlord": {
+    "name": "Az Óházak vénje",
+    "role": "Egy nap haladék",
+    "bio": "Először becsukja az ablakot. Amikor újra az asztalhoz fordul, már a Florentók utódjáról beszél."
+  },
+  "orderjudges": {
+    "name": "A főbírák",
+    "role": "A bíróság tanácsa",
+    "bio": "A kinevezés reggelén még abban sem biztosak, hogy a Főházasszony halott. Az ablak alatt a hadvezér nevét kiáltják."
+  },
+  "florentos": {
+    "name": "A Florento szülők",
+    "role": "A hazatérés emlékében",
+    "bio": "Prixynek az apjával és a bátyjával megtett utak jutnak eszébe. A gyerekek versenyeztek, ki pillantja meg előbb a tornyokat."
+  },
+  "eagleriders": {
+    "name": "Soras saslovasai",
+    "role": "A háztetők fölött",
+    "bio": "Párosával ereszkednek a piachoz vezető utcák fölé. A vállukhoz emelt számszeríj már fel van húzva."
+  }
+};
 const ahel2Profiles={
   "ahel": {
     "name": "Ahel Florento",

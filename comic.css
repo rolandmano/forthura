@@ -301,19 +301,19 @@
 }
 :is(.paper,[data-sheet-link]):has(> img:is([src^="comic/danzoo6/20."],[src^="comic/danzoo6/thumb-20."]))::before{height:22.85%}
 
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) #title-art{height:auto;aspect-ratio:auto}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) #key-art{object-position:74% 50%}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #title-art{height:auto;aspect-ratio:auto}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #key-art{object-position:74% 50%}
 @media(min-width:741px){
- :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) #key-art{max-height:41vw;margin-block:auto;mask-image:linear-gradient(transparent,#000 7% 84%,transparent)}
- :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) #title-art{max-width:80%}
- :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .issue-info p{max-width:min(28em,36vw)}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #key-art{max-height:41vw;margin-block:auto;mask-image:linear-gradient(transparent,#000 7% 84%,transparent)}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #title-art{max-width:80%}
+ :is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .issue-info p{max-width:min(28em,36vw)}
 }
-@media(max-width:740px){:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) #key-art{height:min(68vw,380px);object-position:80% 50%}}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
-:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
+@media(max-width:740px){:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #key-art{height:min(68vw,380px);object-position:80% 50%}}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter{border-radius:43% / 46%;padding:1.9cqw 2.45cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.long{font-size:3.05cqw;line-height:1.06;border-radius:26% / 32%;padding:2cqw 2.7cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.box{border-radius:0;padding:1.45cqw 1.95cqw}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.box.dark{background:#082823fa;color:#fff9e8;border-color:#efc475}
+:is([data-issue=lilly6],[data-issue=lilly7],[data-issue=zakura],[data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.box.voice{background:#fff1d8;color:#352019;border-color:#a96e38;font:400 3.17cqw/1.1 Patrick}
 
 [data-issue=thoros7] #title-art{height:auto;aspect-ratio:auto}
 [data-issue=thoros7] #key-art{object-position:72% 50%}
@@ -483,14 +483,82 @@
 [data-issue=rod6] .letter.long{padding:2cqw 2.85cqw;border-radius:26% / 32%;line-height:1.06}
 @media(max-width:740px){[data-issue=rod6] #page-steps button{width:4.7vw}}
 
-:is([data-issue=thoros8],[data-issue=ahel2]) .letter.box.dark{background:#0b1835f5;color:#fff9ed;border-color:#deb475}
-:is([data-issue=thoros8],[data-issue=ahel2]) .letter.fx{font-size:5.5cqw}
-:is([data-issue=thoros8],[data-issue=ahel2]) .letter:is(.tl,.tr)::after{bottom:max(84%,calc(100% - 1.1cqw))}
-:is([data-issue=thoros8],[data-issue=ahel2]) .letter.long:is(.bl,.br)::after{top:max(84%,calc(100% - 1.4cqw))}
-:is([data-issue=thoros8],[data-issue=ahel2]) #page-steps{max-width:calc(100vw - 245px);width:75vw;position:relative}
-:is([data-issue=thoros8],[data-issue=ahel2]) #page-steps button{min-width:0;width:100%;padding:0}
-:is([data-issue=thoros8],[data-issue=ahel2]) #page-steps button:before{width:max(1px,calc(100% - 1px))}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.box.dark{background:#0b1835f5;color:#fff9ed;border-color:#deb475}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.fx{font-size:5.5cqw}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter:is(.tl,.tr)::after{bottom:max(84%,calc(100% - 1.1cqw))}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) .letter.long:is(.bl,.br)::after{top:max(84%,calc(100% - 1.4cqw))}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #page-steps{max-width:calc(100vw - 245px);width:75vw;position:relative}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #page-steps button{min-width:0;width:100%;padding:0}
+:is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #page-steps button:before{width:max(1px,calc(100% - 1px))}
 @media(max-width:740px){
- :is([data-issue=thoros8],[data-issue=ahel2]) #page-steps{max-width:calc(100vw - 190px)}
- :is([data-issue=thoros8],[data-issue=ahel2]) #page-steps button[aria-current=page]:before{transform:scaleX(5);z-index:1}
+ :is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #page-steps{max-width:calc(100vw - 190px)}
+ :is([data-issue=thoros8],[data-issue=ahel2],[data-issue=prixy9]) #page-steps button[aria-current=page]:before{transform:scaleX(5);z-index:1}
 }
+[data-issue=prixy9] .paper[data-sheet="76"] .letter:is(.east,.west)::before,[data-issue=prixy9] .paper[data-sheet="76"] .letter:is(.east,.west)::after{content:"";position:absolute;inset:auto;transform:none;width:7cqw;height:5.7cqw;border:0;background:#181122;clip-path:polygon(0 0,100% 100%,0 58%)}
+[data-issue=prixy9] .paper[data-sheet="76"] .letter:is(.east,.west):after{background:#fffcf6;clip-path:polygon(0 9%,77% 85%,0 50%)}
+[data-issue=prixy9] .paper[data-sheet="76"] .letter.east::before,[data-issue=prixy9] .paper[data-sheet="76"] .letter.east::after{left:87.5%;top:60%}
+[data-issue=prixy9] .paper[data-sheet="76"] .letter.west::before,[data-issue=prixy9] .paper[data-sheet="76"] .letter.west::after{right:96%;top:35%;transform:scaleX(-1)}
+[data-issue=prixy9] .paper[data-sheet="76"] .letter.east + .letter:before{content:"";position:absolute;left:48%;bottom:98%;height:4.7cqw;width:2cqw;background:#fffcf6;border-inline:.42cqw solid #181122}
+[data-issue=prixy9] .paper[data-sheet="78"] .letter.fx{transform:rotate(-9deg)}
+[data-issue=prixy9] .paper[data-sheet="119"] .letter.fx{transform:rotate(5deg)}
+[data-issue=prixy9] #key-art{object-position:72% 10%}
+/* Prixy IX. 15. oldal. Dolor utasításának nyila a két nő feje fölött halad. */
+[data-issue=prixy9] .paper[data-sheet="15"] .letter.west.long::before,
+[data-issue=prixy9] .paper[data-sheet="15"] .letter.west.long::after{content:"";position:absolute;inset:1.55cqw auto auto -12.1cqw;width:16.6cqw;height:3.85cqw;transform:none;border:0;background:#181122;clip-path:polygon(0 50%,100% 0,100% 100%)}
+[data-issue=prixy9] .paper[data-sheet="15"] .letter.west.long::after{background:#fffcf6;clip-path:polygon(14% 50%,100% 11%,100% 89%)}
+[data-issue=prixy9] .paper[data-sheet="15"] .letter.east.long::after{top:54%}
+[data-issue=prixy9] .paper[data-sheet="15"] .letter.tl.long::after{left:36%}
+[data-issue=prixy9] .paper[data-sheet="49"] .letter.br::before,
+[data-issue=prixy9] .paper[data-sheet="49"] .letter.br::after{content:"";position:absolute;inset:53% -5.8cqw auto auto;width:8.8cqw;height:8.4cqw;transform:none;border:0;background:#181122;clip-path:polygon(0 0,100% 100%,0 42%)}
+[data-issue=prixy9] .paper[data-sheet="49"] .letter.br::after{background:#fffcf6;clip-path:polygon(0 7%,77% 81%,0 36%)}
+
+[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter:is(.east,.west)::before,[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter:is(.east,.west)::after{content:"";position:absolute;inset:auto;top:calc(50% - 1.65cqw);transform:none;width:6.7cqw;height:3.9cqw;border:0;background:#181122;clip-path:polygon(0 0,100% 45%,0 100%)}
+[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter:is(.east,.west)::after{background:#fffcf6;clip-path:polygon(0 11%,80% 46%,0 89%)}
+[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter.east::before,[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter.east::after{left:calc(100% - 1cqw)}
+[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter.west::before,[data-issue=prixy9] .paper:is([data-sheet="82"],[data-sheet="83"],[data-sheet="84"],[data-sheet="85"],[data-sheet="86"],[data-sheet="88"],[data-sheet="95"],[data-sheet="96"],[data-sheet="106"],[data-sheet="135"],[data-sheet="136"]) .letter.west::after{right:calc(100% - 1cqw);transform:scaleX(-1)}
+
+[data-issue=prixy9] .paper .letter.long.forest{padding:1.55cqw 1.35cqw;border-radius:20% / 25%}
+[data-issue=prixy9] .paper[data-sheet="83"] .letter.east.long.forest::before,[data-issue=prixy9] .paper[data-sheet="83"] .letter.east.long.forest::after{width:3.3cqw;top:53%;height:2.9cqw}
+
+[data-issue=prixy9] .paper[data-sheet="85"] .letter.east:not(.long)::before,[data-issue=prixy9] .paper[data-sheet="85"] .letter.east:not(.long)::after{width:21cqw;top:48%;left:calc(100% - 1.65cqw);transform:rotate(6deg);transform-origin:left center}
+
+[data-issue=prixy9] .paper[data-sheet="87"] .letter:is(.tr,.east)::before,
+[data-issue=prixy9] .paper[data-sheet="87"] .letter:is(.tr,.east)::after{content:"";position:absolute;inset:auto;transform:none;border:0;background:#181122;width:var(--tw);height:var(--th);clip-path:polygon(0 0,100% 35%,0 100%)}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter:is(.tr,.east)::after{background:#fffcf6;clip-path:polygon(0 10%,83% 38%,0 90%)}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.tr{--tw:5cqw;--th:9cqw}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.tr::before,
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.tr::after{top:-7.9cqw;right:17%;clip-path:polygon(0 100%,100% 0,81% 100%)}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.tr::after{clip-path:polygon(10% 100%,86% 24%,73% 100%)}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.east{--tw:14cqw;--th:4cqw}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.east::before,
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.east::after{top:29%;left:94%;transform-origin:left center;transform:rotate(-6deg)}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.east{--tw:31cqw;--th:4cqw}
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.east::before,
+[data-issue=prixy9] .paper[data-sheet="87"] .letter.long.east::after{top:11%;left:89%;transform:rotate(-2deg)}
+
+[data-issue=prixy9] .paper[data-sheet="88"] .letter:nth-of-type(1)::before,[data-issue=prixy9] .paper[data-sheet="88"] .letter:nth-of-type(1)::after{width:16cqw;top:calc(50% - 1.65cqw);transform-origin:left center;transform:rotate(-4deg)}
+
+[data-issue=prixy9] .paper[data-sheet="95"] .letter:nth-of-type(1)::before,[data-issue=prixy9] .paper[data-sheet="95"] .letter:nth-of-type(1)::after{width:17cqw;top:calc(50% - 1.65cqw);transform-origin:left center;transform:rotate(-16deg)}
+
+[data-issue=prixy9] .paper[data-sheet="95"] .letter:nth-of-type(2)::before,[data-issue=prixy9] .paper[data-sheet="95"] .letter:nth-of-type(2)::after{width:9cqw;top:calc(50% - 1.65cqw);transform-origin:left center;transform:rotate(0deg)}
+
+[data-issue=prixy9] .paper .letter.rainbow{padding-inline:1.4cqw;border-radius:32% / 25%}
+
+[data-issue=prixy9] .paper[data-sheet="96"] .letter:nth-of-type(1)::before,[data-issue=prixy9] .paper[data-sheet="96"] .letter:nth-of-type(1)::after{width:26cqw;top:calc(30% - 1.65cqw);transform-origin:left center;transform:rotate(-4deg)}
+
+[data-issue=prixy9] .paper[data-sheet="96"] .letter:nth-of-type(2)::before,[data-issue=prixy9] .paper[data-sheet="96"] .letter:nth-of-type(2)::after{width:9cqw;top:calc(50% - 1.65cqw);transform-origin:left center;transform:rotate(-7deg)}
+
+[data-issue=prixy9] .paper[data-sheet="135"] .letter:nth-of-type(1)::before,[data-issue=prixy9] .paper[data-sheet="135"] .letter:nth-of-type(1)::after{width:22cqw;top:calc(50% - 1.65cqw);transform-origin:left center;transform:rotate(-2deg)}
+
+[data-issue=prixy9] .paper[data-sheet="136"] .letter:nth-of-type(2)::before,[data-issue=prixy9] .paper[data-sheet="136"] .letter:nth-of-type(2)::after{width:3.9cqw;top:63%;right:calc(100% - 1.7cqw);transform:rotate(-23deg) scaleX(-1);transform-origin:center}
+
+[data-issue=prixy9] .paper[data-sheet="136"] .letter.br::before,[data-issue=prixy9] .paper[data-sheet="136"] .letter.br::after{content:"";position:absolute;inset:auto 2% -8cqw auto;width:5.7cqw;height:11cqw;transform:none;border:0;background:#181122;clip-path:polygon(0 0,100% 100%,66% 0)}
+[data-issue=prixy9] .paper[data-sheet="136"] .letter.br::after{background:#fffcf6;clip-path:polygon(9% 0,84% 78%,59% 0)}
+
+[data-issue=prixy9] .paper[data-sheet="95"] .letter.loud{border-radius:23% / 25%}
+
+[data-issue=prixy9] .paper[data-sheet="156"] .letter.east::before,[data-issue=prixy9] .paper[data-sheet="156"] .letter.east::after,[data-issue=prixy9] .paper[data-sheet="156"] .letter.tr::before,[data-issue=prixy9] .paper[data-sheet="156"] .letter.tr::after{content:"";position:absolute;inset:auto;transform:none;border:0;background:#181122}
+[data-issue=prixy9] .paper[data-sheet="156"] .letter.east::before,[data-issue=prixy9] .paper[data-sheet="156"] .letter.east::after{width:7.7cqw;height:6.4cqw;left:87%;bottom:42%;clip-path:polygon(0 51%,100% 0,0 100%)}
+[data-issue=prixy9] .paper[data-sheet="156"] .letter.east::after{background:#fffcf6;clip-path:polygon(0 57%,79% 16%,0 93%)}
+[data-issue=prixy9] .paper[data-sheet="156"] .letter.tr::before,[data-issue=prixy9] .paper[data-sheet="156"] .letter.tr::after{width:9cqw;height:6.35cqw;left:51%;bottom:94%;clip-path:polygon(0 100%,100% 0,46% 100%)}
+[data-issue=prixy9] .paper[data-sheet="156"] .letter.tr::after{background:#fffcf6;clip-path:polygon(7% 100%,86% 20%,41% 100%)}
